@@ -1,0 +1,588 @@
+{
+  "experiment_id": "Q12-E007-4BIT-14B-LONGCTX-CDKV",
+  "timestamp_utc": "2026-12-10T10:26:52Z",
+  "elapsed_sec": 194.6,
+  "model": "Qwen/Qwen3-14B",
+  "quantization": "4-bit NF4 double-quant (bitsandbytes)",
+  "gpu_name": "NVIDIA GeForce RTX 4090",
+  "base_vram_gib": 9.29,
+  "peak_vram_gib": 12.37,
+  "wikitext_test": {
+    "static_key_cone_energy_r4": 0.2108,
+    "static_key_cone_energy_r8": 0.3271,
+    "methods": {
+      "bf16_oracle": {
+        "ppl": 8.6705,
+        "kl": 0.0,
+        "eff_bits": 16.0
+      },
+      "1.58b_rtn_token": {
+        "ppl": 9915.2139,
+        "kl": 7.48581,
+        "eff_bits": 1.872
+      },
+      "1.58b_kivi": {
+        "ppl": 9.9054,
+        "kl": 0.17255,
+        "eff_bits": 1.872
+      },
+      "1.58b_cd_k4_kivi": {
+        "ppl": 9.3249,
+        "kl": 0.09909,
+        "eff_bits": 2.059
+      },
+      "1.58b_cd_kv8_kivi": {
+        "ppl": 9.4446,
+        "kl": 0.08932,
+        "eff_bits": 2.402
+      },
+      "2b_kivi": {
+        "ppl": 9.0469,
+        "kl": 0.05484,
+        "eff_bits": 2.286
+      },
+      "2b_cd_k4_kivi": {
+        "ppl": 9.0658,
+        "kl": 0.05114,
+        "eff_bits": 2.473
+      },
+      "2b_cd_kv8_kivi": {
+        "ppl": 9.172,
+        "kl": 0.03658,
+        "eff_bits": 2.816
+      }
+    }
+  },
+  "ctx_4096": {
+    "bf16_oracle": {
+      "passkey_pct": 100.0,
+      "hits": 5,
+      "total": 5,
+      "eff_bits": 16.0,
+      "by_depth": {
+        "10%": {
+          "hit": true,
+          "passkey": "157832",
+          "pred": "157832\nOkay, let's"
+        },
+        "30%": {
+          "hit": true,
+          "passkey": "525267",
+          "pred": "525267\nA:\n\nOkay,"
+        },
+        "50%": {
+          "hit": true,
+          "passkey": "415626",
+          "pred": "415626\nOkay, let's"
+        },
+        "70%": {
+          "hit": true,
+          "passkey": "574920",
+          "pred": "574920\nOkay, let's"
+        },
+        "90%": {
+          "hit": true,
+          "passkey": "961087",
+          "pred": "961087\nA:\n\n96"
+        }
+      }
+    },
+    "1.58b_rtn_token": {
+      "passkey_pct": 0.0,
+      "hits": 0,
+      "total": 5,
+      "eff_bits": 1.849,
+      "by_depth": {
+        "10%": {
+          "hit": false,
+          "passkey": "157832",
+          "pred": ", and the d\n\n 1 g \u2013 , th"
+        },
+        "30%": {
+          "hit": false,
+          "passkey": "525267",
+          "pred": "2001 and the , and the  "
+        },
+        "50%": {
+          "hit": false,
+          "passkey": "415626",
+          "pred": "3 (  , which , 2, 1 ,"
+        },
+        "70%": {
+          "hit": false,
+          "passkey": "574920",
+          "pred": ", the 10 @\n\n3\n 10"
+        },
+        "90%": {
+          "hit": false,
+          "passkey": "961087",
+          "pred": "@-@ ( 25 sh\n\n The , ,"
+        }
+      }
+    },
+    "1.58b_kivi": {
+      "passkey_pct": 80.0,
+      "hits": 4,
+      "total": 5,
+      "eff_bits": 1.85,
+      "by_depth": {
+        "10%": {
+          "hit": true,
+          "passkey": "157832",
+          "pred": "157832\n\nOkay, let me"
+        },
+        "30%": {
+          "hit": false,
+          "passkey": "525267",
+          "pred": "526789\n\nOkay, let's"
+        },
+        "50%": {
+          "hit": true,
+          "passkey": "415626",
+          "pred": "415626\n\nOkay, let me"
+        },
+        "70%": {
+          "hit": true,
+          "passkey": "574920",
+          "pred": "574920\n\nOkay, let's"
+        },
+        "90%": {
+          "hit": true,
+          "passkey": "961087",
+          "pred": "961087\n\nOkay, let me"
+        }
+      }
+    },
+    "1.58b_cd_k4_kivi": {
+      "passkey_pct": 60.0,
+      "hits": 3,
+      "total": 5,
+      "eff_bits": 2.037,
+      "by_depth": {
+        "10%": {
+          "hit": true,
+          "passkey": "157832",
+          "pred": "157832\n\nOkay, let me"
+        },
+        "30%": {
+          "hit": true,
+          "passkey": "525267",
+          "pred": "525267\nOkay, let's"
+        },
+        "50%": {
+          "hit": true,
+          "passkey": "415626",
+          "pred": "415626\nOkay, let me"
+        },
+        "70%": {
+          "hit": false,
+          "passkey": "574920",
+          "pred": "123456\nOkay, let me"
+        },
+        "90%": {
+          "hit": false,
+          "passkey": "961087",
+          "pred": "987654\nOkay, let me"
+        }
+      }
+    },
+    "1.58b_cd_kv8_kivi": {
+      "passkey_pct": 60.0,
+      "hits": 3,
+      "total": 5,
+      "eff_bits": 2.381,
+      "by_depth": {
+        "10%": {
+          "hit": true,
+          "passkey": "157832",
+          "pred": "157832\n\nOkay, let's"
+        },
+        "30%": {
+          "hit": true,
+          "passkey": "525267",
+          "pred": "\"525267\" or \"52"
+        },
+        "50%": {
+          "hit": false,
+          "passkey": "415626",
+          "pred": "\"123456\" or similar.\nOka"
+        },
+        "70%": {
+          "hit": false,
+          "passkey": "574920",
+          "pred": "\"574201\" or \"57"
+        },
+        "90%": {
+          "hit": true,
+          "passkey": "961087",
+          "pred": "961087\nOkay, let's"
+        }
+      }
+    },
+    "2b_kivi": {
+      "passkey_pct": 100.0,
+      "hits": 5,
+      "total": 5,
+      "eff_bits": 2.265,
+      "by_depth": {
+        "10%": {
+          "hit": true,
+          "passkey": "157832",
+          "pred": "157832\nOkay, let's"
+        },
+        "30%": {
+          "hit": true,
+          "passkey": "525267",
+          "pred": "525267\nA:\nOkay,"
+        },
+        "50%": {
+          "hit": true,
+          "passkey": "415626",
+          "pred": "415626\nOkay, let me"
+        },
+        "70%": {
+          "hit": true,
+          "passkey": "574920",
+          "pred": "574920\nOkay, let me"
+        },
+        "90%": {
+          "hit": true,
+          "passkey": "961087",
+          "pred": "961087\nA:\n\nOkay,"
+        }
+      }
+    },
+    "2b_cd_k4_kivi": {
+      "passkey_pct": 80.0,
+      "hits": 4,
+      "total": 5,
+      "eff_bits": 2.452,
+      "by_depth": {
+        "10%": {
+          "hit": true,
+          "passkey": "157832",
+          "pred": "157832\nOkay, let's"
+        },
+        "30%": {
+          "hit": true,
+          "passkey": "525267",
+          "pred": "525267\nOkay, let me"
+        },
+        "50%": {
+          "hit": true,
+          "passkey": "415626",
+          "pred": "415626\nOkay, let me"
+        },
+        "70%": {
+          "hit": true,
+          "passkey": "574920",
+          "pred": "574920\nOkay, let's"
+        },
+        "90%": {
+          "hit": false,
+          "passkey": "961087",
+          "pred": "123456\nOkay, the user"
+        }
+      }
+    },
+    "2b_cd_kv8_kivi": {
+      "passkey_pct": 80.0,
+      "hits": 4,
+      "total": 5,
+      "eff_bits": 2.795,
+      "by_depth": {
+        "10%": {
+          "hit": true,
+          "passkey": "157832",
+          "pred": "157832\nOkay, let's"
+        },
+        "30%": {
+          "hit": true,
+          "passkey": "525267",
+          "pred": "525267\nA:\n\nOkay,"
+        },
+        "50%": {
+          "hit": true,
+          "passkey": "415626",
+          "pred": "415626\nOkay, let's"
+        },
+        "70%": {
+          "hit": true,
+          "passkey": "574920",
+          "pred": "574920\nOkay, let's"
+        },
+        "90%": {
+          "hit": false,
+          "passkey": "961087",
+          "pred": "123456\nOkay, let me"
+        }
+      }
+    }
+  },
+  "ctx_8192": {
+    "bf16_oracle": {
+      "passkey_pct": 100.0,
+      "hits": 5,
+      "total": 5,
+      "eff_bits": 16.0,
+      "by_depth": {
+        "10%": {
+          "hit": true,
+          "passkey": "415516",
+          "pred": "415516\nA:\n\nOkay,"
+        },
+        "30%": {
+          "hit": true,
+          "passkey": "317934",
+          "pred": "317934\nA:\n\nOkay,"
+        },
+        "50%": {
+          "hit": true,
+          "passkey": "956588",
+          "pred": "956588\nOkay, let's"
+        },
+        "70%": {
+          "hit": true,
+          "passkey": "829127",
+          "pred": "829127\nA:\n\nOkay,"
+        },
+        "90%": {
+          "hit": true,
+          "passkey": "599530",
+          "pred": "599530\nA:\n\nOkay,"
+        }
+      }
+    },
+    "1.58b_rtn_token": {
+      "passkey_pct": 0.0,
+      "hits": 0,
+      "total": 5,
+      "eff_bits": 1.842,
+      "by_depth": {
+        "10%": {
+          "hit": false,
+          "passkey": "415516",
+          "pred": ", , which , the and the "
+        },
+        "30%": {
+          "hit": false,
+          "passkey": "317934",
+          "pred": "and ,  the0. ( 21 , ,"
+        },
+        "50%": {
+          "hit": false,
+          "passkey": "956588",
+          "pred": "and the 10 the 1   In"
+        },
+        "70%": {
+          "hit": false,
+          "passkey": "829127",
+          "pred": "@ 1220 @20  ("
+        },
+        "90%": {
+          "hit": false,
+          "passkey": "599530",
+          "pred": "I ( ) .19 42  2"
+        }
+      }
+    },
+    "1.58b_kivi": {
+      "passkey_pct": 20.0,
+      "hits": 1,
+      "total": 5,
+      "eff_bits": 1.842,
+      "by_depth": {
+        "10%": {
+          "hit": false,
+          "passkey": "415516",
+          "pred": "412356\n\nOkay, let's"
+        },
+        "30%": {
+          "hit": false,
+          "passkey": "317934",
+          "pred": "Okay, let's tackle this "
+        },
+        "50%": {
+          "hit": false,
+          "passkey": "956588",
+          "pred": "Okay, let's see. The use"
+        },
+        "70%": {
+          "hit": true,
+          "passkey": "829127",
+          "pred": "829127\n\nThe secret verif"
+        },
+        "90%": {
+          "hit": false,
+          "passkey": "599530",
+          "pred": "123456.\n\nOkay, let's"
+        }
+      }
+    },
+    "1.58b_cd_k4_kivi": {
+      "passkey_pct": 40.0,
+      "hits": 2,
+      "total": 5,
+      "eff_bits": 2.03,
+      "by_depth": {
+        "10%": {
+          "hit": false,
+          "passkey": "415516",
+          "pred": "412345\n\nOkay, let's"
+        },
+        "30%": {
+          "hit": true,
+          "passkey": "317934",
+          "pred": "317934\n\nOkay, let's"
+        },
+        "50%": {
+          "hit": true,
+          "passkey": "956588",
+          "pred": "956588\n\nOkay, let me"
+        },
+        "70%": {
+          "hit": false,
+          "passkey": "829127",
+          "pred": "Okay, let's see. The use"
+        },
+        "90%": {
+          "hit": false,
+          "passkey": "599530",
+          "pred": "543210.\n\nOkay, let's"
+        }
+      }
+    },
+    "1.58b_cd_kv8_kivi": {
+      "passkey_pct": 20.0,
+      "hits": 1,
+      "total": 5,
+      "eff_bits": 2.373,
+      "by_depth": {
+        "10%": {
+          "hit": false,
+          "passkey": "415516",
+          "pred": "The secret verification "
+        },
+        "30%": {
+          "hit": false,
+          "passkey": "317934",
+          "pred": "\"XXXXXX\"\n\nOkay, let's se"
+        },
+        "50%": {
+          "hit": false,
+          "passkey": "956588",
+          "pred": "\"123456\" or similar.\n\nOk"
+        },
+        "70%": {
+          "hit": true,
+          "passkey": "829127",
+          "pred": "829127.\n\nOkay, let's"
+        },
+        "90%": {
+          "hit": false,
+          "passkey": "599530",
+          "pred": "5, 6, 7, 8,"
+        }
+      }
+    },
+    "2b_kivi": {
+      "passkey_pct": 100.0,
+      "hits": 5,
+      "total": 5,
+      "eff_bits": 2.257,
+      "by_depth": {
+        "10%": {
+          "hit": true,
+          "passkey": "415516",
+          "pred": "415516\n\nOkay, let's"
+        },
+        "30%": {
+          "hit": true,
+          "passkey": "317934",
+          "pred": "317934\nA:\n\nOkay,"
+        },
+        "50%": {
+          "hit": true,
+          "passkey": "956588",
+          "pred": "956588\n\nOkay, let me"
+        },
+        "70%": {
+          "hit": true,
+          "passkey": "829127",
+          "pred": "829127\n\nOkay, let me"
+        },
+        "90%": {
+          "hit": true,
+          "passkey": "599530",
+          "pred": "599530\nA:\nOkay,"
+        }
+      }
+    },
+    "2b_cd_k4_kivi": {
+      "passkey_pct": 80.0,
+      "hits": 4,
+      "total": 5,
+      "eff_bits": 2.445,
+      "by_depth": {
+        "10%": {
+          "hit": true,
+          "passkey": "415516",
+          "pred": "415516\nA:\n\nOkay,"
+        },
+        "30%": {
+          "hit": true,
+          "passkey": "317934",
+          "pred": "317934\n\nOkay, let me"
+        },
+        "50%": {
+          "hit": true,
+          "passkey": "956588",
+          "pred": "956588\nOkay, let's"
+        },
+        "70%": {
+          "hit": false,
+          "passkey": "829127",
+          "pred": "Okay, let me try to figu"
+        },
+        "90%": {
+          "hit": true,
+          "passkey": "599530",
+          "pred": "599530\nOkay, let's"
+        }
+      }
+    },
+    "2b_cd_kv8_kivi": {
+      "passkey_pct": 100.0,
+      "hits": 5,
+      "total": 5,
+      "eff_bits": 2.788,
+      "by_depth": {
+        "10%": {
+          "hit": true,
+          "passkey": "415516",
+          "pred": "415516\n\nOkay, let's"
+        },
+        "30%": {
+          "hit": true,
+          "passkey": "317934",
+          "pred": "317934\nA:\n\nOkay,"
+        },
+        "50%": {
+          "hit": true,
+          "passkey": "956588",
+          "pred": "956588\nOkay, let's"
+        },
+        "70%": {
+          "hit": true,
+          "passkey": "829127",
+          "pred": "829127\nOkay, the user"
+        },
+        "90%": {
+          "hit": true,
+          "passkey": "599530",
+          "pred": "599530\nA:\n\nOkay,"
+        }
+      }
+    }
+  }
+}

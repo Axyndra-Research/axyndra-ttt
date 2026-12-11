@@ -1,0 +1,333 @@
+{
+  "experiment_id": "Q12-E002-STATIC-STREAMING-CDKV",
+  "timestamp_utc": "2026-12-10T06:34:11Z",
+  "elapsed_sec": 2912.3,
+  "model": "Qwen/Qwen3-30B-A3B",
+  "gpu_name": "NVIDIA GB10",
+  "calib_sec": 18.62,
+  "calib_var_captured": {
+    "key_r4": 0.277,
+    "key_r8": 0.405,
+    "val_r4": 0.174
+  },
+  "wikitext_ppl_summary": {
+    "1.58bit_ternary": {
+      "bf16_oracle": {
+        "ppl": 7.1155,
+        "mean_nll": 1.96227,
+        "mean_kl": 0.0,
+        "eff_bits_kv": 16.0,
+        "eff_bits_k": 16.0,
+        "rel_err_k": 0.0,
+        "rel_err_v": 0.0
+      },
+      "rtn_per_token": {
+        "ppl": 74666.5,
+        "mean_nll": 11.22079,
+        "mean_kl": 9.67124,
+        "eff_bits_kv": 1.872,
+        "eff_bits_k": 1.872,
+        "rel_err_k": 1.38693,
+        "rel_err_v": 0.8244
+      },
+      "kivi_per_channel": {
+        "ppl": 8.6712,
+        "mean_nll": 2.16001,
+        "mean_kl": 0.20314,
+        "eff_bits_kv": 1.872,
+        "eff_bits_k": 1.873,
+        "rel_err_k": 0.41102,
+        "rel_err_v": 0.8244
+      },
+      "static_cd_k4_token": {
+        "ppl": 586.7123,
+        "mean_nll": 6.37453,
+        "mean_kl": 4.7713,
+        "eff_bits_kv": 2.059,
+        "eff_bits_k": 2.246,
+        "rel_err_k": 0.48899,
+        "rel_err_v": 0.8244
+      },
+      "static_cd_k8_token": {
+        "ppl": 245.8173,
+        "mean_nll": 5.50459,
+        "mean_kl": 3.88301,
+        "eff_bits_kv": 2.121,
+        "eff_bits_k": 2.371,
+        "rel_err_k": 0.43154,
+        "rel_err_v": 0.8244
+      },
+      "static_cd_k4_kivi": {
+        "ppl": 8.1946,
+        "mean_nll": 2.10348,
+        "mean_kl": 0.14537,
+        "eff_bits_kv": 2.059,
+        "eff_bits_k": 2.247,
+        "rel_err_k": 0.36624,
+        "rel_err_v": 0.8244
+      },
+      "static_cd_kv4_kivi": {
+        "ppl": 7.8576,
+        "mean_nll": 2.06148,
+        "mean_kl": 0.13369,
+        "eff_bits_kv": 2.309,
+        "eff_bits_k": 2.309,
+        "rel_err_k": 0.36616,
+        "rel_err_v": 0.67246
+      },
+      "static_cd_kv8_kivi": {
+        "ppl": 7.5583,
+        "mean_nll": 2.02264,
+        "mean_kl": 0.09446,
+        "eff_bits_kv": 2.402,
+        "eff_bits_k": 2.496,
+        "rel_err_k": 0.33888,
+        "rel_err_v": 0.67246
+      }
+    },
+    "2bit": {
+      "bf16_oracle": {
+        "ppl": 7.1155,
+        "mean_nll": 1.96227,
+        "mean_kl": 0.0,
+        "eff_bits_kv": 16.0,
+        "eff_bits_k": 16.0,
+        "rel_err_k": 0.0,
+        "rel_err_v": 0.0
+      },
+      "rtn_per_token": {
+        "ppl": 19443.0063,
+        "mean_nll": 9.87524,
+        "mean_kl": 8.3945,
+        "eff_bits_kv": 2.286,
+        "eff_bits_k": 2.286,
+        "rel_err_k": 0.99672,
+        "rel_err_v": 0.56804
+      },
+      "kivi_per_channel": {
+        "ppl": 7.4598,
+        "mean_nll": 2.00953,
+        "mean_kl": 0.0743,
+        "eff_bits_kv": 2.286,
+        "eff_bits_k": 2.287,
+        "rel_err_k": 0.27488,
+        "rel_err_v": 0.56804
+      },
+      "static_cd_k4_token": {
+        "ppl": 65.617,
+        "mean_nll": 4.18383,
+        "mean_kl": 2.40332,
+        "eff_bits_kv": 2.473,
+        "eff_bits_k": 2.66,
+        "rel_err_k": 0.37629,
+        "rel_err_v": 0.56804
+      },
+      "static_cd_k8_token": {
+        "ppl": 50.1797,
+        "mean_nll": 3.91561,
+        "mean_kl": 2.14916,
+        "eff_bits_kv": 2.535,
+        "eff_bits_k": 2.785,
+        "rel_err_k": 0.32865,
+        "rel_err_v": 0.56804
+      },
+      "static_cd_k4_kivi": {
+        "ppl": 7.2949,
+        "mean_nll": 1.98718,
+        "mean_kl": 0.0465,
+        "eff_bits_kv": 2.473,
+        "eff_bits_k": 2.661,
+        "rel_err_k": 0.24645,
+        "rel_err_v": 0.56804
+      },
+      "static_cd_kv4_kivi": {
+        "ppl": 7.2278,
+        "mean_nll": 1.97794,
+        "mean_kl": 0.04122,
+        "eff_bits_kv": 2.723,
+        "eff_bits_k": 2.723,
+        "rel_err_k": 0.24639,
+        "rel_err_v": 0.46642
+      },
+      "static_cd_kv8_kivi": {
+        "ppl": 7.2318,
+        "mean_nll": 1.97848,
+        "mean_kl": 0.03585,
+        "eff_bits_kv": 2.816,
+        "eff_bits_k": 2.91,
+        "rel_err_k": 0.22869,
+        "rel_err_v": 0.46642
+      }
+    },
+    "3bit": {
+      "bf16_oracle": {
+        "ppl": 7.1155,
+        "mean_nll": 1.96227,
+        "mean_kl": 0.0,
+        "eff_bits_kv": 16.0,
+        "eff_bits_k": 16.0,
+        "rel_err_k": 0.0,
+        "rel_err_v": 0.0
+      },
+      "rtn_per_token": {
+        "ppl": 129.2257,
+        "mean_nll": 4.86156,
+        "mean_kl": 3.3368,
+        "eff_bits_kv": 3.283,
+        "eff_bits_k": 3.283,
+        "rel_err_k": 0.40112,
+        "rel_err_v": 0.24366
+      },
+      "kivi_per_channel": {
+        "ppl": 7.2012,
+        "mean_nll": 1.97425,
+        "mean_kl": 0.0088,
+        "eff_bits_kv": 3.284,
+        "eff_bits_k": 3.284,
+        "rel_err_k": 0.11696,
+        "rel_err_v": 0.24366
+      },
+      "static_cd_k4_token": {
+        "ppl": 7.2808,
+        "mean_nll": 1.98524,
+        "mean_kl": 0.04665,
+        "eff_bits_kv": 3.47,
+        "eff_bits_k": 3.657,
+        "rel_err_k": 0.15753,
+        "rel_err_v": 0.24366
+      },
+      "static_cd_k8_token": {
+        "ppl": 7.1792,
+        "mean_nll": 1.97119,
+        "mean_kl": 0.02343,
+        "eff_bits_kv": 3.533,
+        "eff_bits_k": 3.782,
+        "rel_err_k": 0.13763,
+        "rel_err_v": 0.24366
+      },
+      "static_cd_k4_kivi": {
+        "ppl": 7.1748,
+        "mean_nll": 1.97058,
+        "mean_kl": 0.00781,
+        "eff_bits_kv": 3.471,
+        "eff_bits_k": 3.658,
+        "rel_err_k": 0.10491,
+        "rel_err_v": 0.24366
+      },
+      "static_cd_kv4_kivi": {
+        "ppl": 7.1413,
+        "mean_nll": 1.9659,
+        "mean_kl": 0.00795,
+        "eff_bits_kv": 3.72,
+        "eff_bits_k": 3.72,
+        "rel_err_k": 0.10489,
+        "rel_err_v": 0.19917
+      },
+      "static_cd_kv8_kivi": {
+        "ppl": 7.123,
+        "mean_nll": 1.96334,
+        "mean_kl": 0.00585,
+        "eff_bits_kv": 3.813,
+        "eff_bits_k": 3.907,
+        "rel_err_k": 0.09736,
+        "rel_err_v": 0.19917
+      }
+    }
+  },
+  "niah_summary": {
+    "1.58bit_ternary": {
+      "bf16_oracle": {
+        "niah_acc_pct": 100.0,
+        "hits": 10,
+        "total": 10,
+        "eff_bits_kv": 16.0
+      },
+      "rtn_per_token": {
+        "niah_acc_pct": 0.0,
+        "hits": 0,
+        "total": 10,
+        "eff_bits_kv": 1.854
+      },
+      "kivi_per_channel": {
+        "niah_acc_pct": 80.0,
+        "hits": 8,
+        "total": 10,
+        "eff_bits_kv": 1.857
+      },
+      "static_cd_k4_token": {
+        "niah_acc_pct": 0.0,
+        "hits": 0,
+        "total": 10,
+        "eff_bits_kv": 2.042
+      },
+      "static_cd_k8_token": {
+        "niah_acc_pct": 0.0,
+        "hits": 0,
+        "total": 10,
+        "eff_bits_kv": 2.104
+      },
+      "static_cd_k4_kivi": {
+        "niah_acc_pct": 100.0,
+        "hits": 10,
+        "total": 10,
+        "eff_bits_kv": 2.045
+      },
+      "static_cd_kv4_kivi": {
+        "niah_acc_pct": 100.0,
+        "hits": 10,
+        "total": 10,
+        "eff_bits_kv": 2.294
+      },
+      "static_cd_kv8_kivi": {
+        "niah_acc_pct": 100.0,
+        "hits": 10,
+        "total": 10,
+        "eff_bits_kv": 2.388
+      }
+    },
+    "2bit": {
+      "rtn_per_token": {
+        "niah_acc_pct": 0.0,
+        "hits": 0,
+        "total": 10,
+        "eff_bits_kv": 2.269
+      },
+      "kivi_per_channel": {
+        "niah_acc_pct": 100.0,
+        "hits": 10,
+        "total": 10,
+        "eff_bits_kv": 2.272
+      },
+      "static_cd_k4_token": {
+        "niah_acc_pct": 40.0,
+        "hits": 4,
+        "total": 10,
+        "eff_bits_kv": 2.456
+      },
+      "static_cd_k8_token": {
+        "niah_acc_pct": 50.0,
+        "hits": 5,
+        "total": 10,
+        "eff_bits_kv": 2.518
+      },
+      "static_cd_k4_kivi": {
+        "niah_acc_pct": 100.0,
+        "hits": 10,
+        "total": 10,
+        "eff_bits_kv": 2.459
+      },
+      "static_cd_kv4_kivi": {
+        "niah_acc_pct": 100.0,
+        "hits": 10,
+        "total": 10,
+        "eff_bits_kv": 2.709
+      },
+      "static_cd_kv8_kivi": {
+        "niah_acc_pct": 100.0,
+        "hits": 10,
+        "total": 10,
+        "eff_bits_kv": 2.802
+      }
+    }
+  }
+}

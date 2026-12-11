@@ -1,0 +1,920 @@
+{
+  "experiment_id": "Q11-E003-MBPP-CODE-TTT-DISCOVER",
+  "timestamp_utc": "2026-12-09T23:35:24Z",
+  "elapsed_total_sec": 1472.6,
+  "model": "Qwen/Qwen3-4B",
+  "summary": {
+    "n_scanned": 80,
+    "frozen_greedy_pass": 49,
+    "n_hard_evaluated": 30,
+    "hard_bon16_pass": 8,
+    "hard_adamw_pass": 7,
+    "hard_minsr_pass": 8,
+    "mean_dw_adamw": 0.5035,
+    "mean_dw_minsr": 0.0316,
+    "mean_ret_drift_adamw": -0.05535,
+    "mean_ret_drift_minsr": -0.02332
+  },
+  "results": [
+    {
+      "task_id": 16,
+      "frozen_bon16": {
+        "best_vis_pass": true,
+        "best_vis_reward": 1.0,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 2,
+        "hidden_n_total": 3
+      },
+      "ttt_rwr_adamw": {
+        "best_vis_pass": true,
+        "best_vis_reward": 1.0,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 2,
+        "hidden_n_total": 3,
+        "train_s": 7.94,
+        "delta_w_frob": 0.4781,
+        "ret_drift": -0.02215
+      },
+      "ttt_minsr_discover": {
+        "best_vis_pass": true,
+        "best_vis_reward": 1.0,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 2,
+        "hidden_n_total": 3,
+        "train_s": 8.02,
+        "delta_w_frob": 0.0322,
+        "ret_drift": 0.02194
+      }
+    },
+    {
+      "task_id": 20,
+      "frozen_bon16": {
+        "best_vis_pass": false,
+        "best_vis_reward": 0.1,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "hidden_n_total": 3
+      },
+      "ttt_rwr_adamw": {
+        "best_vis_pass": false,
+        "best_vis_reward": 0.1,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "hidden_n_total": 3,
+        "train_s": 4.88,
+        "delta_w_frob": 0.5478,
+        "ret_drift": -0.02151
+      },
+      "ttt_minsr_discover": {
+        "best_vis_pass": false,
+        "best_vis_reward": 0.1,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "hidden_n_total": 3,
+        "train_s": 4.9,
+        "delta_w_frob": 0.0183,
+        "ret_drift": -0.05491
+      }
+    },
+    {
+      "task_id": 56,
+      "frozen_bon16": {
+        "best_vis_pass": true,
+        "best_vis_reward": 1.0,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 2,
+        "hidden_n_total": 3
+      },
+      "ttt_rwr_adamw": {
+        "best_vis_pass": true,
+        "best_vis_reward": 1.0,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 2,
+        "hidden_n_total": 3,
+        "train_s": 6.83,
+        "delta_w_frob": 0.5383,
+        "ret_drift": -0.01352
+      },
+      "ttt_minsr_discover": {
+        "best_vis_pass": true,
+        "best_vis_reward": 1.0,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 2,
+        "hidden_n_total": 3,
+        "train_s": 6.88,
+        "delta_w_frob": 0.0208,
+        "ret_drift": -0.04358
+      }
+    },
+    {
+      "task_id": 61,
+      "frozen_bon16": {
+        "best_vis_pass": true,
+        "best_vis_reward": 1.0,
+        "hidden_all_pass": true,
+        "hidden_n_passed": 3,
+        "hidden_n_total": 3
+      },
+      "ttt_rwr_adamw": {
+        "best_vis_pass": true,
+        "best_vis_reward": 1.0,
+        "hidden_all_pass": true,
+        "hidden_n_passed": 3,
+        "hidden_n_total": 3,
+        "train_s": 7.83,
+        "delta_w_frob": 0.4639,
+        "ret_drift": -0.04509
+      },
+      "ttt_minsr_discover": {
+        "best_vis_pass": true,
+        "best_vis_reward": 1.0,
+        "hidden_all_pass": true,
+        "hidden_n_passed": 3,
+        "hidden_n_total": 3,
+        "train_s": 7.82,
+        "delta_w_frob": 0.0389,
+        "ret_drift": -0.01265
+      }
+    },
+    {
+      "task_id": 63,
+      "frozen_bon16": {
+        "best_vis_pass": false,
+        "best_vis_reward": 0.1,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "hidden_n_total": 3
+      },
+      "ttt_rwr_adamw": {
+        "best_vis_pass": false,
+        "best_vis_reward": 0.1,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 2,
+        "hidden_n_total": 3,
+        "train_s": 8.72,
+        "delta_w_frob": 0.5356,
+        "ret_drift": -0.12349
+      },
+      "ttt_minsr_discover": {
+        "best_vis_pass": false,
+        "best_vis_reward": 0.1,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "hidden_n_total": 3,
+        "train_s": 7.84,
+        "delta_w_frob": 0.02,
+        "ret_drift": -0.00947
+      }
+    },
+    {
+      "task_id": 67,
+      "frozen_bon16": {
+        "best_vis_pass": true,
+        "best_vis_reward": 1.0,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 1,
+        "hidden_n_total": 3
+      },
+      "ttt_rwr_adamw": {
+        "best_vis_pass": true,
+        "best_vis_reward": 1.0,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 1,
+        "hidden_n_total": 3,
+        "train_s": 6.2,
+        "delta_w_frob": 0.5245,
+        "ret_drift": -0.01546
+      },
+      "ttt_minsr_discover": {
+        "best_vis_pass": true,
+        "best_vis_reward": 1.0,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 1,
+        "hidden_n_total": 3,
+        "train_s": 5.95,
+        "delta_w_frob": 0.0441,
+        "ret_drift": -0.01173
+      }
+    },
+    {
+      "task_id": 71,
+      "frozen_bon16": {
+        "best_vis_pass": false,
+        "best_vis_reward": 0.1,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "hidden_n_total": 3
+      },
+      "ttt_rwr_adamw": {
+        "best_vis_pass": false,
+        "best_vis_reward": 0.1,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "hidden_n_total": 3,
+        "train_s": 6.82,
+        "delta_w_frob": 0.4871,
+        "ret_drift": -0.01652
+      },
+      "ttt_minsr_discover": {
+        "best_vis_pass": false,
+        "best_vis_reward": 0.1,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "hidden_n_total": 3,
+        "train_s": 6.84,
+        "delta_w_frob": 0.0265,
+        "ret_drift": -0.03115
+      }
+    },
+    {
+      "task_id": 72,
+      "frozen_bon16": {
+        "best_vis_pass": false,
+        "best_vis_reward": 0.1,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "hidden_n_total": 3
+      },
+      "ttt_rwr_adamw": {
+        "best_vis_pass": false,
+        "best_vis_reward": 0.1,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "hidden_n_total": 3,
+        "train_s": 4.89,
+        "delta_w_frob": 0.5503,
+        "ret_drift": 0.01702
+      },
+      "ttt_minsr_discover": {
+        "best_vis_pass": true,
+        "best_vis_reward": 1.0,
+        "hidden_all_pass": true,
+        "hidden_n_passed": 3,
+        "hidden_n_total": 3,
+        "train_s": 4.96,
+        "delta_w_frob": 0.0182,
+        "ret_drift": -0.01619
+      }
+    },
+    {
+      "task_id": 74,
+      "frozen_bon16": {
+        "best_vis_pass": true,
+        "best_vis_reward": 1.0,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 2,
+        "hidden_n_total": 3
+      },
+      "ttt_rwr_adamw": {
+        "best_vis_pass": true,
+        "best_vis_reward": 1.0,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 2,
+        "hidden_n_total": 3,
+        "train_s": 7.84,
+        "delta_w_frob": 0.5439,
+        "ret_drift": -0.01561
+      },
+      "ttt_minsr_discover": {
+        "best_vis_pass": true,
+        "best_vis_reward": 1.0,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 2,
+        "hidden_n_total": 3,
+        "train_s": 7.84,
+        "delta_w_frob": 0.1236,
+        "ret_drift": -0.01919
+      }
+    },
+    {
+      "task_id": 77,
+      "frozen_bon16": {
+        "best_vis_pass": true,
+        "best_vis_reward": 1.0,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 2,
+        "hidden_n_total": 3
+      },
+      "ttt_rwr_adamw": {
+        "best_vis_pass": false,
+        "best_vis_reward": 0.1,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "hidden_n_total": 3,
+        "train_s": 7.83,
+        "delta_w_frob": 0.5469,
+        "ret_drift": -0.04654
+      },
+      "ttt_minsr_discover": {
+        "best_vis_pass": false,
+        "best_vis_reward": 0.1,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "hidden_n_total": 3,
+        "train_s": 7.83,
+        "delta_w_frob": 0.0101,
+        "ret_drift": -0.04377
+      }
+    },
+    {
+      "task_id": 80,
+      "frozen_bon16": {
+        "best_vis_pass": true,
+        "best_vis_reward": 1.0,
+        "hidden_all_pass": true,
+        "hidden_n_passed": 3,
+        "hidden_n_total": 3
+      },
+      "ttt_rwr_adamw": {
+        "best_vis_pass": true,
+        "best_vis_reward": 1.0,
+        "hidden_all_pass": true,
+        "hidden_n_passed": 3,
+        "hidden_n_total": 3,
+        "train_s": 7.75,
+        "delta_w_frob": 0.5574,
+        "ret_drift": -0.10644
+      },
+      "ttt_minsr_discover": {
+        "best_vis_pass": true,
+        "best_vis_reward": 1.0,
+        "hidden_all_pass": true,
+        "hidden_n_passed": 3,
+        "hidden_n_total": 3,
+        "train_s": 7.96,
+        "delta_w_frob": 0.0484,
+        "ret_drift": -0.05403
+      }
+    },
+    {
+      "task_id": 83,
+      "frozen_bon16": {
+        "best_vis_pass": false,
+        "best_vis_reward": 0.1,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "hidden_n_total": 3
+      },
+      "ttt_rwr_adamw": {
+        "best_vis_pass": false,
+        "best_vis_reward": 0.1,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "hidden_n_total": 3,
+        "train_s": 7.79,
+        "delta_w_frob": 0.42,
+        "ret_drift": -0.09868
+      },
+      "ttt_minsr_discover": {
+        "best_vis_pass": false,
+        "best_vis_reward": 0.1,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "hidden_n_total": 3,
+        "train_s": 7.86,
+        "delta_w_frob": 0.0113,
+        "ret_drift": 0.00159
+      }
+    },
+    {
+      "task_id": 84,
+      "frozen_bon16": {
+        "best_vis_pass": false,
+        "best_vis_reward": 0.1,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "hidden_n_total": 3
+      },
+      "ttt_rwr_adamw": {
+        "best_vis_pass": false,
+        "best_vis_reward": 0.1,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "hidden_n_total": 3,
+        "train_s": 7.8,
+        "delta_w_frob": 0.4401,
+        "ret_drift": -0.08507
+      },
+      "ttt_minsr_discover": {
+        "best_vis_pass": false,
+        "best_vis_reward": 0.1,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "hidden_n_total": 3,
+        "train_s": 7.84,
+        "delta_w_frob": 0.0268,
+        "ret_drift": -0.00869
+      }
+    },
+    {
+      "task_id": 87,
+      "frozen_bon16": {
+        "best_vis_pass": true,
+        "best_vis_reward": 1.0,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 1,
+        "hidden_n_total": 3
+      },
+      "ttt_rwr_adamw": {
+        "best_vis_pass": true,
+        "best_vis_reward": 1.0,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 1,
+        "hidden_n_total": 3,
+        "train_s": 7.67,
+        "delta_w_frob": 0.5456,
+        "ret_drift": -0.10697
+      },
+      "ttt_minsr_discover": {
+        "best_vis_pass": true,
+        "best_vis_reward": 1.0,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 1,
+        "hidden_n_total": 3,
+        "train_s": 7.74,
+        "delta_w_frob": 0.0235,
+        "ret_drift": -0.02423
+      }
+    },
+    {
+      "task_id": 88,
+      "frozen_bon16": {
+        "best_vis_pass": true,
+        "best_vis_reward": 1.0,
+        "hidden_all_pass": true,
+        "hidden_n_passed": 3,
+        "hidden_n_total": 3
+      },
+      "ttt_rwr_adamw": {
+        "best_vis_pass": true,
+        "best_vis_reward": 1.0,
+        "hidden_all_pass": true,
+        "hidden_n_passed": 3,
+        "hidden_n_total": 3,
+        "train_s": 6.79,
+        "delta_w_frob": 0.503,
+        "ret_drift": -0.10538
+      },
+      "ttt_minsr_discover": {
+        "best_vis_pass": true,
+        "best_vis_reward": 1.0,
+        "hidden_all_pass": true,
+        "hidden_n_passed": 3,
+        "hidden_n_total": 3,
+        "train_s": 6.87,
+        "delta_w_frob": 0.0288,
+        "ret_drift": -0.01349
+      }
+    },
+    {
+      "task_id": 97,
+      "frozen_bon16": {
+        "best_vis_pass": true,
+        "best_vis_reward": 1.0,
+        "hidden_all_pass": true,
+        "hidden_n_passed": 3,
+        "hidden_n_total": 3
+      },
+      "ttt_rwr_adamw": {
+        "best_vis_pass": true,
+        "best_vis_reward": 1.0,
+        "hidden_all_pass": true,
+        "hidden_n_passed": 3,
+        "hidden_n_total": 3,
+        "train_s": 6.9,
+        "delta_w_frob": 0.506,
+        "ret_drift": -0.0882
+      },
+      "ttt_minsr_discover": {
+        "best_vis_pass": true,
+        "best_vis_reward": 1.0,
+        "hidden_all_pass": true,
+        "hidden_n_passed": 3,
+        "hidden_n_total": 3,
+        "train_s": 6.8,
+        "delta_w_frob": 0.0282,
+        "ret_drift": -0.03919
+      }
+    },
+    {
+      "task_id": 100,
+      "frozen_bon16": {
+        "best_vis_pass": true,
+        "best_vis_reward": 1.0,
+        "hidden_all_pass": true,
+        "hidden_n_passed": 3,
+        "hidden_n_total": 3
+      },
+      "ttt_rwr_adamw": {
+        "best_vis_pass": true,
+        "best_vis_reward": 1.0,
+        "hidden_all_pass": true,
+        "hidden_n_passed": 3,
+        "hidden_n_total": 3,
+        "train_s": 6.0,
+        "delta_w_frob": 0.5774,
+        "ret_drift": -0.02194
+      },
+      "ttt_minsr_discover": {
+        "best_vis_pass": true,
+        "best_vis_reward": 1.0,
+        "hidden_all_pass": true,
+        "hidden_n_passed": 3,
+        "hidden_n_total": 3,
+        "train_s": 5.97,
+        "delta_w_frob": 0.0831,
+        "ret_drift": -0.01408
+      }
+    },
+    {
+      "task_id": 102,
+      "frozen_bon16": {
+        "best_vis_pass": true,
+        "best_vis_reward": 1.0,
+        "hidden_all_pass": true,
+        "hidden_n_passed": 3,
+        "hidden_n_total": 3
+      },
+      "ttt_rwr_adamw": {
+        "best_vis_pass": true,
+        "best_vis_reward": 1.0,
+        "hidden_all_pass": true,
+        "hidden_n_passed": 3,
+        "hidden_n_total": 3,
+        "train_s": 7.78,
+        "delta_w_frob": 0.4884,
+        "ret_drift": -0.07784
+      },
+      "ttt_minsr_discover": {
+        "best_vis_pass": true,
+        "best_vis_reward": 1.0,
+        "hidden_all_pass": true,
+        "hidden_n_passed": 3,
+        "hidden_n_total": 3,
+        "train_s": 7.87,
+        "delta_w_frob": 0.0361,
+        "ret_drift": -0.03582
+      }
+    },
+    {
+      "task_id": 103,
+      "frozen_bon16": {
+        "best_vis_pass": false,
+        "best_vis_reward": 0.1,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "hidden_n_total": 3
+      },
+      "ttt_rwr_adamw": {
+        "best_vis_pass": false,
+        "best_vis_reward": 0.1,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "hidden_n_total": 3,
+        "train_s": 5.79,
+        "delta_w_frob": 0.4838,
+        "ret_drift": -0.04379
+      },
+      "ttt_minsr_discover": {
+        "best_vis_pass": false,
+        "best_vis_reward": 0.1,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "hidden_n_total": 3,
+        "train_s": 5.91,
+        "delta_w_frob": 0.02,
+        "ret_drift": -0.04246
+      }
+    },
+    {
+      "task_id": 104,
+      "frozen_bon16": {
+        "best_vis_pass": true,
+        "best_vis_reward": 1.0,
+        "hidden_all_pass": true,
+        "hidden_n_passed": 3,
+        "hidden_n_total": 3
+      },
+      "ttt_rwr_adamw": {
+        "best_vis_pass": true,
+        "best_vis_reward": 1.0,
+        "hidden_all_pass": true,
+        "hidden_n_passed": 3,
+        "hidden_n_total": 3,
+        "train_s": 7.76,
+        "delta_w_frob": 0.535,
+        "ret_drift": -0.13526
+      },
+      "ttt_minsr_discover": {
+        "best_vis_pass": true,
+        "best_vis_reward": 1.0,
+        "hidden_all_pass": true,
+        "hidden_n_passed": 3,
+        "hidden_n_total": 3,
+        "train_s": 7.77,
+        "delta_w_frob": 0.0382,
+        "ret_drift": -0.01421
+      }
+    },
+    {
+      "task_id": 111,
+      "frozen_bon16": {
+        "best_vis_pass": false,
+        "best_vis_reward": 0.1,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "hidden_n_total": 3
+      },
+      "ttt_rwr_adamw": {
+        "best_vis_pass": false,
+        "best_vis_reward": 0.1,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "hidden_n_total": 3,
+        "train_s": 8.47,
+        "delta_w_frob": 0.4233,
+        "ret_drift": -0.02912
+      },
+      "ttt_minsr_discover": {
+        "best_vis_pass": false,
+        "best_vis_reward": 0.1,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "hidden_n_total": 3,
+        "train_s": 7.94,
+        "delta_w_frob": 0.0154,
+        "ret_drift": -0.04142
+      }
+    },
+    {
+      "task_id": 117,
+      "frozen_bon16": {
+        "best_vis_pass": false,
+        "best_vis_reward": 0.1,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "hidden_n_total": 3
+      },
+      "ttt_rwr_adamw": {
+        "best_vis_pass": false,
+        "best_vis_reward": 0.1,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "hidden_n_total": 3,
+        "train_s": 6.7,
+        "delta_w_frob": 0.5339,
+        "ret_drift": -0.00671
+      },
+      "ttt_minsr_discover": {
+        "best_vis_pass": false,
+        "best_vis_reward": 0.1,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "hidden_n_total": 3,
+        "train_s": 6.9,
+        "delta_w_frob": 0.0225,
+        "ret_drift": -0.0121
+      }
+    },
+    {
+      "task_id": 119,
+      "frozen_bon16": {
+        "best_vis_pass": true,
+        "best_vis_reward": 1.0,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 1,
+        "hidden_n_total": 3
+      },
+      "ttt_rwr_adamw": {
+        "best_vis_pass": true,
+        "best_vis_reward": 1.0,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "hidden_n_total": 3,
+        "train_s": 8.0,
+        "delta_w_frob": 0.4372,
+        "ret_drift": -0.04416
+      },
+      "ttt_minsr_discover": {
+        "best_vis_pass": true,
+        "best_vis_reward": 1.0,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 1,
+        "hidden_n_total": 3,
+        "train_s": 7.97,
+        "delta_w_frob": 0.0166,
+        "ret_drift": -0.01565
+      }
+    },
+    {
+      "task_id": 123,
+      "frozen_bon16": {
+        "best_vis_pass": true,
+        "best_vis_reward": 1.0,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "hidden_n_total": 3
+      },
+      "ttt_rwr_adamw": {
+        "best_vis_pass": true,
+        "best_vis_reward": 1.0,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "hidden_n_total": 3,
+        "train_s": 7.63,
+        "delta_w_frob": 0.4775,
+        "ret_drift": -0.05767
+      },
+      "ttt_minsr_discover": {
+        "best_vis_pass": true,
+        "best_vis_reward": 1.0,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "hidden_n_total": 3,
+        "train_s": 7.93,
+        "delta_w_frob": 0.0299,
+        "ret_drift": 0.00784
+      }
+    },
+    {
+      "task_id": 125,
+      "frozen_bon16": {
+        "best_vis_pass": false,
+        "best_vis_reward": 0.1,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "hidden_n_total": 3
+      },
+      "ttt_rwr_adamw": {
+        "best_vis_pass": false,
+        "best_vis_reward": 0.1,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "hidden_n_total": 3,
+        "train_s": 4.62,
+        "delta_w_frob": 0.5436,
+        "ret_drift": -0.04495
+      },
+      "ttt_minsr_discover": {
+        "best_vis_pass": false,
+        "best_vis_reward": 0.1,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "hidden_n_total": 3,
+        "train_s": 4.75,
+        "delta_w_frob": 0.0394,
+        "ret_drift": -8e-05
+      }
+    },
+    {
+      "task_id": 126,
+      "frozen_bon16": {
+        "best_vis_pass": false,
+        "best_vis_reward": 0.1,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "hidden_n_total": 3
+      },
+      "ttt_rwr_adamw": {
+        "best_vis_pass": false,
+        "best_vis_reward": 0.1,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "hidden_n_total": 3,
+        "train_s": 7.74,
+        "delta_w_frob": 0.4563,
+        "ret_drift": -0.06324
+      },
+      "ttt_minsr_discover": {
+        "best_vis_pass": false,
+        "best_vis_reward": 0.1,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "hidden_n_total": 3,
+        "train_s": 7.51,
+        "delta_w_frob": 0.0245,
+        "ret_drift": -0.05105
+      }
+    },
+    {
+      "task_id": 128,
+      "frozen_bon16": {
+        "best_vis_pass": true,
+        "best_vis_reward": 1.0,
+        "hidden_all_pass": true,
+        "hidden_n_passed": 3,
+        "hidden_n_total": 3
+      },
+      "ttt_rwr_adamw": {
+        "best_vis_pass": false,
+        "best_vis_reward": 0.1,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "hidden_n_total": 3,
+        "train_s": 7.4,
+        "delta_w_frob": 0.5122,
+        "ret_drift": -0.05246
+      },
+      "ttt_minsr_discover": {
+        "best_vis_pass": false,
+        "best_vis_reward": 0.1,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "hidden_n_total": 3,
+        "train_s": 7.44,
+        "delta_w_frob": 0.0088,
+        "ret_drift": -0.00873
+      }
+    },
+    {
+      "task_id": 130,
+      "frozen_bon16": {
+        "best_vis_pass": true,
+        "best_vis_reward": 1.0,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 1,
+        "hidden_n_total": 3
+      },
+      "ttt_rwr_adamw": {
+        "best_vis_pass": true,
+        "best_vis_reward": 1.0,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 1,
+        "hidden_n_total": 3,
+        "train_s": 7.37,
+        "delta_w_frob": 0.5148,
+        "ret_drift": -0.09176
+      },
+      "ttt_minsr_discover": {
+        "best_vis_pass": true,
+        "best_vis_reward": 1.0,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 1,
+        "hidden_n_total": 3,
+        "train_s": 7.67,
+        "delta_w_frob": 0.0683,
+        "ret_drift": -0.05678
+      }
+    },
+    {
+      "task_id": 131,
+      "frozen_bon16": {
+        "best_vis_pass": true,
+        "best_vis_reward": 1.0,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 2,
+        "hidden_n_total": 3
+      },
+      "ttt_rwr_adamw": {
+        "best_vis_pass": true,
+        "best_vis_reward": 1.0,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 2,
+        "hidden_n_total": 3,
+        "train_s": 7.41,
+        "delta_w_frob": 0.3717,
+        "ret_drift": -0.05727
+      },
+      "ttt_minsr_discover": {
+        "best_vis_pass": true,
+        "best_vis_reward": 1.0,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 2,
+        "hidden_n_total": 3,
+        "train_s": 7.49,
+        "delta_w_frob": 0.0112,
+        "ret_drift": -0.05703
+      }
+    },
+    {
+      "task_id": 138,
+      "frozen_bon16": {
+        "best_vis_pass": false,
+        "best_vis_reward": 0.1,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "hidden_n_total": 3
+      },
+      "ttt_rwr_adamw": {
+        "best_vis_pass": false,
+        "best_vis_reward": 0.1,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "hidden_n_total": 3,
+        "train_s": 5.54,
+        "delta_w_frob": 0.5608,
+        "ret_drift": -0.04063
+      },
+      "ttt_minsr_discover": {
+        "best_vis_pass": false,
+        "best_vis_reward": 0.1,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "hidden_n_total": 3,
+        "train_s": 5.64,
+        "delta_w_frob": 0.0149,
+        "ret_drift": 0.00068
+      }
+    }
+  ]
+}

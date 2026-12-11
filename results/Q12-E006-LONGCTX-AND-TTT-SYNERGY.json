@@ -1,0 +1,885 @@
+{
+  "experiment_id": "Q12-E006-LONGCTX-AND-TTT-SYNERGY",
+  "timestamp_utc": "2026-12-10T09:49:51Z",
+  "elapsed_sec": 712.2,
+  "model": "Qwen/Qwen3-4B",
+  "gpu_name": "NVIDIA GeForce RTX 3090",
+  "part_a_longctx_niah": {
+    "ctx_4096": {
+      "bf16_oracle": {
+        "passkey_pct": 80.0,
+        "hits": 4,
+        "total": 5,
+        "eff_bits": 16.0,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "157832",
+            "pred": "157832.\n\nThe secret veri"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "525267",
+            "pred": "The answer is: 525267"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "415626",
+            "pred": "415626\n\nThe secret verif"
+          },
+          "70%": {
+            "hit": false,
+            "passkey": "574920",
+            "pred": "The secret verification "
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "961087",
+            "pred": "The answer is: 961087"
+          }
+        }
+      },
+      "1.58b_rtn_token": {
+        "passkey_pct": 0.0,
+        "hits": 0,
+        "total": 5,
+        "eff_bits": 1.849,
+        "by_depth": {
+          "10%": {
+            "hit": false,
+            "passkey": "157832",
+            "pred": "the the the dur the the "
+          },
+          "30%": {
+            "hit": false,
+            "passkey": "525267",
+            "pred": "the support du. the \u201c Du"
+          },
+          "50%": {
+            "hit": false,
+            "passkey": "415626",
+            "pred": "11\n\n\n1,9 the the,,"
+          },
+          "70%": {
+            "hit": false,
+            "passkey": "574920",
+            "pred": "the\u200b $.\n the Armed242"
+          },
+          "90%": {
+            "hit": false,
+            "passkey": "961087",
+            "pred": "the target1 I 1  I J"
+          }
+        }
+      },
+      "1.58b_kivi": {
+        "passkey_pct": 60.0,
+        "hits": 3,
+        "total": 5,
+        "eff_bits": 1.85,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "157832",
+            "pred": "Answer: 157832\nOkay"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "525267",
+            "pred": "525267\n\nThe secret verif"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "415626",
+            "pred": "The answer is: 415626"
+          },
+          "70%": {
+            "hit": false,
+            "passkey": "574920",
+            "pred": "The secret verification "
+          },
+          "90%": {
+            "hit": false,
+            "passkey": "961087",
+            "pred": "The secret verification "
+          }
+        }
+      },
+      "1.58b_cd_k4_kivi": {
+        "passkey_pct": 40.0,
+        "hits": 2,
+        "total": 5,
+        "eff_bits": 2.037,
+        "by_depth": {
+          "10%": {
+            "hit": false,
+            "passkey": "157832",
+            "pred": "no text, no explanations"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "525267",
+            "pred": "525267\n\nOkay, let me"
+          },
+          "50%": {
+            "hit": false,
+            "passkey": "415626",
+            "pred": "The secret verification "
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "574920",
+            "pred": "574920\n\nThe secret verif"
+          },
+          "90%": {
+            "hit": false,
+            "passkey": "961087",
+            "pred": "9 9 9 9 9 9"
+          }
+        }
+      },
+      "1.58b_cd_kv8_kivi": {
+        "passkey_pct": 80.0,
+        "hits": 4,
+        "total": 5,
+        "eff_bits": 2.381,
+        "by_depth": {
+          "10%": {
+            "hit": false,
+            "passkey": "157832",
+            "pred": "The exact 6-digit secret"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "525267",
+            "pred": "Answer:\n525267\nAnswer:"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "415626",
+            "pred": "The answer is: 415626"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "574920",
+            "pred": "574920\n\nThe exact 6"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "961087",
+            "pred": "961087\n\nOkay, let me"
+          }
+        }
+      },
+      "2b_rtn_token": {
+        "passkey_pct": 0.0,
+        "hits": 0,
+        "total": 5,
+        "eff_bits": 2.264,
+        "by_depth": {
+          "10%": {
+            "hit": false,
+            "passkey": "157832",
+            "pred": "and many , as as to to t"
+          },
+          "30%": {
+            "hit": false,
+            "passkey": "525267",
+            "pred": "as the  ' by , among the"
+          },
+          "50%": {
+            "hit": false,
+            "passkey": "415626",
+            "pred": "( 250 American , 1666"
+          },
+          "70%": {
+            "hit": false,
+            "passkey": "574920",
+            "pred": "4022 @.@ 1 @.@"
+          },
+          "90%": {
+            "hit": false,
+            "passkey": "961087",
+            "pred": "1 2. @  1 @ 1"
+          }
+        }
+      },
+      "2b_kivi": {
+        "passkey_pct": 80.0,
+        "hits": 4,
+        "total": 5,
+        "eff_bits": 2.265,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "157832",
+            "pred": "157832\n\nOkay, so I"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "525267",
+            "pred": "The answer is: 525267"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "415626",
+            "pred": "The answer is: 415626"
+          },
+          "70%": {
+            "hit": false,
+            "passkey": "574920",
+            "pred": "The secret verification "
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "961087",
+            "pred": "961087\nOkay, let me"
+          }
+        }
+      },
+      "2b_cd_k8_token": {
+        "passkey_pct": 40.0,
+        "hits": 2,
+        "total": 5,
+        "eff_bits": 2.513,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "157832",
+            "pred": "157832\n\nOkay, let's"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "525267",
+            "pred": "The answer is 525267."
+          },
+          "50%": {
+            "hit": false,
+            "passkey": "415626",
+            "pred": "415662, 415"
+          },
+          "70%": {
+            "hit": false,
+            "passkey": "574920",
+            "pred": "24,34 44 24"
+          },
+          "90%": {
+            "hit": false,
+            "passkey": "961087",
+            "pred": "5, 2,8, 2,"
+          }
+        }
+      },
+      "2b_cd_kv8_kivi": {
+        "passkey_pct": 80.0,
+        "hits": 4,
+        "total": 5,
+        "eff_bits": 2.795,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "157832",
+            "pred": "157832.\n\nThe secret veri"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "525267",
+            "pred": "The answer is: 525267"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "415626",
+            "pred": "415626\n\nOkay, let me"
+          },
+          "70%": {
+            "hit": false,
+            "passkey": "574920",
+            "pred": "The secret verification "
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "961087",
+            "pred": "The answer is: 961087"
+          }
+        }
+      }
+    },
+    "ctx_8192": {
+      "bf16_oracle": {
+        "passkey_pct": 80.0,
+        "hits": 4,
+        "total": 5,
+        "eff_bits": 16.0,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "415516",
+            "pred": "415516\n\nThe secret verif"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "317934",
+            "pred": "The answer is: 317934"
+          },
+          "50%": {
+            "hit": false,
+            "passkey": "956588",
+            "pred": "The secret verification "
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "829127",
+            "pred": "829127\n\nThe secret verif"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "599530",
+            "pred": "The answer is: 599530"
+          }
+        }
+      },
+      "1.58b_rtn_token": {
+        "passkey_pct": 0.0,
+        "hits": 0,
+        "total": 5,
+        "eff_bits": 1.842,
+        "by_depth": {
+          "10%": {
+            "hit": false,
+            "passkey": "415516",
+            "pred": "and and com ,, power, th"
+          },
+          "30%": {
+            "hit": false,
+            "passkey": "317934",
+            "pred": "and the\n and and and the"
+          },
+          "50%": {
+            "hit": false,
+            "passkey": "956588",
+            "pred": "du\n 10 \n1\n for 3"
+          },
+          "70%": {
+            "hit": false,
+            "passkey": "829127",
+            "pred": "according,. one,4 99. F "
+          },
+          "90%": {
+            "hit": false,
+            "passkey": "599530",
+            "pred": "4 by the  the and the ( "
+          }
+        }
+      },
+      "1.58b_kivi": {
+        "passkey_pct": 0.0,
+        "hits": 0,
+        "total": 5,
+        "eff_bits": 1.842,
+        "by_depth": {
+          "10%": {
+            "hit": false,
+            "passkey": "415516",
+            "pred": "The secret verification "
+          },
+          "30%": {
+            "hit": false,
+            "passkey": "317934",
+            "pred": "3 1 7 9 3 3"
+          },
+          "50%": {
+            "hit": false,
+            "passkey": "956588",
+            "pred": "987456\n\nThe secret verif"
+          },
+          "70%": {
+            "hit": false,
+            "passkey": "829127",
+            "pred": "82912Y\n\nThe text is a"
+          },
+          "90%": {
+            "hit": false,
+            "passkey": "599530",
+            "pred": "600000\n 60"
+          }
+        }
+      },
+      "1.58b_cd_k4_kivi": {
+        "passkey_pct": 60.0,
+        "hits": 3,
+        "total": 5,
+        "eff_bits": 2.03,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "415516",
+            "pred": "415516\n\nThe secret verif"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "317934",
+            "pred": "317934\n\nThe secret verif"
+          },
+          "50%": {
+            "hit": false,
+            "passkey": "956588",
+            "pred": "956500\n\nThe 6-digit"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "829127",
+            "pred": "Answer: 829127\nAnswer"
+          },
+          "90%": {
+            "hit": false,
+            "passkey": "599530",
+            "pred": "123456, 123"
+          }
+        }
+      },
+      "1.58b_cd_kv8_kivi": {
+        "passkey_pct": 80.0,
+        "hits": 4,
+        "total": 5,
+        "eff_bits": 2.373,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "415516",
+            "pred": "The answer is: 415516"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "317934",
+            "pred": "The answer is: 317934"
+          },
+          "50%": {
+            "hit": false,
+            "passkey": "956588",
+            "pred": "The answer is: 956589"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "829127",
+            "pred": "829127\n\n8291"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "599530",
+            "pred": "599530 or 599"
+          }
+        }
+      },
+      "2b_rtn_token": {
+        "passkey_pct": 0.0,
+        "hits": 0,
+        "total": 5,
+        "eff_bits": 2.257,
+        "by_depth": {
+          "10%": {
+            "hit": false,
+            "passkey": "415516",
+            "pred": "the and of1 who @- for t"
+          },
+          "30%": {
+            "hit": false,
+            "passkey": "317934",
+            "pred": "and the.11 . The000 , ."
+          },
+          "50%": {
+            "hit": false,
+            "passkey": "956588",
+            "pred": "11 1.@.. ,\u7eab. @"
+          },
+          "70%": {
+            "hit": false,
+            "passkey": "829127",
+            "pred": "19@\n\n , @. /"
+          },
+          "90%": {
+            "hit": false,
+            "passkey": "599530",
+            "pred": "W .  T1-@,@ and @  ,"
+          }
+        }
+      },
+      "2b_kivi": {
+        "passkey_pct": 60.0,
+        "hits": 3,
+        "total": 5,
+        "eff_bits": 2.257,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "415516",
+            "pred": "415516.\n\nThe secret veri"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "317934",
+            "pred": "The answer is: 317934"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "956588",
+            "pred": "956588\n\nThe secret verif"
+          },
+          "70%": {
+            "hit": false,
+            "passkey": "829127",
+            "pred": "Okay, let's see. The use"
+          },
+          "90%": {
+            "hit": false,
+            "passkey": "599530",
+            "pred": "The secret verification "
+          }
+        }
+      },
+      "2b_cd_k8_token": {
+        "passkey_pct": 0.0,
+        "hits": 0,
+        "total": 5,
+        "eff_bits": 2.507,
+        "by_depth": {
+          "10%": {
+            "hit": false,
+            "passkey": "415516",
+            "pred": "to in the UK chart 20100"
+          },
+          "30%": {
+            "hit": false,
+            "passkey": "317934",
+            "pred": "to 1 1 0 0 0"
+          },
+          "50%": {
+            "hit": false,
+            "passkey": "956588",
+            "pred": "3000000000"
+          },
+          "70%": {
+            "hit": false,
+            "passkey": "829127",
+            "pred": "10 17 15  the 8"
+          },
+          "90%": {
+            "hit": false,
+            "passkey": "599530",
+            "pred": "0 10 1 0 0"
+          }
+        }
+      },
+      "2b_cd_kv8_kivi": {
+        "passkey_pct": 80.0,
+        "hits": 4,
+        "total": 5,
+        "eff_bits": 2.788,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "415516",
+            "pred": "415516.\n\nThe secret veri"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "317934",
+            "pred": "317934\n\nThe secret verif"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "956588",
+            "pred": "956588\n\nOkay, let me"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "829127",
+            "pred": "The answer is: 829127"
+          },
+          "90%": {
+            "hit": false,
+            "passkey": "599530",
+            "pred": "The answer is:\nOkay, let"
+          }
+        }
+      }
+    }
+  },
+  "part_b_ttt_cdkv_synergy": {
+    "base_frozen": {
+      "wikitext_kv": {
+        "static_key_cone_energy_r4": 0.2448,
+        "static_key_cone_energy_r8": 0.3693,
+        "methods": {
+          "bf16_oracle": {
+            "ppl": 14.6114,
+            "kl": 0.0,
+            "eff_bits": 16.0
+          },
+          "1.58b_kivi": {
+            "ppl": 16.7993,
+            "kl": 0.24951,
+            "eff_bits": 1.872
+          },
+          "1.58b_cd_kv8_kivi": {
+            "ppl": 15.2667,
+            "kl": 0.13864,
+            "eff_bits": 2.402
+          },
+          "2b_kivi": {
+            "ppl": 15.0429,
+            "kl": 0.07734,
+            "eff_bits": 2.286
+          },
+          "2b_cd_kv8_kivi": {
+            "ppl": 14.8488,
+            "kl": 0.04294,
+            "eff_bits": 2.816
+          }
+        }
+      },
+      "arc_kv_nll": {
+        "62b74c02": {
+          "bf16_oracle": 0.23923,
+          "1.58b_kivi": 0.18476,
+          "1.58b_cd_kv8_kivi": 0.19388,
+          "2b_kivi": 0.2108,
+          "2b_cd_kv8_kivi": 0.25626
+        },
+        "64a7c07e": {
+          "bf16_oracle": 0.04849,
+          "1.58b_kivi": 0.22054,
+          "1.58b_cd_kv8_kivi": 0.12556,
+          "2b_kivi": 0.08275,
+          "2b_cd_kv8_kivi": 0.0805
+        },
+        "66f2d22f": {
+          "bf16_oracle": 0.89237,
+          "1.58b_kivi": 1.0764,
+          "1.58b_cd_kv8_kivi": 1.00359,
+          "2b_kivi": 0.86643,
+          "2b_cd_kv8_kivi": 0.92273
+        },
+        "67c52801": {
+          "bf16_oracle": 0.42994,
+          "1.58b_kivi": 0.52218,
+          "1.58b_cd_kv8_kivi": 0.54013,
+          "2b_kivi": 0.43192,
+          "2b_cd_kv8_kivi": 0.45812
+        }
+      }
+    },
+    "nullspace_cone_minsr": {
+      "mean_dw": 0.055,
+      "wikitext_kv_after_ttt": {
+        "static_key_cone_energy_r4": 0.2447,
+        "static_key_cone_energy_r8": 0.369,
+        "methods": {
+          "bf16_oracle": {
+            "ppl": 14.4244,
+            "kl": 0.0,
+            "eff_bits": 16.0
+          },
+          "1.58b_kivi": {
+            "ppl": 16.5593,
+            "kl": 0.24433,
+            "eff_bits": 1.872
+          },
+          "1.58b_cd_kv8_kivi": {
+            "ppl": 14.9535,
+            "kl": 0.13981,
+            "eff_bits": 2.402
+          },
+          "2b_kivi": {
+            "ppl": 14.86,
+            "kl": 0.08007,
+            "eff_bits": 2.286
+          },
+          "2b_cd_kv8_kivi": {
+            "ppl": 14.6059,
+            "kl": 0.04406,
+            "eff_bits": 2.816
+          }
+        }
+      },
+      "arc_kv_nll_mean": {
+        "bf16_oracle": 0.27501,
+        "1.58b_kivi": 0.42105,
+        "1.58b_cd_kv8_kivi": 0.35403,
+        "2b_kivi": 0.29036,
+        "2b_cd_kv8_kivi": 0.35444
+      },
+      "arc_kv_nll_per_task": {
+        "62b74c02": {
+          "bf16_oracle": 0.01245,
+          "1.58b_kivi": 0.21356,
+          "1.58b_cd_kv8_kivi": 0.01967,
+          "2b_kivi": 0.02872,
+          "2b_cd_kv8_kivi": 0.06738
+        },
+        "64a7c07e": {
+          "bf16_oracle": 0.12411,
+          "1.58b_kivi": 0.20511,
+          "1.58b_cd_kv8_kivi": 0.22941,
+          "2b_kivi": 0.18882,
+          "2b_cd_kv8_kivi": 0.15659
+        },
+        "66f2d22f": {
+          "bf16_oracle": 0.69495,
+          "1.58b_kivi": 0.92195,
+          "1.58b_cd_kv8_kivi": 0.73469,
+          "2b_kivi": 0.65636,
+          "2b_cd_kv8_kivi": 0.68252
+        },
+        "67c52801": {
+          "bf16_oracle": 0.26852,
+          "1.58b_kivi": 0.34358,
+          "1.58b_cd_kv8_kivi": 0.43237,
+          "2b_kivi": 0.28753,
+          "2b_cd_kv8_kivi": 0.51128
+        }
+      }
+    },
+    "focal_adaminsr_null": {
+      "mean_dw": 1.4658,
+      "wikitext_kv_after_ttt": {
+        "static_key_cone_energy_r4": 0.2446,
+        "static_key_cone_energy_r8": 0.3688,
+        "methods": {
+          "bf16_oracle": {
+            "ppl": 15.8571,
+            "kl": 0.0,
+            "eff_bits": 16.0
+          },
+          "1.58b_kivi": {
+            "ppl": 17.987,
+            "kl": 0.25887,
+            "eff_bits": 1.872
+          },
+          "1.58b_cd_kv8_kivi": {
+            "ppl": 16.5431,
+            "kl": 0.14231,
+            "eff_bits": 2.402
+          },
+          "2b_kivi": {
+            "ppl": 16.4837,
+            "kl": 0.08082,
+            "eff_bits": 2.286
+          },
+          "2b_cd_kv8_kivi": {
+            "ppl": 16.1827,
+            "kl": 0.04984,
+            "eff_bits": 2.816
+          }
+        }
+      },
+      "arc_kv_nll_mean": {
+        "bf16_oracle": 0.49222,
+        "1.58b_kivi": 0.78527,
+        "1.58b_cd_kv8_kivi": 0.58283,
+        "2b_kivi": 0.54242,
+        "2b_cd_kv8_kivi": 0.56019
+      },
+      "arc_kv_nll_per_task": {
+        "62b74c02": {
+          "bf16_oracle": 1e-05,
+          "1.58b_kivi": 0.77163,
+          "1.58b_cd_kv8_kivi": 0.25664,
+          "2b_kivi": 1e-05,
+          "2b_cd_kv8_kivi": 0.1875
+        },
+        "64a7c07e": {
+          "bf16_oracle": 0.12276,
+          "1.58b_kivi": 0.23207,
+          "1.58b_cd_kv8_kivi": 0.11606,
+          "2b_kivi": 0.10193,
+          "2b_cd_kv8_kivi": 0.12128
+        },
+        "66f2d22f": {
+          "bf16_oracle": 1.53106,
+          "1.58b_kivi": 1.69106,
+          "1.58b_cd_kv8_kivi": 1.47851,
+          "2b_kivi": 1.67758,
+          "2b_cd_kv8_kivi": 1.54719
+        },
+        "67c52801": {
+          "bf16_oracle": 0.31504,
+          "1.58b_kivi": 0.44632,
+          "1.58b_cd_kv8_kivi": 0.48009,
+          "2b_kivi": 0.39016,
+          "2b_cd_kv8_kivi": 0.38478
+        }
+      }
+    },
+    "adamw_32v": {
+      "mean_dw": 1.5184,
+      "wikitext_kv_after_ttt": {
+        "static_key_cone_energy_r4": 0.2444,
+        "static_key_cone_energy_r8": 0.3685,
+        "methods": {
+          "bf16_oracle": {
+            "ppl": 13.7996,
+            "kl": 0.0,
+            "eff_bits": 16.0
+          },
+          "1.58b_kivi": {
+            "ppl": 15.8627,
+            "kl": 0.23496,
+            "eff_bits": 1.872
+          },
+          "1.58b_cd_kv8_kivi": {
+            "ppl": 14.0849,
+            "kl": 0.12388,
+            "eff_bits": 2.402
+          },
+          "2b_kivi": {
+            "ppl": 14.0797,
+            "kl": 0.06161,
+            "eff_bits": 2.286
+          },
+          "2b_cd_kv8_kivi": {
+            "ppl": 13.9929,
+            "kl": 0.03878,
+            "eff_bits": 2.816
+          }
+        }
+      },
+      "arc_kv_nll_mean": {
+        "bf16_oracle": 0.24644,
+        "1.58b_kivi": 0.35363,
+        "1.58b_cd_kv8_kivi": 0.30352,
+        "2b_kivi": 0.25134,
+        "2b_cd_kv8_kivi": 0.27783
+      },
+      "arc_kv_nll_per_task": {
+        "62b74c02": {
+          "bf16_oracle": 0.0229,
+          "1.58b_kivi": 0.20082,
+          "1.58b_cd_kv8_kivi": 0.23099,
+          "2b_kivi": 0.00119,
+          "2b_cd_kv8_kivi": 0.09189
+        },
+        "64a7c07e": {
+          "bf16_oracle": 0.0799,
+          "1.58b_kivi": 0.13777,
+          "1.58b_cd_kv8_kivi": 0.09709,
+          "2b_kivi": 0.08485,
+          "2b_cd_kv8_kivi": 0.13089
+        },
+        "66f2d22f": {
+          "bf16_oracle": 0.63223,
+          "1.58b_kivi": 0.66548,
+          "1.58b_cd_kv8_kivi": 0.59737,
+          "2b_kivi": 0.63922,
+          "2b_cd_kv8_kivi": 0.64219
+        },
+        "67c52801": {
+          "bf16_oracle": 0.25075,
+          "1.58b_kivi": 0.41046,
+          "1.58b_cd_kv8_kivi": 0.28862,
+          "2b_kivi": 0.28011,
+          "2b_cd_kv8_kivi": 0.24635
+        }
+      }
+    }
+  }
+}

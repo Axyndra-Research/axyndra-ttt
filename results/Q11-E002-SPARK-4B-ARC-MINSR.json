@@ -1,0 +1,836 @@
+{
+  "experiment_id": "Q11-E002-COLAB-MOE-ARC-MINSR",
+  "timestamp_utc": "2026-12-10T03:54:30Z",
+  "elapsed_total_sec": 3067.6,
+  "gpu_name": "NVIDIA GeForce RTX 3090",
+  "vram_gib": 25.3,
+  "model": "Qwen/Qwen3-4B",
+  "n_lora_params": 5898240,
+  "n_tasks_completed": 24,
+  "summary": {
+    "frozen_tta8": {
+      "pass1_pct": 8.33,
+      "pass2_pct": 8.33,
+      "mean_cell_acc": 0.5242,
+      "mean_test_nll": 0.4984,
+      "median_test_nll": 0.38225,
+      "valid_grid_rate": 0.484
+    },
+    "ttt_adamw": {
+      "pass1_pct": 20.83,
+      "pass2_pct": 25.0,
+      "mean_cell_acc": 0.692,
+      "mean_test_nll": 0.31693,
+      "median_test_nll": 0.20764,
+      "valid_grid_rate": 0.979,
+      "mean_train_s": 46.47,
+      "mean_delta_w_frob": 1.5847,
+      "mean_abs_ret_drift": 0.05981
+    },
+    "ttt_minsr": {
+      "pass1_pct": 20.83,
+      "pass2_pct": 20.83,
+      "mean_cell_acc": 0.7468,
+      "mean_test_nll": 0.3854,
+      "median_test_nll": 0.24035,
+      "valid_grid_rate": 0.984,
+      "mean_train_s": 47.56,
+      "mean_delta_w_frob": 0.4348,
+      "mean_abs_ret_drift": 0.05131
+    }
+  },
+  "per_task": [
+    {
+      "task_id": "31adaf00",
+      "frozen_tta8": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.75,
+        "test_nll": 0.37258,
+        "valid_grid_rate": 1.0
+      },
+      "ttt_adamw": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.74,
+        "test_nll": 0.24464,
+        "valid_grid_rate": 1.0,
+        "train_s": 58.54,
+        "delta_w_frob": 1.5951,
+        "retention_drift": -0.07962
+      },
+      "ttt_minsr": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.74,
+        "test_nll": 0.28177,
+        "valid_grid_rate": 1.0,
+        "train_s": 59.61,
+        "delta_w_frob": 0.5133,
+        "retention_drift": 0.01864
+      }
+    },
+    {
+      "task_id": "31d5ba1a",
+      "frozen_tta8": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.0,
+        "test_nll": 0.8811,
+        "valid_grid_rate": 0.0
+      },
+      "ttt_adamw": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.4,
+        "test_nll": 0.77152,
+        "valid_grid_rate": 1.0,
+        "train_s": 27.83,
+        "delta_w_frob": 1.5482,
+        "retention_drift": 0.02977
+      },
+      "ttt_minsr": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.8,
+        "test_nll": 0.95306,
+        "valid_grid_rate": 1.0,
+        "train_s": 28.48,
+        "delta_w_frob": 0.5406,
+        "retention_drift": -0.005
+      }
+    },
+    {
+      "task_id": "32e9702f",
+      "frozen_tta8": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.84,
+        "test_nll": 0.33299,
+        "valid_grid_rate": 0.125
+      },
+      "ttt_adamw": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.92,
+        "test_nll": 0.17767,
+        "valid_grid_rate": 1.0,
+        "train_s": 29.18,
+        "delta_w_frob": 1.6562,
+        "retention_drift": -0.03144
+      },
+      "ttt_minsr": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.92,
+        "test_nll": 0.20584,
+        "valid_grid_rate": 1.0,
+        "train_s": 29.86,
+        "delta_w_frob": 0.3891,
+        "retention_drift": -0.02007
+      }
+    },
+    {
+      "task_id": "332efdb3",
+      "frozen_tta8": {
+        "pass1": true,
+        "pass2": true,
+        "id_pass1": true,
+        "cell_acc": 1.0,
+        "test_nll": 0.00075,
+        "valid_grid_rate": 1.0
+      },
+      "ttt_adamw": {
+        "pass1": true,
+        "pass2": true,
+        "id_pass1": true,
+        "cell_acc": 1.0,
+        "test_nll": 2e-05,
+        "valid_grid_rate": 1.0,
+        "train_s": 33.23,
+        "delta_w_frob": 1.3581,
+        "retention_drift": 0.14235
+      },
+      "ttt_minsr": {
+        "pass1": true,
+        "pass2": true,
+        "id_pass1": true,
+        "cell_acc": 1.0,
+        "test_nll": 0.00174,
+        "valid_grid_rate": 1.0,
+        "train_s": 33.82,
+        "delta_w_frob": 0.0321,
+        "retention_drift": -0.02527
+      }
+    },
+    {
+      "task_id": "34b99a2b",
+      "frozen_tta8": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.6,
+        "test_nll": 0.82421,
+        "valid_grid_rate": 0.125
+      },
+      "ttt_adamw": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.35,
+        "test_nll": 0.58265,
+        "valid_grid_rate": 1.0,
+        "train_s": 29.8,
+        "delta_w_frob": 1.5967,
+        "retention_drift": -0.00315
+      },
+      "ttt_minsr": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.35,
+        "test_nll": 0.7839,
+        "valid_grid_rate": 1.0,
+        "train_s": 30.42,
+        "delta_w_frob": 0.5823,
+        "retention_drift": 0.00362
+      }
+    },
+    {
+      "task_id": "3b4c2228",
+      "frozen_tta8": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.8889,
+        "test_nll": 0.21345,
+        "valid_grid_rate": 1.0
+      },
+      "ttt_adamw": {
+        "pass1": true,
+        "pass2": true,
+        "id_pass1": true,
+        "cell_acc": 1.0,
+        "test_nll": 0.03332,
+        "valid_grid_rate": 1.0,
+        "train_s": 28.25,
+        "delta_w_frob": 1.6686,
+        "retention_drift": 0.15785
+      },
+      "ttt_minsr": {
+        "pass1": true,
+        "pass2": true,
+        "id_pass1": true,
+        "cell_acc": 1.0,
+        "test_nll": 0.02211,
+        "valid_grid_rate": 1.0,
+        "train_s": 28.8,
+        "delta_w_frob": 0.4349,
+        "retention_drift": -0.11464
+      }
+    },
+    {
+      "task_id": "3d31c5b3",
+      "frozen_tta8": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.0,
+        "test_nll": 1.33252,
+        "valid_grid_rate": 0.0
+      },
+      "ttt_adamw": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.7222,
+        "test_nll": 1.11293,
+        "valid_grid_rate": 1.0,
+        "train_s": 57.94,
+        "delta_w_frob": 1.593,
+        "retention_drift": 0.16159
+      },
+      "ttt_minsr": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.5,
+        "test_nll": 1.23725,
+        "valid_grid_rate": 1.0,
+        "train_s": 58.62,
+        "delta_w_frob": 0.4843,
+        "retention_drift": 0.18617
+      }
+    },
+    {
+      "task_id": "423a55dc",
+      "frozen_tta8": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.7972,
+        "test_nll": 0.07962,
+        "valid_grid_rate": 0.875
+      },
+      "ttt_adamw": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.7762,
+        "test_nll": 0.08897,
+        "valid_grid_rate": 0.875,
+        "train_s": 108.83,
+        "delta_w_frob": 1.542,
+        "retention_drift": 0.08216
+      },
+      "ttt_minsr": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.7902,
+        "test_nll": 0.10202,
+        "valid_grid_rate": 0.875,
+        "train_s": 111.28,
+        "delta_w_frob": 0.4175,
+        "retention_drift": 0.03166
+      }
+    },
+    {
+      "task_id": "45737921",
+      "frozen_tta8": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.75,
+        "test_nll": 0.26622,
+        "valid_grid_rate": 1.0
+      },
+      "ttt_adamw": {
+        "pass1": true,
+        "pass2": true,
+        "id_pass1": true,
+        "cell_acc": 1.0,
+        "test_nll": 0.00012,
+        "valid_grid_rate": 1.0,
+        "train_s": 62.82,
+        "delta_w_frob": 1.6642,
+        "retention_drift": 0.097
+      },
+      "ttt_minsr": {
+        "pass1": true,
+        "pass2": true,
+        "id_pass1": false,
+        "cell_acc": 1.0,
+        "test_nll": 0.08416,
+        "valid_grid_rate": 1.0,
+        "train_s": 63.77,
+        "delta_w_frob": 0.323,
+        "retention_drift": 0.00625
+      }
+    },
+    {
+      "task_id": "48131b3c",
+      "frozen_tta8": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.0,
+        "test_nll": 0.46521,
+        "valid_grid_rate": 0.0
+      },
+      "ttt_adamw": {
+        "pass1": true,
+        "pass2": true,
+        "id_pass1": false,
+        "cell_acc": 1.0,
+        "test_nll": 0.19391,
+        "valid_grid_rate": 1.0,
+        "train_s": 19.32,
+        "delta_w_frob": 1.6265,
+        "retention_drift": 0.065
+      },
+      "ttt_minsr": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.6875,
+        "test_nll": 0.35416,
+        "valid_grid_rate": 1.0,
+        "train_s": 20.68,
+        "delta_w_frob": 0.3854,
+        "retention_drift": -0.04729
+      }
+    },
+    {
+      "task_id": "4852f2fa",
+      "frozen_tta8": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.0,
+        "test_nll": 0.78731,
+        "valid_grid_rate": 1.0
+      },
+      "ttt_adamw": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.0,
+        "test_nll": 0.8118,
+        "valid_grid_rate": 1.0,
+        "train_s": 57.65,
+        "delta_w_frob": 1.6125,
+        "retention_drift": -0.03715
+      },
+      "ttt_minsr": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.0,
+        "test_nll": 0.94753,
+        "valid_grid_rate": 1.0,
+        "train_s": 58.97,
+        "delta_w_frob": 0.444,
+        "retention_drift": 0.02947
+      }
+    },
+    {
+      "task_id": "48f8583b",
+      "frozen_tta8": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.0,
+        "test_nll": 0.35542,
+        "valid_grid_rate": 0.0
+      },
+      "ttt_adamw": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.4444,
+        "test_nll": 0.14263,
+        "valid_grid_rate": 1.0,
+        "train_s": 58.55,
+        "delta_w_frob": 1.5887,
+        "retention_drift": 0.03222
+      },
+      "ttt_minsr": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.5556,
+        "test_nll": 0.16948,
+        "valid_grid_rate": 1.0,
+        "train_s": 59.59,
+        "delta_w_frob": 0.4419,
+        "retention_drift": 0.04979
+      }
+    },
+    {
+      "task_id": "4acc7107",
+      "frozen_tta8": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.77,
+        "test_nll": 0.42382,
+        "valid_grid_rate": 0.625
+      },
+      "ttt_adamw": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.77,
+        "test_nll": 0.24015,
+        "valid_grid_rate": 0.875,
+        "train_s": 77.37,
+        "delta_w_frob": 1.6322,
+        "retention_drift": -0.03096
+      },
+      "ttt_minsr": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.77,
+        "test_nll": 0.25423,
+        "valid_grid_rate": 0.875,
+        "train_s": 78.97,
+        "delta_w_frob": 0.6593,
+        "retention_drift": -0.04478
+      }
+    },
+    {
+      "task_id": "4cd1b7b2",
+      "frozen_tta8": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.5625,
+        "test_nll": 0.75168,
+        "valid_grid_rate": 0.125
+      },
+      "ttt_adamw": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.125,
+        "test_nll": 0.5735,
+        "valid_grid_rate": 1.0,
+        "train_s": 18.2,
+        "delta_w_frob": 1.5822,
+        "retention_drift": -0.02117
+      },
+      "ttt_minsr": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.5625,
+        "test_nll": 0.68023,
+        "valid_grid_rate": 1.0,
+        "train_s": 19.52,
+        "delta_w_frob": 0.4308,
+        "retention_drift": -0.02286
+      }
+    },
+    {
+      "task_id": "4e469f39",
+      "frozen_tta8": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.9,
+        "test_nll": 0.15239,
+        "valid_grid_rate": 0.625
+      },
+      "ttt_adamw": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.88,
+        "test_nll": 0.08061,
+        "valid_grid_rate": 1.0,
+        "train_s": 60.54,
+        "delta_w_frob": 1.5694,
+        "retention_drift": -0.00772
+      },
+      "ttt_minsr": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.78,
+        "test_nll": 0.09835,
+        "valid_grid_rate": 0.875,
+        "train_s": 61.92,
+        "delta_w_frob": 0.4766,
+        "retention_drift": 0.03527
+      }
+    },
+    {
+      "task_id": "506d28a5",
+      "frozen_tta8": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.0,
+        "test_nll": 0.94839,
+        "valid_grid_rate": 0.0
+      },
+      "ttt_adamw": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.7,
+        "test_nll": 0.74559,
+        "valid_grid_rate": 1.0,
+        "train_s": 31.32,
+        "delta_w_frob": 1.5379,
+        "retention_drift": 0.03238
+      },
+      "ttt_minsr": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.65,
+        "test_nll": 0.90416,
+        "valid_grid_rate": 1.0,
+        "train_s": 32.87,
+        "delta_w_frob": 0.438,
+        "retention_drift": 0.10355
+      }
+    },
+    {
+      "task_id": "5207a7b5",
+      "frozen_tta8": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.7185,
+        "test_nll": 0.09118,
+        "valid_grid_rate": 0.875
+      },
+      "ttt_adamw": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.5037,
+        "test_nll": 0.06029,
+        "valid_grid_rate": 0.875,
+        "train_s": 60.17,
+        "delta_w_frob": 1.6173,
+        "retention_drift": -0.07824
+      },
+      "ttt_minsr": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.4815,
+        "test_nll": 0.05329,
+        "valid_grid_rate": 1.0,
+        "train_s": 61.16,
+        "delta_w_frob": 0.3919,
+        "retention_drift": -0.03771
+      }
+    },
+    {
+      "task_id": "575b1a71",
+      "frozen_tta8": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.94,
+        "test_nll": 0.06958,
+        "valid_grid_rate": 0.5
+      },
+      "ttt_adamw": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.96,
+        "test_nll": 0.05678,
+        "valid_grid_rate": 1.0,
+        "train_s": 60.5,
+        "delta_w_frob": 1.5606,
+        "retention_drift": -0.01476
+      },
+      "ttt_minsr": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.97,
+        "test_nll": 0.05034,
+        "valid_grid_rate": 1.0,
+        "train_s": 61.44,
+        "delta_w_frob": 0.4016,
+        "retention_drift": -0.0066
+      }
+    },
+    {
+      "task_id": "5783df64",
+      "frozen_tta8": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.0,
+        "test_nll": 1.53778,
+        "valid_grid_rate": 0.0
+      },
+      "ttt_adamw": {
+        "pass1": true,
+        "pass2": true,
+        "id_pass1": false,
+        "cell_acc": 1.0,
+        "test_nll": 0.61427,
+        "valid_grid_rate": 1.0,
+        "train_s": 28.33,
+        "delta_w_frob": 1.5271,
+        "retention_drift": 0.03798
+      },
+      "ttt_minsr": {
+        "pass1": true,
+        "pass2": true,
+        "id_pass1": false,
+        "cell_acc": 1.0,
+        "test_nll": 0.67127,
+        "valid_grid_rate": 1.0,
+        "train_s": 29.17,
+        "delta_w_frob": 0.416,
+        "retention_drift": 0.04135
+      }
+    },
+    {
+      "task_id": "59341089",
+      "frozen_tta8": {
+        "pass1": true,
+        "pass2": true,
+        "id_pass1": false,
+        "cell_acc": 1.0,
+        "test_nll": 0.55038,
+        "valid_grid_rate": 0.25
+      },
+      "ttt_adamw": {
+        "pass1": false,
+        "pass2": true,
+        "id_pass1": false,
+        "cell_acc": 0.8333,
+        "test_nll": 0.14156,
+        "valid_grid_rate": 1.0,
+        "train_s": 29.18,
+        "delta_w_frob": 1.5188,
+        "retention_drift": -0.00808
+      },
+      "ttt_minsr": {
+        "pass1": true,
+        "pass2": true,
+        "id_pass1": false,
+        "cell_acc": 1.0,
+        "test_nll": 0.20945,
+        "valid_grid_rate": 1.0,
+        "train_s": 29.72,
+        "delta_w_frob": 0.2867,
+        "retention_drift": -0.02046
+      }
+    },
+    {
+      "task_id": "5d2a5c43",
+      "frozen_tta8": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.0,
+        "test_nll": 0.39192,
+        "valid_grid_rate": 0.0
+      },
+      "ttt_adamw": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.8333,
+        "test_nll": 0.31729,
+        "valid_grid_rate": 1.0,
+        "train_s": 46.77,
+        "delta_w_frob": 1.4856,
+        "retention_drift": 0.12878
+      },
+      "ttt_minsr": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.9167,
+        "test_nll": 0.4691,
+        "valid_grid_rate": 1.0,
+        "train_s": 48.24,
+        "delta_w_frob": 0.4198,
+        "retention_drift": 0.20185
+      }
+    },
+    {
+      "task_id": "5ffb2104",
+      "frozen_tta8": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.59,
+        "test_nll": 0.33786,
+        "valid_grid_rate": 1.0
+      },
+      "ttt_adamw": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.0,
+        "test_nll": 0.22136,
+        "valid_grid_rate": 0.875,
+        "train_s": 38.22,
+        "delta_w_frob": 1.6121,
+        "retention_drift": -0.02764
+      },
+      "ttt_minsr": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.82,
+        "test_nll": 0.22647,
+        "valid_grid_rate": 1.0,
+        "train_s": 39.33,
+        "delta_w_frob": 0.4317,
+        "retention_drift": -0.05575
+      }
+    },
+    {
+      "task_id": "626c0bcc",
+      "frozen_tta8": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.6735,
+        "test_nll": 0.51702,
+        "valid_grid_rate": 0.5
+      },
+      "ttt_adamw": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.8163,
+        "test_nll": 0.3065,
+        "valid_grid_rate": 1.0,
+        "train_s": 34.28,
+        "delta_w_frob": 1.6356,
+        "retention_drift": 0.06343
+      },
+      "ttt_minsr": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.7959,
+        "test_nll": 0.32606,
+        "valid_grid_rate": 1.0,
+        "train_s": 35.53,
+        "delta_w_frob": 0.5694,
+        "retention_drift": 0.01231
+      }
+    },
+    {
+      "task_id": "62ab2642",
+      "frozen_tta8": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.8,
+        "test_nll": 0.27828,
+        "valid_grid_rate": 1.0
+      },
+      "ttt_adamw": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.8333,
+        "test_nll": 0.08835,
+        "valid_grid_rate": 1.0,
+        "train_s": 58.43,
+        "delta_w_frob": 1.7039,
+        "retention_drift": 0.06501
+      },
+      "ttt_minsr": {
+        "pass1": false,
+        "pass2": false,
+        "id_pass1": false,
+        "cell_acc": 0.8333,
+        "test_nll": 0.16359,
+        "valid_grid_rate": 1.0,
+        "train_s": 59.64,
+        "delta_w_frob": 0.525,
+        "retention_drift": 0.11104
+      }
+    }
+  ]
+}

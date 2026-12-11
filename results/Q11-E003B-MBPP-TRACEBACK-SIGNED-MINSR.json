@@ -1,0 +1,739 @@
+{
+  "experiment_id": "Q11-E003B-MBPP-TRACEBACK-SIGNED-MINSR",
+  "timestamp_utc": "2026-12-10T03:05:52Z",
+  "elapsed_total_sec": 1362.0,
+  "model": "Qwen/Qwen3-4B",
+  "summary": {
+    "n_hard": 30,
+    "frozen_bon16_prev_pass": 8,
+    "frozen_repair8_pass": 10,
+    "ttt_signed_adamw_pass": 10,
+    "ttt_signed_minsr_pass": 12,
+    "mean_dw_adamw": 0.453,
+    "mean_dw_minsr": 0.1565,
+    "mean_abs_drift_adamw": 0.04159,
+    "mean_abs_drift_minsr": 0.06205
+  },
+  "results": [
+    {
+      "task_id": 16,
+      "regime": "mixed_contrastive",
+      "frozen_bon16_prev": false,
+      "frozen_repair8": {
+        "best_vis_pass": true,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 2
+      },
+      "ttt_signed_adamw": {
+        "best_vis_pass": true,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 2,
+        "delta_w_frob": 0.406,
+        "ret_drift": -0.00897
+      },
+      "ttt_signed_minsr": {
+        "best_vis_pass": true,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 2,
+        "delta_w_frob": 0.1699,
+        "ret_drift": 0.03656
+      }
+    },
+    {
+      "task_id": 20,
+      "regime": "all_fail_repel",
+      "frozen_bon16_prev": false,
+      "frozen_repair8": {
+        "best_vis_pass": false,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0
+      },
+      "ttt_signed_adamw": {
+        "best_vis_pass": false,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "delta_w_frob": 0.469,
+        "ret_drift": 0.01852
+      },
+      "ttt_signed_minsr": {
+        "best_vis_pass": true,
+        "hidden_all_pass": true,
+        "hidden_n_passed": 3,
+        "delta_w_frob": 0.1266,
+        "ret_drift": -0.02356
+      }
+    },
+    {
+      "task_id": 56,
+      "regime": "mixed_contrastive",
+      "frozen_bon16_prev": false,
+      "frozen_repair8": {
+        "best_vis_pass": true,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 2
+      },
+      "ttt_signed_adamw": {
+        "best_vis_pass": true,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 2,
+        "delta_w_frob": 0.4349,
+        "ret_drift": -0.04333
+      },
+      "ttt_signed_minsr": {
+        "best_vis_pass": true,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 2,
+        "delta_w_frob": 0.0934,
+        "ret_drift": -0.03682
+      }
+    },
+    {
+      "task_id": 61,
+      "regime": "mixed_contrastive",
+      "frozen_bon16_prev": true,
+      "frozen_repair8": {
+        "best_vis_pass": true,
+        "hidden_all_pass": true,
+        "hidden_n_passed": 3
+      },
+      "ttt_signed_adamw": {
+        "best_vis_pass": true,
+        "hidden_all_pass": true,
+        "hidden_n_passed": 3,
+        "delta_w_frob": 0.4703,
+        "ret_drift": 0.00843
+      },
+      "ttt_signed_minsr": {
+        "best_vis_pass": true,
+        "hidden_all_pass": true,
+        "hidden_n_passed": 3,
+        "delta_w_frob": 0.086,
+        "ret_drift": -0.0236
+      }
+    },
+    {
+      "task_id": 63,
+      "regime": "all_fail_repel",
+      "frozen_bon16_prev": false,
+      "frozen_repair8": {
+        "best_vis_pass": false,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 2
+      },
+      "ttt_signed_adamw": {
+        "best_vis_pass": false,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 2,
+        "delta_w_frob": 0.4636,
+        "ret_drift": 0.08479
+      },
+      "ttt_signed_minsr": {
+        "best_vis_pass": false,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 2,
+        "delta_w_frob": 0.2072,
+        "ret_drift": 0.29202
+      }
+    },
+    {
+      "task_id": 67,
+      "regime": "mixed_contrastive",
+      "frozen_bon16_prev": false,
+      "frozen_repair8": {
+        "best_vis_pass": true,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 1
+      },
+      "ttt_signed_adamw": {
+        "best_vis_pass": true,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 1,
+        "delta_w_frob": 0.4794,
+        "ret_drift": 0.01566
+      },
+      "ttt_signed_minsr": {
+        "best_vis_pass": true,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 1,
+        "delta_w_frob": 0.2131,
+        "ret_drift": 0.01645
+      }
+    },
+    {
+      "task_id": 71,
+      "regime": "all_fail_repel",
+      "frozen_bon16_prev": false,
+      "frozen_repair8": {
+        "best_vis_pass": false,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0
+      },
+      "ttt_signed_adamw": {
+        "best_vis_pass": false,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "delta_w_frob": 0.4633,
+        "ret_drift": 0.03253
+      },
+      "ttt_signed_minsr": {
+        "best_vis_pass": false,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "delta_w_frob": 0.1112,
+        "ret_drift": -0.00662
+      }
+    },
+    {
+      "task_id": 72,
+      "regime": "all_fail_repel",
+      "frozen_bon16_prev": false,
+      "frozen_repair8": {
+        "best_vis_pass": true,
+        "hidden_all_pass": true,
+        "hidden_n_passed": 3
+      },
+      "ttt_signed_adamw": {
+        "best_vis_pass": true,
+        "hidden_all_pass": true,
+        "hidden_n_passed": 3,
+        "delta_w_frob": 0.472,
+        "ret_drift": 0.01939
+      },
+      "ttt_signed_minsr": {
+        "best_vis_pass": true,
+        "hidden_all_pass": true,
+        "hidden_n_passed": 3,
+        "delta_w_frob": 0.1184,
+        "ret_drift": -0.00989
+      }
+    },
+    {
+      "task_id": 74,
+      "regime": "mixed_contrastive",
+      "frozen_bon16_prev": false,
+      "frozen_repair8": {
+        "best_vis_pass": true,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 2
+      },
+      "ttt_signed_adamw": {
+        "best_vis_pass": true,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 2,
+        "delta_w_frob": 0.467,
+        "ret_drift": 0.03159
+      },
+      "ttt_signed_minsr": {
+        "best_vis_pass": true,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 2,
+        "delta_w_frob": 0.2691,
+        "ret_drift": -0.00825
+      }
+    },
+    {
+      "task_id": 77,
+      "regime": "all_fail_repel",
+      "frozen_bon16_prev": false,
+      "frozen_repair8": {
+        "best_vis_pass": true,
+        "hidden_all_pass": true,
+        "hidden_n_passed": 3
+      },
+      "ttt_signed_adamw": {
+        "best_vis_pass": true,
+        "hidden_all_pass": true,
+        "hidden_n_passed": 3,
+        "delta_w_frob": 0.465,
+        "ret_drift": 0.03314
+      },
+      "ttt_signed_minsr": {
+        "best_vis_pass": true,
+        "hidden_all_pass": true,
+        "hidden_n_passed": 3,
+        "delta_w_frob": 0.1088,
+        "ret_drift": 0.0151
+      }
+    },
+    {
+      "task_id": 80,
+      "regime": "mixed_contrastive",
+      "frozen_bon16_prev": true,
+      "frozen_repair8": {
+        "best_vis_pass": true,
+        "hidden_all_pass": true,
+        "hidden_n_passed": 3
+      },
+      "ttt_signed_adamw": {
+        "best_vis_pass": true,
+        "hidden_all_pass": true,
+        "hidden_n_passed": 3,
+        "delta_w_frob": 0.4717,
+        "ret_drift": -0.04832
+      },
+      "ttt_signed_minsr": {
+        "best_vis_pass": true,
+        "hidden_all_pass": true,
+        "hidden_n_passed": 3,
+        "delta_w_frob": 0.123,
+        "ret_drift": -0.08213
+      }
+    },
+    {
+      "task_id": 83,
+      "regime": "all_fail_repel",
+      "frozen_bon16_prev": false,
+      "frozen_repair8": {
+        "best_vis_pass": false,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0
+      },
+      "ttt_signed_adamw": {
+        "best_vis_pass": false,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "delta_w_frob": 0.4652,
+        "ret_drift": 0.12141
+      },
+      "ttt_signed_minsr": {
+        "best_vis_pass": false,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "delta_w_frob": 0.1136,
+        "ret_drift": 0.08025
+      }
+    },
+    {
+      "task_id": 84,
+      "regime": "all_fail_repel",
+      "frozen_bon16_prev": false,
+      "frozen_repair8": {
+        "best_vis_pass": false,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0
+      },
+      "ttt_signed_adamw": {
+        "best_vis_pass": false,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "delta_w_frob": 0.4676,
+        "ret_drift": 0.10892
+      },
+      "ttt_signed_minsr": {
+        "best_vis_pass": false,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "delta_w_frob": 0.2536,
+        "ret_drift": 0.27851
+      }
+    },
+    {
+      "task_id": 87,
+      "regime": "mixed_contrastive",
+      "frozen_bon16_prev": false,
+      "frozen_repair8": {
+        "best_vis_pass": true,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 1
+      },
+      "ttt_signed_adamw": {
+        "best_vis_pass": true,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 1,
+        "delta_w_frob": 0.4349,
+        "ret_drift": -0.08709
+      },
+      "ttt_signed_minsr": {
+        "best_vis_pass": true,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 1,
+        "delta_w_frob": 0.1132,
+        "ret_drift": -0.05551
+      }
+    },
+    {
+      "task_id": 88,
+      "regime": "mixed_contrastive",
+      "frozen_bon16_prev": true,
+      "frozen_repair8": {
+        "best_vis_pass": true,
+        "hidden_all_pass": true,
+        "hidden_n_passed": 3
+      },
+      "ttt_signed_adamw": {
+        "best_vis_pass": true,
+        "hidden_all_pass": true,
+        "hidden_n_passed": 3,
+        "delta_w_frob": 0.4736,
+        "ret_drift": -0.03041
+      },
+      "ttt_signed_minsr": {
+        "best_vis_pass": true,
+        "hidden_all_pass": true,
+        "hidden_n_passed": 3,
+        "delta_w_frob": 0.0867,
+        "ret_drift": 0.00451
+      }
+    },
+    {
+      "task_id": 97,
+      "regime": "mixed_contrastive",
+      "frozen_bon16_prev": true,
+      "frozen_repair8": {
+        "best_vis_pass": true,
+        "hidden_all_pass": true,
+        "hidden_n_passed": 3
+      },
+      "ttt_signed_adamw": {
+        "best_vis_pass": true,
+        "hidden_all_pass": true,
+        "hidden_n_passed": 3,
+        "delta_w_frob": 0.4706,
+        "ret_drift": -0.06268
+      },
+      "ttt_signed_minsr": {
+        "best_vis_pass": true,
+        "hidden_all_pass": true,
+        "hidden_n_passed": 3,
+        "delta_w_frob": 0.1121,
+        "ret_drift": -0.04534
+      }
+    },
+    {
+      "task_id": 100,
+      "regime": "mixed_contrastive",
+      "frozen_bon16_prev": true,
+      "frozen_repair8": {
+        "best_vis_pass": true,
+        "hidden_all_pass": true,
+        "hidden_n_passed": 3
+      },
+      "ttt_signed_adamw": {
+        "best_vis_pass": true,
+        "hidden_all_pass": true,
+        "hidden_n_passed": 3,
+        "delta_w_frob": 0.4822,
+        "ret_drift": 0.01935
+      },
+      "ttt_signed_minsr": {
+        "best_vis_pass": true,
+        "hidden_all_pass": true,
+        "hidden_n_passed": 3,
+        "delta_w_frob": 0.3155,
+        "ret_drift": 0.24091
+      }
+    },
+    {
+      "task_id": 102,
+      "regime": "mixed_contrastive",
+      "frozen_bon16_prev": true,
+      "frozen_repair8": {
+        "best_vis_pass": true,
+        "hidden_all_pass": true,
+        "hidden_n_passed": 3
+      },
+      "ttt_signed_adamw": {
+        "best_vis_pass": true,
+        "hidden_all_pass": true,
+        "hidden_n_passed": 3,
+        "delta_w_frob": 0.4213,
+        "ret_drift": -0.07547
+      },
+      "ttt_signed_minsr": {
+        "best_vis_pass": true,
+        "hidden_all_pass": true,
+        "hidden_n_passed": 3,
+        "delta_w_frob": 0.1457,
+        "ret_drift": -0.04495
+      }
+    },
+    {
+      "task_id": 103,
+      "regime": "all_fail_repel",
+      "frozen_bon16_prev": false,
+      "frozen_repair8": {
+        "best_vis_pass": true,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 1
+      },
+      "ttt_signed_adamw": {
+        "best_vis_pass": true,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 2,
+        "delta_w_frob": 0.481,
+        "ret_drift": 0.00401
+      },
+      "ttt_signed_minsr": {
+        "best_vis_pass": true,
+        "hidden_all_pass": true,
+        "hidden_n_passed": 3,
+        "delta_w_frob": 0.1629,
+        "ret_drift": 0.00785
+      }
+    },
+    {
+      "task_id": 104,
+      "regime": "mixed_contrastive",
+      "frozen_bon16_prev": true,
+      "frozen_repair8": {
+        "best_vis_pass": true,
+        "hidden_all_pass": true,
+        "hidden_n_passed": 3
+      },
+      "ttt_signed_adamw": {
+        "best_vis_pass": true,
+        "hidden_all_pass": true,
+        "hidden_n_passed": 3,
+        "delta_w_frob": 0.4586,
+        "ret_drift": -0.08886
+      },
+      "ttt_signed_minsr": {
+        "best_vis_pass": true,
+        "hidden_all_pass": true,
+        "hidden_n_passed": 3,
+        "delta_w_frob": 0.1585,
+        "ret_drift": -0.05438
+      }
+    },
+    {
+      "task_id": 111,
+      "regime": "all_fail_repel",
+      "frozen_bon16_prev": false,
+      "frozen_repair8": {
+        "best_vis_pass": true,
+        "hidden_all_pass": true,
+        "hidden_n_passed": 3
+      },
+      "ttt_signed_adamw": {
+        "best_vis_pass": true,
+        "hidden_all_pass": true,
+        "hidden_n_passed": 3,
+        "delta_w_frob": 0.4696,
+        "ret_drift": 0.00472
+      },
+      "ttt_signed_minsr": {
+        "best_vis_pass": true,
+        "hidden_all_pass": true,
+        "hidden_n_passed": 3,
+        "delta_w_frob": 0.1352,
+        "ret_drift": -0.00764
+      }
+    },
+    {
+      "task_id": 117,
+      "regime": "all_fail_repel",
+      "frozen_bon16_prev": false,
+      "frozen_repair8": {
+        "best_vis_pass": false,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0
+      },
+      "ttt_signed_adamw": {
+        "best_vis_pass": false,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "delta_w_frob": 0.4712,
+        "ret_drift": -0.01574
+      },
+      "ttt_signed_minsr": {
+        "best_vis_pass": false,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "delta_w_frob": 0.1702,
+        "ret_drift": -0.02251
+      }
+    },
+    {
+      "task_id": 119,
+      "regime": "mixed_contrastive",
+      "frozen_bon16_prev": false,
+      "frozen_repair8": {
+        "best_vis_pass": true,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 1
+      },
+      "ttt_signed_adamw": {
+        "best_vis_pass": true,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 1,
+        "delta_w_frob": 0.4487,
+        "ret_drift": -0.00661
+      },
+      "ttt_signed_minsr": {
+        "best_vis_pass": true,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "delta_w_frob": 0.1072,
+        "ret_drift": -0.00242
+      }
+    },
+    {
+      "task_id": 123,
+      "regime": "mixed_contrastive",
+      "frozen_bon16_prev": false,
+      "frozen_repair8": {
+        "best_vis_pass": true,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0
+      },
+      "ttt_signed_adamw": {
+        "best_vis_pass": true,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "delta_w_frob": 0.4088,
+        "ret_drift": -0.05112
+      },
+      "ttt_signed_minsr": {
+        "best_vis_pass": true,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "delta_w_frob": 0.2213,
+        "ret_drift": -0.04811
+      }
+    },
+    {
+      "task_id": 125,
+      "regime": "all_fail_repel",
+      "frozen_bon16_prev": false,
+      "frozen_repair8": {
+        "best_vis_pass": false,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0
+      },
+      "ttt_signed_adamw": {
+        "best_vis_pass": false,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "delta_w_frob": 0.4611,
+        "ret_drift": 0.04469
+      },
+      "ttt_signed_minsr": {
+        "best_vis_pass": false,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "delta_w_frob": 0.1995,
+        "ret_drift": 0.05501
+      }
+    },
+    {
+      "task_id": 126,
+      "regime": "all_fail_repel",
+      "frozen_bon16_prev": false,
+      "frozen_repair8": {
+        "best_vis_pass": false,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0
+      },
+      "ttt_signed_adamw": {
+        "best_vis_pass": false,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "delta_w_frob": 0.4573,
+        "ret_drift": 0.04019
+      },
+      "ttt_signed_minsr": {
+        "best_vis_pass": false,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "delta_w_frob": 0.3021,
+        "ret_drift": 0.25079
+      }
+    },
+    {
+      "task_id": 128,
+      "regime": "all_fail_repel",
+      "frozen_bon16_prev": true,
+      "frozen_repair8": {
+        "best_vis_pass": false,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0
+      },
+      "ttt_signed_adamw": {
+        "best_vis_pass": false,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "delta_w_frob": 0.4423,
+        "ret_drift": 0.08524
+      },
+      "ttt_signed_minsr": {
+        "best_vis_pass": false,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "delta_w_frob": 0.1057,
+        "ret_drift": 0.02393
+      }
+    },
+    {
+      "task_id": 130,
+      "regime": "mixed_contrastive",
+      "frozen_bon16_prev": false,
+      "frozen_repair8": {
+        "best_vis_pass": true,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 1
+      },
+      "ttt_signed_adamw": {
+        "best_vis_pass": true,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 1,
+        "delta_w_frob": 0.4654,
+        "ret_drift": 0.01032
+      },
+      "ttt_signed_minsr": {
+        "best_vis_pass": true,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 1,
+        "delta_w_frob": 0.1774,
+        "ret_drift": -0.07504
+      }
+    },
+    {
+      "task_id": 131,
+      "regime": "all_pass",
+      "frozen_bon16_prev": false,
+      "frozen_repair8": {
+        "best_vis_pass": true,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 2
+      },
+      "ttt_signed_adamw": {
+        "best_vis_pass": true,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 2,
+        "delta_w_frob": 0.2848,
+        "ret_drift": -0.01916
+      },
+      "ttt_signed_minsr": {
+        "best_vis_pass": true,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 2,
+        "delta_w_frob": 0.0592,
+        "ret_drift": -0.0121
+      }
+    },
+    {
+      "task_id": 138,
+      "regime": "all_fail_repel",
+      "frozen_bon16_prev": false,
+      "frozen_repair8": {
+        "best_vis_pass": true,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 2
+      },
+      "ttt_signed_adamw": {
+        "best_vis_pass": false,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 0,
+        "delta_w_frob": 0.4633,
+        "ret_drift": 0.02699
+      },
+      "ttt_signed_minsr": {
+        "best_vis_pass": true,
+        "hidden_all_pass": false,
+        "hidden_n_passed": 2,
+        "delta_w_frob": 0.1279,
+        "ret_drift": -0.00059
+      }
+    }
+  ]
+}

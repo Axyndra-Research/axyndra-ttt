@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "axyndra-ttt"
+version = "0.1.0"
+description = "Zero-optimizer-state Geometric LoRA Test-Time Training (Focal-AdaMinSR, Nullspace-Cone-MinSR, Streaming X-SVD) and Zero-SVD Static Cone-Debiased KV-Cache Compression (CD-KV) for local open-weight LLMs and hybrid Sparse MoEs."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Christopher Aleman", email = "research@axyndra-research.org"},
+]
+dependencies = [
+    "torch>=2.4.0",
+    "transformers>=4.51.0",
+    "numpy>=1.24.0",
+]
+
+[project.optional-dependencies]
+eval = [
+    "datasets>=2.20.0",
+    "accelerate>=1.0.0",
+    "bitsandbytes>=0.45.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

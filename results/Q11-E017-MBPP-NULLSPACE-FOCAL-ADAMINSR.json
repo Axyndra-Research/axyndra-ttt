@@ -1,0 +1,288 @@
+{
+  "experiment_id": "Q11-E017-MBPP-NULLSPACE-FOCAL-ADAMINSR",
+  "timestamp_utc": "2026-12-10T11:07:25Z",
+  "elapsed_sec": 635.3,
+  "model": "Qwen/Qwen3-4B",
+  "summary": {
+    "n_tasks": 30,
+    "r1_hidden_pass": 7,
+    "r1_hidden_pass_pct": 23.33,
+    "focal_adaminsr_hidden_pass": 10,
+    "focal_adaminsr_hidden_pass_pct": 33.33,
+    "mean_dw": 0.2552,
+    "mean_abs_drift": 0.02095,
+    "mean_train_s": 7.64
+  },
+  "results": [
+    {
+      "task_id": 16,
+      "regime": "mixed_contrastive",
+      "r1_hidden_pass": false,
+      "r2_hidden_pass": false,
+      "train_s": 7.9,
+      "delta_w_frob": 0.3945,
+      "retention_drift": 0.00603
+    },
+    {
+      "task_id": 20,
+      "regime": "all_fail_repel",
+      "r1_hidden_pass": false,
+      "r2_hidden_pass": false,
+      "train_s": 7.66,
+      "delta_w_frob": 0.0671,
+      "retention_drift": 0.01298
+    },
+    {
+      "task_id": 56,
+      "regime": "mixed_contrastive",
+      "r1_hidden_pass": false,
+      "r2_hidden_pass": false,
+      "train_s": 7.61,
+      "delta_w_frob": 0.3793,
+      "retention_drift": -0.03974
+    },
+    {
+      "task_id": 61,
+      "regime": "mixed_contrastive",
+      "r1_hidden_pass": true,
+      "r2_hidden_pass": true,
+      "train_s": 7.65,
+      "delta_w_frob": 0.4809,
+      "retention_drift": 0.03122
+    },
+    {
+      "task_id": 63,
+      "regime": "all_fail_repel",
+      "r1_hidden_pass": false,
+      "r2_hidden_pass": false,
+      "train_s": 7.46,
+      "delta_w_frob": 0.0957,
+      "retention_drift": -0.0373
+    },
+    {
+      "task_id": 67,
+      "regime": "mixed_contrastive",
+      "r1_hidden_pass": false,
+      "r2_hidden_pass": false,
+      "train_s": 8.02,
+      "delta_w_frob": 0.4385,
+      "retention_drift": 0.01091
+    },
+    {
+      "task_id": 71,
+      "regime": "all_fail_repel",
+      "r1_hidden_pass": false,
+      "r2_hidden_pass": false,
+      "train_s": 7.53,
+      "delta_w_frob": 0.0693,
+      "retention_drift": 0.0011
+    },
+    {
+      "task_id": 72,
+      "regime": "all_fail_repel",
+      "r1_hidden_pass": false,
+      "r2_hidden_pass": true,
+      "train_s": 7.52,
+      "delta_w_frob": 0.0584,
+      "retention_drift": 0.00301
+    },
+    {
+      "task_id": 74,
+      "regime": "mixed_contrastive",
+      "r1_hidden_pass": false,
+      "r2_hidden_pass": false,
+      "train_s": 7.5,
+      "delta_w_frob": 0.4632,
+      "retention_drift": -0.01087
+    },
+    {
+      "task_id": 77,
+      "regime": "all_fail_repel",
+      "r1_hidden_pass": false,
+      "r2_hidden_pass": true,
+      "train_s": 7.57,
+      "delta_w_frob": 0.0544,
+      "retention_drift": 0.00393
+    },
+    {
+      "task_id": 80,
+      "regime": "mixed_contrastive",
+      "r1_hidden_pass": true,
+      "r2_hidden_pass": true,
+      "train_s": 7.67,
+      "delta_w_frob": 0.3031,
+      "retention_drift": -0.02394
+    },
+    {
+      "task_id": 83,
+      "regime": "all_fail_repel",
+      "r1_hidden_pass": false,
+      "r2_hidden_pass": false,
+      "train_s": 7.49,
+      "delta_w_frob": 0.0604,
+      "retention_drift": 0.00028
+    },
+    {
+      "task_id": 84,
+      "regime": "all_fail_repel",
+      "r1_hidden_pass": false,
+      "r2_hidden_pass": false,
+      "train_s": 7.49,
+      "delta_w_frob": 0.1305,
+      "retention_drift": 0.00079
+    },
+    {
+      "task_id": 87,
+      "regime": "mixed_contrastive",
+      "r1_hidden_pass": false,
+      "r2_hidden_pass": false,
+      "train_s": 7.52,
+      "delta_w_frob": 0.5305,
+      "retention_drift": 0.02567
+    },
+    {
+      "task_id": 88,
+      "regime": "mixed_contrastive",
+      "r1_hidden_pass": true,
+      "r2_hidden_pass": true,
+      "train_s": 7.57,
+      "delta_w_frob": 0.3237,
+      "retention_drift": 0.00751
+    },
+    {
+      "task_id": 97,
+      "regime": "mixed_contrastive",
+      "r1_hidden_pass": true,
+      "r2_hidden_pass": true,
+      "train_s": 7.54,
+      "delta_w_frob": 0.4087,
+      "retention_drift": -0.00696
+    },
+    {
+      "task_id": 100,
+      "regime": "mixed_contrastive",
+      "r1_hidden_pass": true,
+      "r2_hidden_pass": true,
+      "train_s": 8.22,
+      "delta_w_frob": 0.4863,
+      "retention_drift": 0.04711
+    },
+    {
+      "task_id": 102,
+      "regime": "mixed_contrastive",
+      "r1_hidden_pass": true,
+      "r2_hidden_pass": true,
+      "train_s": 7.49,
+      "delta_w_frob": 0.3305,
+      "retention_drift": -0.03082
+    },
+    {
+      "task_id": 103,
+      "regime": "all_fail_repel",
+      "r1_hidden_pass": false,
+      "r2_hidden_pass": false,
+      "train_s": 7.51,
+      "delta_w_frob": 0.0727,
+      "retention_drift": -0.02079
+    },
+    {
+      "task_id": 104,
+      "regime": "mixed_contrastive",
+      "r1_hidden_pass": true,
+      "r2_hidden_pass": true,
+      "train_s": 7.47,
+      "delta_w_frob": 0.334,
+      "retention_drift": -0.05411
+    },
+    {
+      "task_id": 111,
+      "regime": "all_fail_repel",
+      "r1_hidden_pass": false,
+      "r2_hidden_pass": true,
+      "train_s": 7.58,
+      "delta_w_frob": 0.0627,
+      "retention_drift": 0.00117
+    },
+    {
+      "task_id": 117,
+      "regime": "all_fail_repel",
+      "r1_hidden_pass": false,
+      "r2_hidden_pass": false,
+      "train_s": 7.77,
+      "delta_w_frob": 0.1719,
+      "retention_drift": -0.01576
+    },
+    {
+      "task_id": 119,
+      "regime": "mixed_contrastive",
+      "r1_hidden_pass": false,
+      "r2_hidden_pass": false,
+      "train_s": 7.87,
+      "delta_w_frob": 0.3014,
+      "retention_drift": -0.0496
+    },
+    {
+      "task_id": 123,
+      "regime": "mixed_contrastive",
+      "r1_hidden_pass": false,
+      "r2_hidden_pass": false,
+      "train_s": 8.04,
+      "delta_w_frob": 0.4629,
+      "retention_drift": 0.04976
+    },
+    {
+      "task_id": 125,
+      "regime": "all_fail_repel",
+      "r1_hidden_pass": false,
+      "r2_hidden_pass": false,
+      "train_s": 7.56,
+      "delta_w_frob": 0.1238,
+      "retention_drift": -0.02081
+    },
+    {
+      "task_id": 126,
+      "regime": "all_fail_repel",
+      "r1_hidden_pass": false,
+      "r2_hidden_pass": false,
+      "train_s": 7.61,
+      "delta_w_frob": 0.1244,
+      "retention_drift": 0.01744
+    },
+    {
+      "task_id": 128,
+      "regime": "all_fail_repel",
+      "r1_hidden_pass": false,
+      "r2_hidden_pass": false,
+      "train_s": 7.5,
+      "delta_w_frob": 0.0485,
+      "retention_drift": -0.01379
+    },
+    {
+      "task_id": 130,
+      "regime": "mixed_contrastive",
+      "r1_hidden_pass": false,
+      "r2_hidden_pass": false,
+      "train_s": 7.56,
+      "delta_w_frob": 0.4171,
+      "retention_drift": -0.03967
+    },
+    {
+      "task_id": 131,
+      "regime": "all_pass",
+      "r1_hidden_pass": false,
+      "r2_hidden_pass": false,
+      "train_s": 7.71,
+      "delta_w_frob": 0.3922,
+      "retention_drift": -0.03252
+    },
+    {
+      "task_id": 138,
+      "regime": "all_fail_repel",
+      "r1_hidden_pass": false,
+      "r2_hidden_pass": false,
+      "train_s": 7.49,
+      "delta_w_frob": 0.069,
+      "retention_drift": -0.01304
+    }
+  ]
+}
