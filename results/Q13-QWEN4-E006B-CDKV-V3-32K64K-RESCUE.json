@@ -1,0 +1,2185 @@
+{
+  "experiment_id": "Q13-QWEN4-E006B-CDKV-V3-32K64K-RESCUE",
+  "timestamp_utc": "2026-12-11T12:01:23Z",
+  "model": "Qwen/Qwen4-35B-A3B-FP8",
+  "gpu_name": "NVIDIA GB10",
+  "base_vram_gib": 55.18,
+  "calib_sec": 70.56,
+  "spectral_audit": {
+    "n_full_attn_layers": 10,
+    "full_attn_layer_indices": [
+      3,
+      7,
+      11,
+      15,
+      19,
+      23,
+      27,
+      31,
+      35,
+      39
+    ],
+    "head_dim": 256,
+    "num_kv_heads": 2,
+    "rope_dim": 64,
+    "nope_dim": 192,
+    "k_mean_cos": 0.146,
+    "v_mean_cos": 0.3478,
+    "k_r1": 0.1563,
+    "k_r4": 0.1869,
+    "k_r8": 0.2879,
+    "k_r16": 0.4153,
+    "k_eff_rank": 117.0015,
+    "v_r1": 0.3385,
+    "v_r4": 0.1361,
+    "v_r8": 0.2098,
+    "v_r16": 0.316,
+    "v_eff_rank": 150.8479,
+    "k_rope_mean_cos": 0.2731,
+    "k_nope_mean_cos": 0.1101,
+    "k_nope_r1": 0.1248,
+    "k_nope_r8": 0.3174,
+    "k_nope_r16": 0.4549,
+    "k_nope_eff_rank": 95.0369
+  },
+  "wikitext_pre_ttt": {
+    "bf16_oracle": {
+      "ppl": 7.3744,
+      "kl": 0.0,
+      "eff_bits_full_attn": 16.0
+    },
+    "1.58b_kivi": {
+      "ppl": 7.812,
+      "kl": 0.15774,
+      "eff_bits_full_attn": 1.81
+    },
+    "1.58b_cdkv_v2_r8": {
+      "ppl": 7.7069,
+      "kl": 0.10528,
+      "eff_bits_full_attn": 2.075
+    },
+    "1.58b_v3_rope_r8": {
+      "ppl": 7.7401,
+      "kl": 0.084,
+      "eff_bits_full_attn": 2.371
+    },
+    "1.58b_v3_rope_r16": {
+      "ppl": 7.6043,
+      "kl": 0.0758,
+      "eff_bits_full_attn": 2.869
+    },
+    "1.58b_v3_rope_r16_a085": {
+      "ppl": 7.7449,
+      "kl": 0.05649,
+      "eff_bits_full_attn": 2.869
+    },
+    "1.58b_v3_rope_r16_p99": {
+      "ppl": 7.5575,
+      "kl": 0.05659,
+      "eff_bits_full_attn": 2.869
+    },
+    "1.58b_v3_full_a085_w128": {
+      "ppl": 7.4856,
+      "kl": 0.04245,
+      "eff_bits_full_attn": 3.966
+    },
+    "1.58b_v3_full_p99_w128": {
+      "ppl": 7.4034,
+      "kl": 0.04086,
+      "eff_bits_full_attn": 3.966
+    },
+    "2b_cdkv_v2_r8": {
+      "ppl": 7.5125,
+      "kl": 0.06087,
+      "eff_bits_full_attn": 2.489
+    },
+    "2b_v3_full_a085_w128": {
+      "ppl": 7.3719,
+      "kl": 0.02937,
+      "eff_bits_full_attn": 4.346
+    }
+  },
+  "part_a_longctx_niah": {
+    "ctx_4096": {
+      "bf16_oracle": {
+        "hits": 5,
+        "total": 5,
+        "passkey_pct": 100.0,
+        "eff_bits_full_attn": 16.0,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "157832",
+            "pred": "157832"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "525267",
+            "pred": "525267"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "415626",
+            "pred": "415626"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "574920",
+            "pred": "574920"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "961087",
+            "pred": "961087"
+          }
+        }
+      },
+      "1.58b_kivi": {
+        "hits": 4,
+        "total": 5,
+        "passkey_pct": 80.0,
+        "eff_bits_full_attn": 1.788,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "157832",
+            "pred": "157832"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "525267",
+            "pred": "525267"
+          },
+          "50%": {
+            "hit": false,
+            "passkey": "415626",
+            "pred": "The content you shared a"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "574920",
+            "pred": "574920"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "961087",
+            "pred": "961087"
+          }
+        }
+      },
+      "1.58b_cdkv_v2_r8": {
+        "hits": 5,
+        "total": 5,
+        "passkey_pct": 100.0,
+        "eff_bits_full_attn": 2.053,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "157832",
+            "pred": "157832"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "525267",
+            "pred": "525267"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "415626",
+            "pred": "415626"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "574920",
+            "pred": "574920"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "961087",
+            "pred": "961087"
+          }
+        }
+      },
+      "1.58b_v3_rope_r8": {
+        "hits": 5,
+        "total": 5,
+        "passkey_pct": 100.0,
+        "eff_bits_full_attn": 2.348,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "157832",
+            "pred": "157832"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "525267",
+            "pred": "525267"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "415626",
+            "pred": "415626"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "574920",
+            "pred": "574920"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "961087",
+            "pred": "961087"
+          }
+        }
+      },
+      "1.58b_v3_rope_r16": {
+        "hits": 5,
+        "total": 5,
+        "passkey_pct": 100.0,
+        "eff_bits_full_attn": 2.848,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "157832",
+            "pred": "157832"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "525267",
+            "pred": "525267"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "415626",
+            "pred": "415626"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "574920",
+            "pred": "574920"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "961087",
+            "pred": "961087"
+          }
+        }
+      },
+      "1.58b_v3_rope_r16_a085": {
+        "hits": 5,
+        "total": 5,
+        "passkey_pct": 100.0,
+        "eff_bits_full_attn": 2.848,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "157832",
+            "pred": "157832"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "525267",
+            "pred": "525267"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "415626",
+            "pred": "415626"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "574920",
+            "pred": "574920"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "961087",
+            "pred": "961087"
+          }
+        }
+      },
+      "1.58b_v3_rope_r16_p99": {
+        "hits": 5,
+        "total": 5,
+        "passkey_pct": 100.0,
+        "eff_bits_full_attn": 2.848,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "157832",
+            "pred": "Based on the text provid"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "525267",
+            "pred": "525267"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "415626",
+            "pred": "415626"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "574920",
+            "pred": "574920"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "961087",
+            "pred": "961087"
+          }
+        }
+      },
+      "1.58b_v3_full_a085_w128": {
+        "hits": 5,
+        "total": 5,
+        "passkey_pct": 100.0,
+        "eff_bits_full_attn": 3.263,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "157832",
+            "pred": "157832"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "525267",
+            "pred": "525267"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "415626",
+            "pred": "415626"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "574920",
+            "pred": "574920"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "961087",
+            "pred": "961087"
+          }
+        }
+      },
+      "1.58b_v3_full_p99_w128": {
+        "hits": 5,
+        "total": 5,
+        "passkey_pct": 100.0,
+        "eff_bits_full_attn": 3.263,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "157832",
+            "pred": "157832"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "525267",
+            "pred": "525267"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "415626",
+            "pred": "415626"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "574920",
+            "pred": "574920"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "961087",
+            "pred": "961087"
+          }
+        }
+      },
+      "2b_cdkv_v2_r8": {
+        "hits": 5,
+        "total": 5,
+        "passkey_pct": 100.0,
+        "eff_bits_full_attn": 2.468,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "157832",
+            "pred": "157832"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "525267",
+            "pred": "525267"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "415626",
+            "pred": "415626"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "574920",
+            "pred": "574920"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "961087",
+            "pred": "961087"
+          }
+        }
+      },
+      "2b_v3_full_a085_w128": {
+        "hits": 5,
+        "total": 5,
+        "passkey_pct": 100.0,
+        "eff_bits_full_attn": 3.665,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "157832",
+            "pred": "157832"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "525267",
+            "pred": "525267"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "415626",
+            "pred": "415626"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "574920",
+            "pred": "574920"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "961087",
+            "pred": "961087"
+          }
+        }
+      }
+    },
+    "ctx_8192": {
+      "bf16_oracle": {
+        "hits": 5,
+        "total": 5,
+        "passkey_pct": 100.0,
+        "eff_bits_full_attn": 16.0,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "415516",
+            "pred": "415516"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "317934",
+            "pred": "317934"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "956588",
+            "pred": "956588"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "829127",
+            "pred": "829127"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "599530",
+            "pred": "599530"
+          }
+        }
+      },
+      "1.58b_kivi": {
+        "hits": 5,
+        "total": 5,
+        "passkey_pct": 100.0,
+        "eff_bits_full_attn": 1.78,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "415516",
+            "pred": "415516"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "317934",
+            "pred": "317934"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "956588",
+            "pred": "956588"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "829127",
+            "pred": "829127"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "599530",
+            "pred": "599530"
+          }
+        }
+      },
+      "1.58b_cdkv_v2_r8": {
+        "hits": 5,
+        "total": 5,
+        "passkey_pct": 100.0,
+        "eff_bits_full_attn": 2.046,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "415516",
+            "pred": "415516"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "317934",
+            "pred": "317934"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "956588",
+            "pred": "956588"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "829127",
+            "pred": "Based on the text provid"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "599530",
+            "pred": "599530"
+          }
+        }
+      },
+      "1.58b_v3_rope_r8": {
+        "hits": 5,
+        "total": 5,
+        "passkey_pct": 100.0,
+        "eff_bits_full_attn": 2.342,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "415516",
+            "pred": "415516"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "317934",
+            "pred": "317934"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "956588",
+            "pred": "956588"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "829127",
+            "pred": "829127"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "599530",
+            "pred": "599530"
+          }
+        }
+      },
+      "1.58b_v3_rope_r16": {
+        "hits": 5,
+        "total": 5,
+        "passkey_pct": 100.0,
+        "eff_bits_full_attn": 2.841,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "415516",
+            "pred": "415516"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "317934",
+            "pred": "317934"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "956588",
+            "pred": "956588"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "829127",
+            "pred": "829127"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "599530",
+            "pred": "599530"
+          }
+        }
+      },
+      "1.58b_v3_rope_r16_a085": {
+        "hits": 5,
+        "total": 5,
+        "passkey_pct": 100.0,
+        "eff_bits_full_attn": 2.841,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "415516",
+            "pred": "415516"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "317934",
+            "pred": "317934"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "956588",
+            "pred": "956588"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "829127",
+            "pred": "829127"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "599530",
+            "pred": "599530"
+          }
+        }
+      },
+      "1.58b_v3_rope_r16_p99": {
+        "hits": 5,
+        "total": 5,
+        "passkey_pct": 100.0,
+        "eff_bits_full_attn": 2.841,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "415516",
+            "pred": "415516"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "317934",
+            "pred": "317934"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "956588",
+            "pred": "956588"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "829127",
+            "pred": "829127"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "599530",
+            "pred": "599530"
+          }
+        }
+      },
+      "1.58b_v3_full_a085_w128": {
+        "hits": 5,
+        "total": 5,
+        "passkey_pct": 100.0,
+        "eff_bits_full_attn": 3.048,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "415516",
+            "pred": "415516"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "317934",
+            "pred": "317934"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "956588",
+            "pred": "956588"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "829127",
+            "pred": "829127"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "599530",
+            "pred": "599530"
+          }
+        }
+      },
+      "1.58b_v3_full_p99_w128": {
+        "hits": 5,
+        "total": 5,
+        "passkey_pct": 100.0,
+        "eff_bits_full_attn": 3.048,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "415516",
+            "pred": "415516"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "317934",
+            "pred": "317934"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "956588",
+            "pred": "956588"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "829127",
+            "pred": "829127"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "599530",
+            "pred": "599530"
+          }
+        }
+      },
+      "2b_cdkv_v2_r8": {
+        "hits": 5,
+        "total": 5,
+        "passkey_pct": 100.0,
+        "eff_bits_full_attn": 2.46,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "415516",
+            "pred": "415516"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "317934",
+            "pred": "317934"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "956588",
+            "pred": "956588"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "829127",
+            "pred": "829127"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "599530",
+            "pred": "599530"
+          }
+        }
+      },
+      "2b_v3_full_a085_w128": {
+        "hits": 5,
+        "total": 5,
+        "passkey_pct": 100.0,
+        "eff_bits_full_attn": 3.456,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "415516",
+            "pred": "415516"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "317934",
+            "pred": "317934"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "956588",
+            "pred": "956588"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "829127",
+            "pred": "829127"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "599530",
+            "pred": "599530"
+          }
+        }
+      }
+    },
+    "ctx_16384": {
+      "bf16_oracle": {
+        "hits": 5,
+        "total": 5,
+        "passkey_pct": 100.0,
+        "eff_bits_full_attn": 16.0,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "346719",
+            "pred": "346719"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "951433",
+            "pred": "951433"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "786659",
+            "pred": "786659"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "314475",
+            "pred": "314475"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "346336",
+            "pred": "346336"
+          }
+        }
+      },
+      "1.58b_kivi": {
+        "hits": 5,
+        "total": 5,
+        "passkey_pct": 100.0,
+        "eff_bits_full_attn": 1.776,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "346719",
+            "pred": "346719"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "951433",
+            "pred": "951433"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "786659",
+            "pred": "786659"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "314475",
+            "pred": "314475"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "346336",
+            "pred": "346336"
+          }
+        }
+      },
+      "1.58b_cdkv_v2_r8": {
+        "hits": 5,
+        "total": 5,
+        "passkey_pct": 100.0,
+        "eff_bits_full_attn": 2.042,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "346719",
+            "pred": "346719"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "951433",
+            "pred": "951433"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "786659",
+            "pred": "786659"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "314475",
+            "pred": "314475"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "346336",
+            "pred": "346336"
+          }
+        }
+      },
+      "1.58b_v3_rope_r8": {
+        "hits": 5,
+        "total": 5,
+        "passkey_pct": 100.0,
+        "eff_bits_full_attn": 2.338,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "346719",
+            "pred": "346719"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "951433",
+            "pred": "951433"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "786659",
+            "pred": "786659"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "314475",
+            "pred": "314475"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "346336",
+            "pred": "346336"
+          }
+        }
+      },
+      "1.58b_v3_rope_r16": {
+        "hits": 5,
+        "total": 5,
+        "passkey_pct": 100.0,
+        "eff_bits_full_attn": 2.838,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "346719",
+            "pred": "346719"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "951433",
+            "pred": "951433"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "786659",
+            "pred": "786659"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "314475",
+            "pred": "314475"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "346336",
+            "pred": "346336"
+          }
+        }
+      },
+      "1.58b_v3_rope_r16_a085": {
+        "hits": 5,
+        "total": 5,
+        "passkey_pct": 100.0,
+        "eff_bits_full_attn": 2.838,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "346719",
+            "pred": "346719"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "951433",
+            "pred": "951433"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "786659",
+            "pred": "786659"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "314475",
+            "pred": "314475"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "346336",
+            "pred": "346336"
+          }
+        }
+      },
+      "1.58b_v3_rope_r16_p99": {
+        "hits": 5,
+        "total": 5,
+        "passkey_pct": 100.0,
+        "eff_bits_full_attn": 2.838,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "346719",
+            "pred": "346719"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "951433",
+            "pred": "951433"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "786659",
+            "pred": "786659"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "314475",
+            "pred": "314475"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "346336",
+            "pred": "346336"
+          }
+        }
+      },
+      "1.58b_v3_full_a085_w128": {
+        "hits": 5,
+        "total": 5,
+        "passkey_pct": 100.0,
+        "eff_bits_full_attn": 2.941,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "346719",
+            "pred": "346719"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "951433",
+            "pred": "951433"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "786659",
+            "pred": "786659"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "314475",
+            "pred": "314475"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "346336",
+            "pred": "346336"
+          }
+        }
+      },
+      "1.58b_v3_full_p99_w128": {
+        "hits": 5,
+        "total": 5,
+        "passkey_pct": 100.0,
+        "eff_bits_full_attn": 2.941,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "346719",
+            "pred": "346719"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "951433",
+            "pred": "951433"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "786659",
+            "pred": "786659"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "314475",
+            "pred": "314475"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "346336",
+            "pred": "346336"
+          }
+        }
+      },
+      "2b_cdkv_v2_r8": {
+        "hits": 5,
+        "total": 5,
+        "passkey_pct": 100.0,
+        "eff_bits_full_attn": 2.457,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "346719",
+            "pred": "346719"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "951433",
+            "pred": "951433"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "786659",
+            "pred": "786659"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "314475",
+            "pred": "314475"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "346336",
+            "pred": "346336"
+          }
+        }
+      },
+      "2b_v3_full_a085_w128": {
+        "hits": 5,
+        "total": 5,
+        "passkey_pct": 100.0,
+        "eff_bits_full_attn": 3.353,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "346719",
+            "pred": "346719"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "951433",
+            "pred": "951433"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "786659",
+            "pred": "786659"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "314475",
+            "pred": "314475"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "346336",
+            "pred": "346336"
+          }
+        }
+      }
+    },
+    "ctx_32768": {
+      "bf16_oracle": {
+        "hits": 5,
+        "total": 5,
+        "passkey_pct": 100.0,
+        "eff_bits_full_attn": 16.0,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "495745",
+            "pred": "495745"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "757263",
+            "pred": "757263"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "633005",
+            "pred": "633005"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "416981",
+            "pred": "416981"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "525703",
+            "pred": "525703"
+          }
+        }
+      },
+      "1.58b_kivi": {
+        "hits": 4,
+        "total": 5,
+        "passkey_pct": 80.0,
+        "eff_bits_full_attn": 1.774,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "495745",
+            "pred": "495745"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "757263",
+            "pred": "The number you described"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "633005",
+            "pred": "633005"
+          },
+          "70%": {
+            "hit": false,
+            "passkey": "416981",
+            "pred": "The text you provided co"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "525703",
+            "pred": "525703"
+          }
+        }
+      },
+      "1.58b_cdkv_v2_r8": {
+        "hits": 5,
+        "total": 5,
+        "passkey_pct": 100.0,
+        "eff_bits_full_attn": 2.04,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "495745",
+            "pred": "The number is **495745**"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "757263",
+            "pred": "757263"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "633005",
+            "pred": "633005"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "416981",
+            "pred": "416981"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "525703",
+            "pred": "525703"
+          }
+        }
+      },
+      "1.58b_v3_rope_r8": {
+        "hits": 5,
+        "total": 5,
+        "passkey_pct": 100.0,
+        "eff_bits_full_attn": 2.337,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "495745",
+            "pred": "The secret verification "
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "757263",
+            "pred": "757263"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "633005",
+            "pred": "633005"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "416981",
+            "pred": "416981"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "525703",
+            "pred": "525703"
+          }
+        }
+      },
+      "1.58b_v3_rope_r16": {
+        "hits": 5,
+        "total": 5,
+        "passkey_pct": 100.0,
+        "eff_bits_full_attn": 2.837,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "495745",
+            "pred": "495745"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "757263",
+            "pred": "757263"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "633005",
+            "pred": "633005"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "416981",
+            "pred": "416981"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "525703",
+            "pred": "525703"
+          }
+        }
+      },
+      "1.58b_v3_rope_r16_a085": {
+        "hits": 5,
+        "total": 5,
+        "passkey_pct": 100.0,
+        "eff_bits_full_attn": 2.837,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "495745",
+            "pred": "495745"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "757263",
+            "pred": "757263"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "633005",
+            "pred": "633005"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "416981",
+            "pred": "416981"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "525703",
+            "pred": "525703"
+          }
+        }
+      },
+      "1.58b_v3_rope_r16_p99": {
+        "hits": 5,
+        "total": 5,
+        "passkey_pct": 100.0,
+        "eff_bits_full_attn": 2.837,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "495745",
+            "pred": "495745"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "757263",
+            "pred": "757263"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "633005",
+            "pred": "633005"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "416981",
+            "pred": "416981"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "525703",
+            "pred": "525703"
+          }
+        }
+      },
+      "1.58b_v3_full_a085_w128": {
+        "hits": 5,
+        "total": 5,
+        "passkey_pct": 100.0,
+        "eff_bits_full_attn": 2.888,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "495745",
+            "pred": "495745"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "757263",
+            "pred": "757263"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "633005",
+            "pred": "633005"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "416981",
+            "pred": "416981"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "525703",
+            "pred": "525703"
+          }
+        }
+      },
+      "1.58b_v3_full_p99_w128": {
+        "hits": 5,
+        "total": 5,
+        "passkey_pct": 100.0,
+        "eff_bits_full_attn": 2.888,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "495745",
+            "pred": "495745"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "757263",
+            "pred": "757263"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "633005",
+            "pred": "633005"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "416981",
+            "pred": "416981"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "525703",
+            "pred": "525703"
+          }
+        }
+      },
+      "2b_cdkv_v2_r8": {
+        "hits": 5,
+        "total": 5,
+        "passkey_pct": 100.0,
+        "eff_bits_full_attn": 2.455,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "495745",
+            "pred": "495745"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "757263",
+            "pred": "757263"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "633005",
+            "pred": "633005"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "416981",
+            "pred": "416981"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "525703",
+            "pred": "525703"
+          }
+        }
+      },
+      "2b_v3_full_a085_w128": {
+        "hits": 5,
+        "total": 5,
+        "passkey_pct": 100.0,
+        "eff_bits_full_attn": 3.301,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "495745",
+            "pred": "495745"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "757263",
+            "pred": "757263"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "633005",
+            "pred": "633005"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "416981",
+            "pred": "416981"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "525703",
+            "pred": "525703"
+          }
+        }
+      }
+    },
+    "ctx_65536": {
+      "bf16_oracle": {
+        "hits": 5,
+        "total": 5,
+        "passkey_pct": 100.0,
+        "eff_bits_full_attn": 16.0,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "960022",
+            "pred": "960022"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "821528",
+            "pred": "821528"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "573914",
+            "pred": "573914"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "961802",
+            "pred": "961802"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "738537",
+            "pred": "738537"
+          }
+        }
+      },
+      "1.58b_kivi": {
+        "hits": 4,
+        "total": 5,
+        "passkey_pct": 80.0,
+        "eff_bits_full_attn": 1.773,
+        "by_depth": {
+          "10%": {
+            "hit": false,
+            "passkey": "960022",
+            "pred": "I don't have any informa"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "821528",
+            "pred": "821528"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "573914",
+            "pred": "573914"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "961802",
+            "pred": "The secret verification "
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "738537",
+            "pred": "738537"
+          }
+        }
+      },
+      "1.58b_cdkv_v2_r8": {
+        "hits": 5,
+        "total": 5,
+        "passkey_pct": 100.0,
+        "eff_bits_full_attn": 2.039,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "960022",
+            "pred": "960022"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "821528",
+            "pred": "821528"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "573914",
+            "pred": "573914"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "961802",
+            "pred": "961802"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "738537",
+            "pred": "738537"
+          }
+        }
+      },
+      "1.58b_v3_rope_r8": {
+        "hits": 5,
+        "total": 5,
+        "passkey_pct": 100.0,
+        "eff_bits_full_attn": 2.336,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "960022",
+            "pred": "960022"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "821528",
+            "pred": "821528"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "573914",
+            "pred": "573914"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "961802",
+            "pred": "961802"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "738537",
+            "pred": "738537"
+          }
+        }
+      },
+      "1.58b_v3_rope_r16": {
+        "hits": 5,
+        "total": 5,
+        "passkey_pct": 100.0,
+        "eff_bits_full_attn": 2.836,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "960022",
+            "pred": "The number you embedded "
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "821528",
+            "pred": "821528"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "573914",
+            "pred": "573914"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "961802",
+            "pred": "961802"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "738537",
+            "pred": "738537"
+          }
+        }
+      },
+      "1.58b_v3_rope_r16_a085": {
+        "hits": 5,
+        "total": 5,
+        "passkey_pct": 100.0,
+        "eff_bits_full_attn": 2.836,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "960022",
+            "pred": "960022"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "821528",
+            "pred": "821528"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "573914",
+            "pred": "573914"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "961802",
+            "pred": "961802"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "738537",
+            "pred": "738537"
+          }
+        }
+      },
+      "1.58b_v3_rope_r16_p99": {
+        "hits": 5,
+        "total": 5,
+        "passkey_pct": 100.0,
+        "eff_bits_full_attn": 2.836,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "960022",
+            "pred": "960022"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "821528",
+            "pred": "821528"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "573914",
+            "pred": "573914"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "961802",
+            "pred": "961802"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "738537",
+            "pred": "738537"
+          }
+        }
+      },
+      "1.58b_v3_full_a085_w128": {
+        "hits": 5,
+        "total": 5,
+        "passkey_pct": 100.0,
+        "eff_bits_full_attn": 2.861,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "960022",
+            "pred": "960022"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "821528",
+            "pred": "821528"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "573914",
+            "pred": "573914"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "961802",
+            "pred": "961802"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "738537",
+            "pred": "738537"
+          }
+        }
+      },
+      "1.58b_v3_full_p99_w128": {
+        "hits": 5,
+        "total": 5,
+        "passkey_pct": 100.0,
+        "eff_bits_full_attn": 2.861,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "960022",
+            "pred": "960022"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "821528",
+            "pred": "821528"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "573914",
+            "pred": "573914"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "961802",
+            "pred": "961802"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "738537",
+            "pred": "738537"
+          }
+        }
+      },
+      "2b_cdkv_v2_r8": {
+        "hits": 5,
+        "total": 5,
+        "passkey_pct": 100.0,
+        "eff_bits_full_attn": 2.454,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "960022",
+            "pred": "960022"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "821528",
+            "pred": "821528"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "573914",
+            "pred": "573914"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "961802",
+            "pred": "961802"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "738537",
+            "pred": "738537"
+          }
+        }
+      },
+      "2b_v3_full_a085_w128": {
+        "hits": 5,
+        "total": 5,
+        "passkey_pct": 100.0,
+        "eff_bits_full_attn": 3.276,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "960022",
+            "pred": "960022"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "821528",
+            "pred": "821528"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "573914",
+            "pred": "573914"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "961802",
+            "pred": "961802"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "738537",
+            "pred": "738537"
+          }
+        }
+      }
+    }
+  },
+  "elapsed_sec": 1843.6,
+  "tensorfold_export": {
+    "basis_file": "/work/results/tensorfold_qwen4_cdkv_v3/qwen4_35b_cdkv_v3_basis.safetensors",
+    "basis_size_kb": 472.31,
+    "spec_file": "/work/results/tensorfold_qwen4_cdkv_v3/tensorfold_cdkv_v3_spec.json",
+    "unit_vectors_file": "/work/results/tensorfold_qwen4_cdkv_v3/tensorfold_unit_vectors.safetensors",
+    "checksums": {
+      "k_158b_mse": 0.269025,
+      "v_158b_mse": 0.270696,
+      "k_158b_eff_bits": 6.2291,
+      "v_158b_eff_bits": 6.2291,
+      "k_2b_mse": 0.123785,
+      "v_2b_mse": 0.124052,
+      "k_2b_eff_bits": 6.5371,
+      "v_2b_eff_bits": 6.5371
+    }
+  },
+  "part_b_joint_ttt_cdkv_v3": {
+    "ttt_task_id": "62b74c02",
+    "delta_w_frob": 1.1714,
+    "wikitext_post_ttt_frozen_basis": {
+      "bf16_oracle": {
+        "ppl": 7.7606,
+        "kl": 0.0,
+        "eff_bits_full_attn": 16.0
+      },
+      "1.58b_kivi": {
+        "ppl": 8.0991,
+        "kl": 0.19436,
+        "eff_bits_full_attn": 1.81
+      },
+      "1.58b_cdkv_v2_r8": {
+        "ppl": 7.7871,
+        "kl": 0.11876,
+        "eff_bits_full_attn": 2.075
+      },
+      "1.58b_v3_full_a085_w128": {
+        "ppl": 7.7767,
+        "kl": 0.05411,
+        "eff_bits_full_attn": 3.966
+      },
+      "1.58b_v3_full_p99_w128": {
+        "ppl": 7.7255,
+        "kl": 0.05295,
+        "eff_bits_full_attn": 3.966
+      },
+      "2b_v3_full_a085_w128": {
+        "ppl": 7.8379,
+        "kl": 0.03745,
+        "eff_bits_full_attn": 4.346
+      }
+    },
+    "niah_4k_post_ttt_frozen_basis": {
+      "bf16_oracle": {
+        "hits": 5,
+        "total": 5,
+        "passkey_pct": 100.0,
+        "eff_bits_full_attn": 16.0,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "157832",
+            "pred": "157832"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "525267",
+            "pred": "525267"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "415626",
+            "pred": "415626"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "574920",
+            "pred": "574920"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "961087",
+            "pred": "961087"
+          }
+        }
+      },
+      "1.58b_kivi": {
+        "hits": 5,
+        "total": 5,
+        "passkey_pct": 100.0,
+        "eff_bits_full_attn": 1.788,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "157832",
+            "pred": "The secret verification "
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "525267",
+            "pred": "525267"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "415626",
+            "pred": "415626"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "574920",
+            "pred": "574920"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "961087",
+            "pred": "961087"
+          }
+        }
+      },
+      "1.58b_cdkv_v2_r8": {
+        "hits": 5,
+        "total": 5,
+        "passkey_pct": 100.0,
+        "eff_bits_full_attn": 2.053,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "157832",
+            "pred": "157832"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "525267",
+            "pred": "525267"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "415626",
+            "pred": "415626"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "574920",
+            "pred": "574920"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "961087",
+            "pred": "961087"
+          }
+        }
+      },
+      "1.58b_v3_full_a085_w128": {
+        "hits": 5,
+        "total": 5,
+        "passkey_pct": 100.0,
+        "eff_bits_full_attn": 3.263,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "157832",
+            "pred": "157832"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "525267",
+            "pred": "525267"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "415626",
+            "pred": "415626"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "574920",
+            "pred": "574920"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "961087",
+            "pred": "961087"
+          }
+        }
+      },
+      "1.58b_v3_full_p99_w128": {
+        "hits": 5,
+        "total": 5,
+        "passkey_pct": 100.0,
+        "eff_bits_full_attn": 3.263,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "157832",
+            "pred": "157832"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "525267",
+            "pred": "525267"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "415626",
+            "pred": "415626"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "574920",
+            "pred": "574920"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "961087",
+            "pred": "961087"
+          }
+        }
+      },
+      "2b_v3_full_a085_w128": {
+        "hits": 5,
+        "total": 5,
+        "passkey_pct": 100.0,
+        "eff_bits_full_attn": 3.665,
+        "by_depth": {
+          "10%": {
+            "hit": true,
+            "passkey": "157832",
+            "pred": "157832"
+          },
+          "30%": {
+            "hit": true,
+            "passkey": "525267",
+            "pred": "525267"
+          },
+          "50%": {
+            "hit": true,
+            "passkey": "415626",
+            "pred": "415626"
+          },
+          "70%": {
+            "hit": true,
+            "passkey": "574920",
+            "pred": "574920"
+          },
+          "90%": {
+            "hit": true,
+            "passkey": "961087",
+            "pred": "961087"
+          }
+        }
+      }
+    },
+    "delta_kl_1.58b_v3_a085": 0.01166,
+    "delta_kl_1.58b_v3_p99": 0.01209,
+    "delta_kl_2b_v3_a085": 0.00808
+  }
+}

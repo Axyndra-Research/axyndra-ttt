@@ -49,7 +49,8 @@ Because $N$ is only `16` (not millions of parameters!), inverting that $16 \time
 
 ### 4. Shared-Attention-Only MoE Bypass
 On massive Sparse Mixture-of-Experts models (`Qwen3-30B-A3B` with 128 experts, and `Qwen4-35B-A3B-FP8` with 256 FP8 experts + 30 Gated-DeltaNet linear-attention layers + 10 sparse-attention layers), we inject LoRA **strictly on the BF16 shared attention / DeltaNet projections** (`~5.65M` trainable parameters) and leave **100% of the routed experts frozen**.
-- **Result on `Qwen4-35B-A3B-FP8`:** Full autograd backward through 256 frozen FP8 experts runs at just **`57.96 GiB` peak VRAM** (`+2.8 GiB` above the `55.18 GiB` base weights!), jumping `ARC-AGI-1` cell accuracy by **`+27.1 percentage points`** (`61.8% → 88.9%`) and Pass@1 from **`33.3% → 50.0%`** in our pilot!
+- **Result on `Qwen4-35B-A3B-FP8` (Full `ARC-AGI-1 N=12` Untouched):** Full autograd backward through 256 frozen FP8 experts runs at just **`58.26 GiB` peak VRAM** (`+3.08 GiB` above the `55.18 GiB` base weights!). `Nullspace-Cone-MinSR` (P0-A Streaming `X-SVD`, **0 optimizer states**) jumps frozen Pass@1 from **`25.00% → 41.67%` (`+16.67 pp` / `+66.7%` rel)** and HYB cell accuracy from **`55.68% → 91.37%` (`+35.69 pp`, `-61.7%` NLL)** — beating `Qwen3-30B-A3B` (`33.33%` P1 / `91.1%` HYB) with `5.2×` smaller weight perturbation than `Focal-AdaMinSR`!
+- **Full `GPQA Diamond` (`198/198`) & `MATH-500` Level 5 (`N=30`, Unsupervised):** On non-truncated `GPQA Diamond` questions (`121/198`), `Frozen Pass@1` reproduces Qwen's published `86.9%` (`85.95%`) and `TTRL-MinSR` lifts it to **`92.56%`** (`+6.61 pp`, zero gold labels); agreement-gating (`consensus ≥ 2`) lifts all 198 to **`78.79%`** (beating `Frozen SC-8`'s `78.28%`). On `MATH-500` Level 5, unsupervised `TTRL-MinSR` lifts Pass@1 `66.67% → 73.33%` with `|drift| = 0.0888`.
 
 ### What This Unlocked Across Consumer & Workstation GPUs
 - **4B Dense (`Qwen3-4B`, `N=24` untouched ARC-AGI-1):** Combining `X-SVD` + Exact `4×4` Nullspace Projection with AdamW (`v5b`) jumped frozen accuracy **9×** — from **`4.17% → 37.50%` Pass@1** (`46.6% → 86.1%` cell acc), beating 32-view AdamW (`29.17%`) by **`+8.33 pp`**.
@@ -73,26 +74,27 @@ Our KV-cache compressor (`CD-KV`) applies the exact same cone geometry to long-c
 Because the giant shared cone is peeled off cleanly beforehand, the 3 ternary quantization levels finally spend 100% of their dynamic range on the *unique information carried by each token*:
 - **Universal Scaling Law (`4B → 8B → 14B → 30B-A3B`):** Cuts **`1.58-bit` KIVI KL divergence by `-53.5%` to `-56.4%`** at every single scale and restores `10/10 (100%)` needle-in-a-haystack retrieval on `14B` and `30B-MoE`.
 - **Rescues Total 8K Collapse:** On `Qwen3-4B` at `8,192` tokens, `1.58-bit KIVI` drops to **`0/5 (0.0%)`** — total memory wipeout. Adding Static `CD-KV` (`2.37` bits, **`6.75×` compression**) jumps retrieval straight back to **`4/5 (80.0%)`**, tying the unquantized 16-bit BF16 Oracle!
-- **Scales to `32,768` Tokens on Hybrid `Qwen4-35B-A3B-FP8`:** Keeping Qwen4's 30 Gated-DeltaNet recurrent layers bit-exact and compressing its 10 `head_dim=256` sparse-attention layers with Static `CD-KV` hits **`20/20 (100%)` passkey retrieval across `4K, 8K, 16K, and 32K`** at `2-bit` (`PPL 7.55` vs `7.48` BF16!) and **`15/15 (100%)` through `16K`** at `1.58-bit` (`-33.4%` KL vs KIVI).
-- **Zero-Recalibration Composition with Test-Time Training:** Even *after* running full LoRA Test-Time Training on ARC-AGI-1, the Attention Key Cone stays **`99.8%–99.9%` invariant** — on `Qwen4-35B-A3B-FP8`, the exact same frozen `WikiText-2` basis cuts post-TTT `1.58-bit` KL by **`-36.05%`** and keeps `5/5 (100%)` 4K NIAH with **zero recalibration**!
+- **Breakthrough `CD-KV v3` Up to `65,536` Tokens (`64K`) on Hybrid `Qwen4-35B-A3B-FP8`:** Qwen4 uses partial RoPE (`64` rotated channels + `192` position-invariant NoPE channels on its 10 `head_dim=256` sparse-attention layers, plus 30 bit-exact Gated-DeltaNet layers). Applying Static `CD-KV` strictly to the 192 NoPE channels with proportional `r=16`, `+0.00`-bit `p99` ternary outlier clipping, and a `128`-token BF16 recent window cuts `1.58-bit KIVI` KL by **`-74.1%`** (`PPL 7.403` vs `7.374` BF16!) and achieves **`25/25 (100.0%)` NIAH from `4K → 64K`** at `2.86 bits/elem` (`5.59×` compression; while `1.58b KIVI` drops to `80%` at `4K`, `32K`, and `64K`). At `2-bit`, `CD-KV v3` hits **`PPL 7.372` (matching BF16!)** and `-81.4%` KL!
+- **Zero-Recalibration Composition with Test-Time Training:** Even *after* running full 40-layer LoRA Test-Time Training on ARC-AGI-1 (`||ΔW||_F = 1.171`), the Attention Key Cone stays invariant — the exact same frozen `WikiText-2` `CD-KV v3` basis cuts post-TTT `1.58-bit` KL by **`-72.8%`** (`2-bit`: **`-80.7%`**) and keeps `5/5 (100%)` 4K NIAH with **zero recalibration**!
 
 ---
 
 ## Being Honest About Where It Doesn't Win
 
 Good science publishes its boundaries, not just its highlight reel:
-- **Short 4-step code repair:** Isotropic `Signed-MinSR` (`12/30` MBPP) beat RMS-whitened `Focal-AdaMinSR` (`10/30`). When a model already knows Python syntax and only needs a tiny bug-fix nudge, isotropic trust-region steps preserve syntax better than whitened steps.
+- **Ungated `TTRL` under hard token truncation (`GPQA Diamond`):** When all 4 rollouts truncate into 1-of-4 guesses, ungated `TTRL-MinSR` (`77.78%`) slightly trails `Frozen SC-8` (`78.28%`); gating on `consensus ≥ 2` beats `SC-8` (`78.79%`).
+- **Near-ceiling single-turn code repair (`Qwen4-35B`):** Once base `Pass@1` already exceeds `~87%–91%` (`MBPP 86.7%`, `HumanEval 91.4%`), single-pass repair ties frozen repair (`90.0%` / `88.6%`).
+- **Short 4-step code repair (`Qwen3-4B`):** Isotropic `Signed-MinSR` (`12/30` MBPP) beat RMS-whitened `Focal-AdaMinSR` (`10/30`). When a model already knows Python syntax and only needs a tiny bug-fix nudge, isotropic trust-region steps preserve syntax better than whitened steps.
 - **Stacking 4-bit weights + 1.58-bit KV:** On 4-bit NF4 `Qwen3-14B`, double-quantization noise makes **`2-bit CD-KV`** (`5/5 = 100%` at 8K) the lossless production choice over `1.58-bit`.
-- **32K at `1.58-bit` on Qwen4:** `1.58-bit CD-KV` holds `100%` up to `16K` and dips to `60%` at `32K`, where `2-bit CD-KV` holds `100%`.
 
 ---
 
 ## Try It Yourself (MIT Licensed)
 
-Everything — all `src/ttt_minsr/` code, standalone unit tests, reproducible benchmark scripts, and all 37 raw JSON logs — is open source under the **MIT License**:
+Everything — all `src/ttt_minsr/` code, standalone unit tests, reproducible benchmark scripts, **42 raw JSON logs**, and the ready-to-port **`472 KiB` TensorFold `CD-KV v3` `.safetensors` basis + unit vectors** — is open source under the **MIT License**:
 
-- **GitHub:** [https://github.com/Axyndra-Research/axyndra-ttt](https://github.com/Axyndra-Research/axyndra-ttt)
-- **Website:** [https://axyndra-research.org/](https://axyndra-research.org/)
+- **GitHub (`v0.2.0`):** [https://github.com/Axyndra-Research/axyndra-ttt](https://github.com/Axyndra-Research/axyndra-ttt)
+- **Website:** [https://axyndra-research.org/q-genesis/local-llm-ttt/](https://axyndra-research.org/q-genesis/local-llm-ttt/)
 - **Updates:** [@axyndraresearch](https://x.com/axyndraresearch)
 
-*Next up (`v0.2.0`): Full 198-question `GPQA Diamond`, `ARC-AGI-1 N=12`, `MBPP + HumanEval`, and `MATH-500` results on `Qwen4-35B-A3B-FP8` + full technical preprint!*
+*Next up: Paper #6 preprint + `GLM-5.3-Flash` MLA latent-cone audit!*

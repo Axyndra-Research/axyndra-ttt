@@ -1,18 +1,19 @@
-# `axyndra-ttt` — Geometric Test-Time Training & Static Cone-Debiased KV Compression for Local LLMs
+# `axyndra-ttt` (`v0.2.0`) — Geometric Test-Time Training & Static Cone-Debiased KV Compression for Local LLMs
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Release](https://img.shields.io/badge/Release-v0.2.0-blue)](https://github.com/Axyndra-Research/axyndra-ttt/releases/tag/v0.2.0)
 [![Models](https://img.shields.io/badge/Verified-Qwen3%204B%E2%80%9330B--MoE%20%2B%20Qwen4--35B--A3B--FP8-brightgreen)](#headline-results)
-[![Website](https://img.shields.io/badge/Axyndra%20Research-axyndra--research.org-6c5ce7)](https://axyndra-research.org/)
+[![Website](https://img.shields.io/badge/Axyndra%20Research-axyndra--research.org-6c5ce7)](https://axyndra-research.org/q-genesis/local-llm-ttt/)
 
-> **Making local open-weight LLMs think harder at test time and remember 6× more context on a single consumer GPU — with zero optimizer VRAM overhead and zero runtime SVD.**
+> **Making local open-weight LLMs think harder at test time and remember 6× more context up to 64K tokens on a single consumer/workstation GPU — with zero optimizer VRAM overhead and zero runtime SVD.**
 
-Want the plain-English breakdown before diving into code? Read **[EXPLAINER.md](EXPLAINER.md)** — written to be genuinely technical without requiring a PhD to follow.
+Want the plain-English breakdown before diving into code? Read **[EXPLAINER.md](EXPLAINER.md)** — or dive straight into the full **[Qwen4-35B-A3B-FP8 Benchmark Report](QWEN4_35B_MOE_BENCHMARK_REPORT.md)**.
 
 ---
 
 ## One Geometric Principle, Two Local-AI Breakthroughs
 
-Inside a Transformer, activations and KV caches do **not** spread evenly across all dimensions. Instead, they collapse into a narrow **anisotropic cone**: a handful of shared directions (`r = 4–16`) explain **`75%–94%`** of input activation energy and **`53%+`** of Attention Key variance.
+Inside a Transformer, activations and KV caches do **not** spread evenly across all dimensions. Instead, they collapse into a narrow **anisotropic cone**: a handful of shared directions (`r = 4–16`) explain **`75%–94%`** of input activation energy and **`45%–53%+`** of Attention Key variance.
 
 `axyndra-ttt` exploits that exact geometry in two composable, open-source subsystems:
 
@@ -21,30 +22,35 @@ Inside a Transformer, activations and KV caches do **not** spread evenly across 
    - **`Focal-AdaMinSR + Nullspace`** (**ZERO optimizer states** — no Adam `m`/`v` buffers!): Diagonal RMS-whitened dual-space natural gradient (`N×N` exact FP64 Gram solve) + Focal-Polyak weighting ($w_i = \sqrt{\ell_i}$) + exact `4×4` FP64 Nullspace Anchoring ($G_{\text{anchor}} \delta\theta = 0$).
    - **`Nullspace-Cone-MinSR` + Streaming `X-SVD`**: Initializes LoRA's frozen `A` matrix directly onto the task's principal activation cone via streaming CPU FP64 covariance accumulation (with automatic `q/k/v` input deduplication & noise-floor shrinkage), shrinking weight distortion `||ΔW||_F` by **`5×–14×`** and forgetting by **`2.4×–5.6×`**.
    - **`v5b` (`X-SVD` + Exact `4×4` Nullspace-Projected `AdamW`)**: Best overall accuracy on small dense models (`4B`) where 2× optimizer RAM is cheap.
-   - **Hybrid Sparse-MoE & Qwen4 Support (`qwen4_adapter.py`)**: Exact-name-matched BF16 LoRA injection strictly on shared `self_attn` + `Gated-DeltaNet` `linear_attn` projections (`~5.65M` params at `r=8`), completely bypassing all 128–256 routed experts (works cleanly through frozen **FP8** and **4-bit NF4** weights!).
+   - **Hybrid Sparse-MoE & Qwen4 Support (`qwen4_adapter.py`)**: Exact-name-matched BF16 LoRA injection strictly on shared `self_attn` + `Gated-DeltaNet` `linear_attn` projections (`~5.65M` params at `r=8`), completely bypassing all 128–256 routed experts (includes Blackwell `sm_121` QSA `bmm` patch so 256-expert FP8 autograd runs 18+ continuous hours with 0 CUDA errors!).
 
-2. **Track 2 — Zero-SVD Streaming Static Cone-Debiased KV Cache (`CD-KV`):**
-   Calibrates **one tiny static cone basis** $(\mu, U_r)$ offline on 4 text passages (`~0.3–2.3 MB` total for the entire model, **0.00 bits/token basis overhead, zero runtime SVD, 100% streaming $O(r \cdot d)$**). Subtracting the shared cone before `1.58-bit` (ternary) or `2-bit` KIVI quantization cuts KL divergence by **`-33%` to `-56%`** across every tested scale from **4B to Qwen4-35B-A3B-FP8**, rescues **total `1.58-bit KIVI` collapse at 8K context (`0% → 80%`)**, hits **`20/20 (100%)` at `2-bit` up to `32,768` tokens on Qwen4-35B**, and stays **invariant after Test-Time Training with zero recalibration**.
+2. **Track 2 — Zero-SVD Streaming Static Cone-Debiased KV Cache (`CD-KV` & `CD-KV v3`):**
+   Calibrates **one tiny static cone basis** $(\mu, U_r)$ offline on 4 text passages (`~0.47–2.3 MB` total for the entire model, **0.00 bits/token basis overhead, zero runtime SVD, 100% streaming $O(r \cdot d)$**).
+   - **New in `v0.2.0` (`CD-KV v3` for Partial-RoPE Hybrid Models like `Qwen4-35B-A3B-FP8`):** Combines 4 strictly additive streaming upgrades — **(1) RoPE-split NoPE `[64:256]` Static `CD-KV`**, **(2) proportional cone rank `r=16` on `head_dim=256`**, **(3) `+0.00`-bit `p99` MSE-optimal ternary clipping**, and **(4) sliding `128`-token BF16 recent window** (`+0.025b` at 64K) — cutting `1.58-bit KIVI` WikiText-2 KL by **`-74.1%`** (`PPL 7.4034` vs `7.3744` BF16), hitting **`25/25 (100.0%)` NIAH from `4K → 64K` (`65,536` tokens)** at `2.86 bits/elem` (`5.59×` compression), and cutting `2-bit` KL by **`-81.4%`** (`PPL 7.3719`, matching BF16!).
+   - **Zero-Recalibration TTT Invariance:** After full 40-layer TTT (`||ΔW||_F = 1.171`), the frozen pre-TTT `CD-KV v3` basis cuts post-TTT KL by **`-72.8%`** (`1.58b`) / **`-80.7%`** (`2b`) and preserves `5/5 (100%)` 4K NIAH.
+   - **Ready-to-Port TensorFold Bundle (`results/tensorfold_qwen4_cdkv_v3/`):** Includes calibrated `472.3 KiB` `qwen4_35b_cdkv_v3_basis.safetensors`, machine-readable `tensorfold_cdkv_v3_spec.json`, and validated layer-3 `tensorfold_unit_vectors.safetensors`.
 
 ---
 
 ## Headline Results
 
-All results below are backed by raw JSON logs in [`results/`](results/) (37 archived experiment runs) and unit tests in [`tests/`](tests/). Every TTT arm is evaluated against matched-compute Frozen baselines on strictly untouched held-out slices or hidden test suites.
+All results below are backed by **42 raw JSON logs** in [`results/`](results/) and unit tests in [`tests/`](tests/). Every TTT arm is evaluated against matched-compute Frozen baselines on strictly untouched held-out slices or hidden test suites (**\$0 cloud spend**).
 
 ### 1. Track 1 — Geometric LoRA Test-Time Training (`4B → 35B Hybrid MoE`)
 
-| Model & Precision | Benchmark (Untouched / Hidden) | Frozen Baseline | Strongest Prior (`AdamW` / Repair) | **Our Method (`axyndra-ttt`)** | Key Efficiency / Safety Win |
+| Model & Precision | Benchmark (Untouched / Hidden) | Frozen Baseline | Strongest Prior (`AdamW` / `SC-8` / Repair) | **Our Method (`axyndra-ttt`)** | Key Efficiency / Safety Win |
 |---|---|---:|---:|---:|---|
 | **`Qwen3-4B`** (BF16) | Official `ARC-AGI-1` (`N=24`) | `4.17%` Pass@1 (`46.6%` acc) | `AdamW`: `29.17%` (`82.7%` acc) | **`v5b` (`X-SVD`+`Null-AdamW`): `37.50%` Pass@1 (`86.1%` acc)** | **`9×` Frozen**, `+8.33 pp` vs AdamW; causal ablation proves both `X-SVD` & Nullspace additive |
 | **`Qwen3-14B` (4-bit NF4, Single RTX 4090)** | Official `ARC-AGI-1` (`N=24`) | `12.50%` BF16 / `16.7%` NF4 | Full **16-bit BF16** `AdamW` (`32 GiB`): `29.2%` (`77.5%` acc) | **`Focal-AdaMinSR + Null` (0 states): `33.33%` Pass@1 / `37.50%` Pass@2 (`81.0%` acc)** | **Beats Full 16-bit BF16 14B** at **`13.38 GiB` VRAM** (`2.4×` less VRAM, `4.84×` less forgetting!) |
 | **`Qwen3-30B-A3B`** (128-Expert MoE) | Official `ARC-AGI-1` (`N=12`) | `8.33%` Pass@1 (`20.9%` acc) | `32v AdamW`: `25.00%` (`83.4%` MAJ acc) | **`Cone-MinSR v3`: `33.33%` Pass@1** / **`Focal-AdaMinSR`: `89.5%` MAJ (`91.1%` HYB acc)** | **ZERO optimizer states**; `14.3×` smaller `\|\|ΔW\|\|_F`, `-38%` to `-62%` less forgetting |
-| **`Qwen4-35B-A3B-FP8`** (Hybrid DeltaNet + QSA + 256-Expert MoE) | Official `ARC-AGI-1` Pilot (`N=6`) | `33.33%` Pass@1 (`61.8%` acc) | *(Stage 2 `N=12` + `GPQA 198` running!)* | **`Focal-AdaMinSR + Null`: `50.00%` Pass@1 (`88.9%` acc)** / **`Cone-MinSR`: `88.3%` acc (`-42.4%` NLL)** | **`57.96 GiB` peak VRAM** (`+2.8 GiB` over FP8 weights!), `92.4%` cone energy captured |
-| **`Qwen3-4B`** (BF16) | Official `MBPP-Sanitized` (`30` hard, hidden tests) | `BoN-16`: `8/30` (`26.7%`) | `Frozen Repair` & `Signed-AdamW`: `10/30` (`33.3%`) | **`Signed-MinSR`: `12/30` (`40.0%`)** | **`+50%` vs BoN-16**, **`+20%` vs AdamW**, `2.9×` smaller `\|\|ΔW\|\|_F` |
-| **`Qwen3-4B`** (BF16) | Official `HumanEval` (`35` hard, hidden tests) | `BoN-16`: `20/35` (`57.1%`) | `Signed-AdamW`: `31/35` (`88.6%`) | **`Nullspace-Cone-MinSR`: `31/35` (`88.6%`)** | **`5.84×` smaller `\|\|ΔW\|\|_F`** (`0.054` vs `0.318`), rescued `HumanEval/39` |
+| **`Qwen4-35B-A3B-FP8`** (256-Expert Hybrid MoE) | Official `ARC-AGI-1` (`N=12`, exact match to 30B slice) | `25.00%` Pass@1 (`55.7%` HYB acc) | `Qwen3-30B-A3B`: `33.33%` P1 / `91.1%` HYB | **`Nullspace-Cone-MinSR` (P0-A `X-SVD`, 0 states): `41.67%` Pass@1 (`91.37%` HYB acc, `-61.7%` NLL)** | **ALL-TIME RECORD:** **`+16.67 pp` P1**, **`+35.69 pp` cell acc**, `5.2×` smaller `\|\|ΔW\|\|_F`, **`58.26 GiB` peak VRAM** |
+| **`Qwen4-35B-A3B-FP8`** (256-Expert Hybrid MoE) | Official `GPQA Diamond` (ALL `198/198`, `effort=low`, `2048` tok) | All 198: `60.10%` P1<br>Non-trunc (`121`): `85.95%` | Qwen pub (`unlim`): `86.9%`<br>Matched `SC-8`: `78.28%` (`91.74%` non-trunc) | **Non-trunc (`121`): `92.56%`**<br>**Gated (`c≥2`): `78.79%` (`156/198`)**<br>*(Ungated: `77.78%`, `-0.50 pp`)* | Reproduces Qwen's `86.9%` (`85.95%` non-trunc) & lifts to **`92.56%`** (`0` gold labels, `\|drift\| = 0.105`); honest ungated truncation boundary preserved |
+| **`Qwen4-35B-A3B-FP8`** (256-Expert Hybrid MoE) | `MATH-500` Level 5 (`N=30`, **Unsupervised**) | `66.67%` Pass@1 | `SC-4`/`SC-8`: `73.33%` | **`TTRL-MinSR`: `73.33%` (`22/30`)** | `+6.67 pp` vs Pass@1, **0 gold labels**, `\|drift\| = 0.0888` |
+| **`Qwen4-35B-A3B-FP8`** (256-Expert Hybrid MoE) | `MBPP` (`30`) & `HumanEval` (`35`) (hidden tests) | `MBPP 86.7%` / `HE 91.4%` | `Frozen Repair`: `90.0%` / `88.6%` | **`Nullspace Signed-MinSR`: `90.0%` / `88.6%`** | Honest near-ceiling boundary (`\|drift\| = 0.125`) when base `Pass@1 > 91%` |
+| **`Qwen3-4B`** (BF16) | Official `MBPP` (`30`) & `HumanEval` (`35`) (hidden tests) | `BoN-16`: `26.7%` / `57.1%` | `Signed-AdamW`: `33.3%` / `88.6%` | **`Signed-MinSR`: `40.0%` (`12/30`)** / **`Cone-MinSR`: `88.6%` (`31/35`)** | `+50%` vs BoN-16 on MBPP, `5.84×` smaller `\|\|ΔW\|\|_F` on HumanEval |
 | **`Qwen3-4B`** (BF16) | Official `MATH-500` L3–L5 (`30` hard, **Unsupervised**) | `Frozen R2`: `12.50%` | `TTRL-AdamW`: `22.08%` | **`X-SVD TTRL-MinSR`: `24.17%`** (Level 5 `0% → 62.5%`) | **0 gold answers seen**, `2.51×` smaller `\|\|ΔW\|\|_F` |
 
-### 2. Track 2 — Zero-SVD Static Cone-Debiased KV Cache (`CD-KV`)
+### 2. Track 2 — Zero-SVD Static Cone-Debiased KV Cache (`CD-KV` & `CD-KV v3`)
 
 | Model | BF16 PPL | `1.58b KIVI` KL | **`1.58b CD-KV` KL** | **`1.58b` KL Cut** | Long-Context Multi-Depth NIAH Highlight |
 |---|---:|---:|---:|---:|---|
@@ -53,9 +59,19 @@ All results below are backed by raw JSON logs in [`results/`](results/) (37 arch
 | **`Qwen3-14B`** (BF16) | `6.79` | `0.206` | **`0.090`** | **`-56.2%`** | Rescues `9/10 → 10/10 (100%)` NIAH (`2b` KL cut `-42.3%`) |
 | **`Qwen3-14B` (4-bit NF4)** | `8.67` | `0.173` | **`0.089`** | **`-48.2%`** | **8K NIAH (`12.37 GiB` VRAM):** `2b CD-KV` hits **`5/5 (100%)`** at `-33.3%` KL vs `2b KIVI` |
 | **`Qwen3-30B-A3B` MoE** | `7.12` | `0.203` | **`0.094`** | **`-53.5%`** | Rescues `8/10 → 10/10 (100%)` NIAH (`2b` KL cut `-51.8%`) |
-| **`Qwen4-35B-A3B-FP8`** (Hybrid) | `7.48` | `0.158` | **`0.105`** | **`-33.4%`** | **4K–32K NIAH:** `2b CD-KV` hits **`20/20 (100%)` up to `32,768` tokens** (`PPL 7.55` vs `7.48` BF16); `1.58b CD-KV` hits **`15/15 (100%)` up to `16K`** and cuts post-TTT KL **`-36.05%`** with **zero recalibration!** |
+| **`Qwen4-35B-A3B-FP8` (`CD-KV v3`)** | `7.374` | `0.1577` | **`0.0409`** (`PPL 7.403`) | **`-74.1%`** (`2b`: **`-81.4%`**) | **`4K–64K` NIAH (`65,536` tok):** **`25/25 (100.0%)`** at `2.86 bits/elem` (`5.59×` compression; `1.58b KIVI` drops to `22/25 = 88%` with `80%` at `4K/32K/64K`). Post-TTT frozen basis cuts KL **`-72.8%`** (`1.58b`) / **`-80.7%`** (`2b`) with **zero recalibration!** |
 
-> **Live Qwen4 Stage 2 Update (`v0.2.0` incoming):** Full 198-question `GPQA Diamond`, `ARC-AGI-1 N=12`, `MBPP 30 + HumanEval 35`, and `MATH-500` benchmarks on `Qwen/Qwen4-35B-A3B-FP8` are currently running on local Blackwell GB10 hardware and will be added directly to [`results/`](results/) as they finish.
+#### `CD-KV v3` 4-Upgrade Causal Ablation Ladder (`Q13-QWEN4-E006b`, `Qwen4-35B-A3B-FP8`)
+
+| Upgrade Step | WikiText-2 PPL | WikiText-2 KL | KL Cut vs `1.58b KIVI` | `64K` Bits | `4K–64K` NIAH |
+|---|---:|---:|---:|---:|---:|
+| `1.58b KIVI` (baseline) | `7.8120` | `0.15774` | `0.0%` | `1.773` | `22/25 (88.0%)` |
+| `1.58b CD-KV v2 (r=8)` | `7.7069` | `0.10528` | `-33.3%` | `2.039` | `25/25 (100.0%)` |
+| `+1. RoPE-Split NoPE [64:256] (r=8)` | `7.7401` | `0.08400` | **`-46.7%`** | `2.336` | `25/25 (100.0%)` |
+| `+2. Proportional r=16 (head_dim=256)` | `7.6043` | `0.07580` | **`-51.9%`** | `2.836` | `25/25 (100.0%)` |
+| `+3. +0.00b p99 MSE-Optimal Clip` | `7.5575` | `0.05659` | **`-64.1%`** *(beats `2b v2`!)* | `2.836` | `25/25 (100.0%)` |
+| **`+4. 1.58b CD-KV v3 Full (p99+w128)`** | **`7.4034`** | **`0.04086`** | **`-74.1%`** | **`2.861`** | **`25/25 (100.0%)`** |
+| **`2b CD-KV v3 Full (a085+w128)`** | **`7.3719`** | **`0.02937`** | **`-81.4%`** | **`3.276`** | **`25/25 (100.0%)`** |
 
 ---
 
@@ -69,57 +85,31 @@ pip install -e .
 # Run standalone unit tests (CPU or GPU — zero downloads required!)
 python tests/test_q11_minsr_lora.py
 python tests/test_q11_lora_v2.py
+python tests/test_qwen4_cdkv_v3.py
 ```
 
-### Minimal Example: Zero-Optimizer-State `Focal-AdaMinSR + Nullspace`
+### TensorFold / Inference Engine Integration (`Qwen4-35B-A3B-FP8`)
 
-```python
-import torch
-from src.ttt_minsr.minsr_lora import inject_lora, get_lora_params, apply_flat_delta, reset_all_lora
-from src.ttt_minsr.lora_v2 import collect_per_example_trainable_grads, exact_adaminsr_step
-
-# 1. Inject rank-8 LoRA strictly on attention projections (zero Adam m/v state allocated!)
-lora_mods = inject_lora(model, target_suffixes=("q_proj", "k_proj", "v_proj", "o_proj"), r=8, alpha=16.0)
-params = get_lora_params(lora_mods)
-
-# 2. Collect 4x4 nullspace anchor gradients once on general-knowledge probes
-G_anchor, _ = collect_per_example_trainable_grads(model, lora_mods, anchor_pairs)
-
-# 3. Take exact FP64 dual-space Focal-AdaMinSR steps orthogonal to G_anchor
-for step in range(8):
-    G, losses = collect_per_example_trainable_grads(model, lora_mods, task_examples)
-    delta, info = exact_adaminsr_step(
-        G,
-        losses.clamp_min(0.0).sqrt(),  # Focal-Polyak weighting
-        G_anchor=G_anchor,
-        anchor_weight=2.0,
-        diag_shift=0.015,
-        lr=0.65,
-        max_step_norm=1.60,
-        rms_power=1.0,
-    )
-    apply_flat_delta(params, delta)
-
-# 4. Reset adapter instantaneously after answering
-reset_all_lora(lora_mods)
-```
-
-For **`Qwen4-35B-A3B-FP8`** (Hybrid Gated-DeltaNet + QSA + 256 FP8 Experts), use `inject_qwen4_hybrid_lora`, `calibrate_qwen4_static_cone_basis`, and `clone_and_compress_qwen4_cache` from [`src/ttt_minsr/qwen4_adapter.py`](src/ttt_minsr/qwen4_adapter.py).
+Pre-calibrated `CD-KV v3` artifacts ready to load in C++ / CUDA / Python (`safetensors`):
+- [`results/tensorfold_qwen4_cdkv_v3/qwen4_35b_cdkv_v3_basis.safetensors`](results/tensorfold_qwen4_cdkv_v3/qwen4_35b_cdkv_v3_basis.safetensors) (`472.3 KiB`, 60 tensors across the 10 QSA layers `3,7,...,39`)
+- [`results/tensorfold_qwen4_cdkv_v3/tensorfold_cdkv_v3_spec.json`](results/tensorfold_qwen4_cdkv_v3/tensorfold_cdkv_v3_spec.json) (exact kernel specification & spectral audit)
+- [`results/tensorfold_qwen4_cdkv_v3/tensorfold_unit_vectors.safetensors`](results/tensorfold_qwen4_cdkv_v3/tensorfold_unit_vectors.safetensors) (exact layer-3 reference vectors & MSE checksums)
 
 ---
 
 ## Honest Boundaries & Negative Results (Preserved!)
 
 We publish our failure modes alongside our wins:
-1. **Short-horizon code repair (`4` steps) prefers isotropic `Signed-MinSR` over whitened `Focal-AdaMinSR`:** On `MBPP-Sanitized` (`Q11-E017`), diagonal RMS whitening (`10/30`) trailed isotropic `Signed-MinSR` (`12/30`) because small isotropic steps preserve syntax priors better when the model already writes valid Python.
-2. **4-bit weight + 1.58-bit KV noise compounding:** When stacking quantized KV caches onto 4-bit NF4 weights (`Q12-E007`), `2-bit CD-KV` (`5/5 = 100%` at 8K) is the lossless choice over `1.58-bit`.
-3. **32K `1.58-bit` boundary on Qwen4:** On `Qwen4-35B-A3B-FP8`, `1.58-bit CD-KV` holds `15/15 (100%)` through `16K` tokens and dips to `3/5 (60%)` at `32K`, whereas `2-bit CD-KV` holds **`20/20 (100%)`** through `32K`.
-4. **Full details & all 35 earlier `Q11`/`Q12` runs:** See [`FULL_BENCHMARK_REPORT.md`](FULL_BENCHMARK_REPORT.md).
+1. **Ungated `TTRL-MinSR` under hard 2048-token truncation (`GPQA Diamond` `E002`):** When a 4-rollout sample has zero consensus (1-of-4 truncation guesses), ungated `TTRL-MinSR` (`77.78%`) trails `Frozen SC-8` (`78.28%`) by `-0.50 pp`. Gating adaptation on `consensus ≥ 2` lifts all-198 to **`78.79%`** (beating `SC-8`), and on non-truncated questions (`121/198`) `TTRL-MinSR` hits **`92.56%`**.
+2. **Near-ceiling single-turn code repair (`E004`):** Once a base model already exceeds `~87%–91%` Pass@1 (`Qwen4-35B`: `MBPP 86.7%`, `HumanEval 91.4%`), single-pass repair ties frozen repair (`90.0%` MBPP / `88.6%` HumanEval).
+3. **Short-horizon code repair (`4` steps on `Qwen3-4B`):** Isotropic `Signed-MinSR` (`12/30` MBPP) beat whitened `Focal-AdaMinSR` (`10/30`).
+4. **4-bit weight + 1.58-bit KV noise compounding:** On 4-bit NF4 `Qwen3-14B` (`Q12-E007`), `2-bit CD-KV` (`5/5 = 100%` at 8K) is the lossless choice over `1.58-bit`.
+5. **Full reports:** See [`QWEN4_35B_MOE_BENCHMARK_REPORT.md`](QWEN4_35B_MOE_BENCHMARK_REPORT.md) (all 7 Qwen4 runs) and [`FULL_BENCHMARK_REPORT.md`](FULL_BENCHMARK_REPORT.md) (all 35 earlier `Q11`/`Q12` runs).
 
 ---
 
 ## Citation & Links
 
-- **Website:** [https://axyndra-research.org/](https://axyndra-research.org/)
+- **Website:** [https://axyndra-research.org/q-genesis/local-llm-ttt/](https://axyndra-research.org/q-genesis/local-llm-ttt/)
 - **X / Updates:** [@axyndraresearch](https://x.com/axyndraresearch)
 - **Author:** Christopher Aleman, Axyndra Research (2026) — MIT License.

@@ -1,0 +1,690 @@
+{
+  "experiment_id": "Q13-QWEN4-E004-CODING-SUITE",
+  "timestamp_utc": "2026-12-11T08:11:50Z",
+  "model": "Qwen/Qwen4-35B-A3B-FP8",
+  "gpu_name": "NVIDIA GB10",
+  "mbpp": {
+    "summary": {
+      "n_tasks": 30,
+      "r1_pass": 26,
+      "r1_pct": 86.67,
+      "frozen_repair_pass": 27,
+      "frozen_repair_pct": 90.0,
+      "signed_minsr_pass": 27,
+      "signed_minsr_pct": 90.0,
+      "mean_dw": 0.2607,
+      "mean_abs_drift": 0.1272,
+      "mean_train_s": 63.5
+    },
+    "per_task": [
+      {
+        "task_id": 16,
+        "regime": "all_pass",
+        "r1_pass": true,
+        "frozen_repair_pass": true,
+        "signed_minsr_pass": true,
+        "train_s": 104.9,
+        "delta_w_frob": 0.262,
+        "retention_drift": -0.22767
+      },
+      {
+        "task_id": 20,
+        "regime": "mixed_contrastive",
+        "r1_pass": true,
+        "frozen_repair_pass": true,
+        "signed_minsr_pass": true,
+        "train_s": 62.0,
+        "delta_w_frob": 0.3472,
+        "retention_drift": -0.21241
+      },
+      {
+        "task_id": 56,
+        "regime": "all_pass",
+        "r1_pass": true,
+        "frozen_repair_pass": true,
+        "signed_minsr_pass": true,
+        "train_s": 58.2,
+        "delta_w_frob": 0.2417,
+        "retention_drift": -0.05968
+      },
+      {
+        "task_id": 61,
+        "regime": "mixed_contrastive",
+        "r1_pass": true,
+        "frozen_repair_pass": true,
+        "signed_minsr_pass": true,
+        "train_s": 63.1,
+        "delta_w_frob": 0.2549,
+        "retention_drift": 0.10315
+      },
+      {
+        "task_id": 63,
+        "regime": "all_pass",
+        "r1_pass": true,
+        "frozen_repair_pass": true,
+        "signed_minsr_pass": true,
+        "train_s": 59.8,
+        "delta_w_frob": 0.2131,
+        "retention_drift": -0.17678
+      },
+      {
+        "task_id": 67,
+        "regime": "mixed_contrastive",
+        "r1_pass": true,
+        "frozen_repair_pass": true,
+        "signed_minsr_pass": true,
+        "train_s": 66.6,
+        "delta_w_frob": 0.3413,
+        "retention_drift": -0.18334
+      },
+      {
+        "task_id": 71,
+        "regime": "all_pass",
+        "r1_pass": true,
+        "frozen_repair_pass": true,
+        "signed_minsr_pass": true,
+        "train_s": 66.9,
+        "delta_w_frob": 0.2512,
+        "retention_drift": -0.05405
+      },
+      {
+        "task_id": 72,
+        "regime": "all_pass",
+        "r1_pass": true,
+        "frozen_repair_pass": true,
+        "signed_minsr_pass": true,
+        "train_s": 58.3,
+        "delta_w_frob": 0.2731,
+        "retention_drift": -0.0814
+      },
+      {
+        "task_id": 74,
+        "regime": "all_pass",
+        "r1_pass": true,
+        "frozen_repair_pass": true,
+        "signed_minsr_pass": true,
+        "train_s": 63.7,
+        "delta_w_frob": 0.2216,
+        "retention_drift": -0.02056
+      },
+      {
+        "task_id": 77,
+        "regime": "all_pass",
+        "r1_pass": true,
+        "frozen_repair_pass": true,
+        "signed_minsr_pass": true,
+        "train_s": 57.7,
+        "delta_w_frob": 0.2074,
+        "retention_drift": 0.07029
+      },
+      {
+        "task_id": 80,
+        "regime": "all_pass",
+        "r1_pass": true,
+        "frozen_repair_pass": true,
+        "signed_minsr_pass": true,
+        "train_s": 59.2,
+        "delta_w_frob": 0.2802,
+        "retention_drift": -0.12841
+      },
+      {
+        "task_id": 83,
+        "regime": "all_fail_repel",
+        "r1_pass": false,
+        "frozen_repair_pass": false,
+        "signed_minsr_pass": false,
+        "train_s": 57.8,
+        "delta_w_frob": 0.0356,
+        "retention_drift": 0.16358
+      },
+      {
+        "task_id": 84,
+        "regime": "mixed_contrastive",
+        "r1_pass": true,
+        "frozen_repair_pass": true,
+        "signed_minsr_pass": true,
+        "train_s": 66.2,
+        "delta_w_frob": 0.3575,
+        "retention_drift": -0.12816
+      },
+      {
+        "task_id": 87,
+        "regime": "all_pass",
+        "r1_pass": false,
+        "frozen_repair_pass": false,
+        "signed_minsr_pass": false,
+        "train_s": 63.3,
+        "delta_w_frob": 0.2521,
+        "retention_drift": -0.13487
+      },
+      {
+        "task_id": 88,
+        "regime": "all_pass",
+        "r1_pass": true,
+        "frozen_repair_pass": true,
+        "signed_minsr_pass": true,
+        "train_s": 62.4,
+        "delta_w_frob": 0.2351,
+        "retention_drift": -0.02495
+      },
+      {
+        "task_id": 97,
+        "regime": "all_pass",
+        "r1_pass": true,
+        "frozen_repair_pass": true,
+        "signed_minsr_pass": true,
+        "train_s": 63.5,
+        "delta_w_frob": 0.2123,
+        "retention_drift": -0.08364
+      },
+      {
+        "task_id": 100,
+        "regime": "mixed_contrastive",
+        "r1_pass": false,
+        "frozen_repair_pass": true,
+        "signed_minsr_pass": true,
+        "train_s": 70.2,
+        "delta_w_frob": 0.3608,
+        "retention_drift": -0.08126
+      },
+      {
+        "task_id": 102,
+        "regime": "all_pass",
+        "r1_pass": true,
+        "frozen_repair_pass": true,
+        "signed_minsr_pass": true,
+        "train_s": 57.9,
+        "delta_w_frob": 0.2939,
+        "retention_drift": -0.22876
+      },
+      {
+        "task_id": 103,
+        "regime": "mixed_contrastive",
+        "r1_pass": true,
+        "frozen_repair_pass": true,
+        "signed_minsr_pass": true,
+        "train_s": 64.1,
+        "delta_w_frob": 0.2922,
+        "retention_drift": -0.14662
+      },
+      {
+        "task_id": 104,
+        "regime": "all_pass",
+        "r1_pass": true,
+        "frozen_repair_pass": true,
+        "signed_minsr_pass": true,
+        "train_s": 58.8,
+        "delta_w_frob": 0.2183,
+        "retention_drift": 0.13877
+      },
+      {
+        "task_id": 111,
+        "regime": "all_pass",
+        "r1_pass": true,
+        "frozen_repair_pass": true,
+        "signed_minsr_pass": true,
+        "train_s": 62.4,
+        "delta_w_frob": 0.2295,
+        "retention_drift": -0.03372
+      },
+      {
+        "task_id": 117,
+        "regime": "all_pass",
+        "r1_pass": true,
+        "frozen_repair_pass": true,
+        "signed_minsr_pass": true,
+        "train_s": 61.7,
+        "delta_w_frob": 0.3732,
+        "retention_drift": -0.07475
+      },
+      {
+        "task_id": 119,
+        "regime": "mixed_contrastive",
+        "r1_pass": true,
+        "frozen_repair_pass": true,
+        "signed_minsr_pass": true,
+        "train_s": 65.1,
+        "delta_w_frob": 0.231,
+        "retention_drift": -0.27481
+      },
+      {
+        "task_id": 123,
+        "regime": "mixed_contrastive",
+        "r1_pass": true,
+        "frozen_repair_pass": true,
+        "signed_minsr_pass": true,
+        "train_s": 64.3,
+        "delta_w_frob": 0.3013,
+        "retention_drift": -0.08145
+      },
+      {
+        "task_id": 125,
+        "regime": "all_pass",
+        "r1_pass": true,
+        "frozen_repair_pass": true,
+        "signed_minsr_pass": true,
+        "train_s": 63.9,
+        "delta_w_frob": 0.2532,
+        "retention_drift": -0.19382
+      },
+      {
+        "task_id": 126,
+        "regime": "mixed_contrastive",
+        "r1_pass": true,
+        "frozen_repair_pass": true,
+        "signed_minsr_pass": true,
+        "train_s": 61.6,
+        "delta_w_frob": 0.2987,
+        "retention_drift": -0.16936
+      },
+      {
+        "task_id": 128,
+        "regime": "mixed_contrastive",
+        "r1_pass": true,
+        "frozen_repair_pass": true,
+        "signed_minsr_pass": true,
+        "train_s": 58.4,
+        "delta_w_frob": 0.1971,
+        "retention_drift": -0.05368
+      },
+      {
+        "task_id": 130,
+        "regime": "all_pass",
+        "r1_pass": true,
+        "frozen_repair_pass": true,
+        "signed_minsr_pass": true,
+        "train_s": 59.8,
+        "delta_w_frob": 0.2507,
+        "retention_drift": -0.09245
+      },
+      {
+        "task_id": 131,
+        "regime": "all_pass",
+        "r1_pass": true,
+        "frozen_repair_pass": true,
+        "signed_minsr_pass": true,
+        "train_s": 64.6,
+        "delta_w_frob": 0.2571,
+        "retention_drift": -0.22149
+      },
+      {
+        "task_id": 138,
+        "regime": "mixed_contrastive",
+        "r1_pass": false,
+        "frozen_repair_pass": false,
+        "signed_minsr_pass": false,
+        "train_s": 59.5,
+        "delta_w_frob": 0.2765,
+        "retention_drift": -0.17212
+      }
+    ]
+  },
+  "humaneval": {
+    "summary": {
+      "n_tasks": 35,
+      "r1_pass": 32,
+      "r1_pct": 91.43,
+      "frozen_repair_pass": 31,
+      "frozen_repair_pct": 88.57,
+      "signed_minsr_pass": 31,
+      "signed_minsr_pct": 88.57,
+      "mean_dw": 0.2145,
+      "mean_abs_drift": 0.12405,
+      "mean_train_s": 68.9
+    },
+    "per_task": [
+      {
+        "task_id": "HumanEval/0",
+        "regime": "all_pass",
+        "r1_pass": true,
+        "frozen_repair_pass": true,
+        "signed_minsr_pass": true,
+        "train_s": 72.0,
+        "delta_w_frob": 0.2365,
+        "retention_drift": 0.00976
+      },
+      {
+        "task_id": "HumanEval/1",
+        "regime": "all_pass",
+        "r1_pass": true,
+        "frozen_repair_pass": true,
+        "signed_minsr_pass": true,
+        "train_s": 73.8,
+        "delta_w_frob": 0.2724,
+        "retention_drift": -0.24242
+      },
+      {
+        "task_id": "HumanEval/2",
+        "regime": "all_pass",
+        "r1_pass": true,
+        "frozen_repair_pass": true,
+        "signed_minsr_pass": true,
+        "train_s": 65.3,
+        "delta_w_frob": 0.2326,
+        "retention_drift": -0.15957
+      },
+      {
+        "task_id": "HumanEval/3",
+        "regime": "all_pass",
+        "r1_pass": true,
+        "frozen_repair_pass": true,
+        "signed_minsr_pass": true,
+        "train_s": 70.7,
+        "delta_w_frob": 0.2234,
+        "retention_drift": 0.17106
+      },
+      {
+        "task_id": "HumanEval/4",
+        "regime": "all_pass",
+        "r1_pass": true,
+        "frozen_repair_pass": true,
+        "signed_minsr_pass": true,
+        "train_s": 70.9,
+        "delta_w_frob": 0.297,
+        "retention_drift": 0.03269
+      },
+      {
+        "task_id": "HumanEval/5",
+        "regime": "all_pass",
+        "r1_pass": true,
+        "frozen_repair_pass": true,
+        "signed_minsr_pass": true,
+        "train_s": 68.0,
+        "delta_w_frob": 0.2775,
+        "retention_drift": -0.12933
+      },
+      {
+        "task_id": "HumanEval/6",
+        "regime": "all_pass",
+        "r1_pass": true,
+        "frozen_repair_pass": true,
+        "signed_minsr_pass": true,
+        "train_s": 73.1,
+        "delta_w_frob": 0.2929,
+        "retention_drift": -0.12935
+      },
+      {
+        "task_id": "HumanEval/7",
+        "regime": "all_pass",
+        "r1_pass": true,
+        "frozen_repair_pass": true,
+        "signed_minsr_pass": true,
+        "train_s": 65.5,
+        "delta_w_frob": 0.0897,
+        "retention_drift": -0.1493
+      },
+      {
+        "task_id": "HumanEval/8",
+        "regime": "all_pass",
+        "r1_pass": true,
+        "frozen_repair_pass": true,
+        "signed_minsr_pass": true,
+        "train_s": 69.9,
+        "delta_w_frob": 0.2892,
+        "retention_drift": -0.2038
+      },
+      {
+        "task_id": "HumanEval/9",
+        "regime": "mixed_contrastive",
+        "r1_pass": true,
+        "frozen_repair_pass": true,
+        "signed_minsr_pass": true,
+        "train_s": 69.0,
+        "delta_w_frob": 0.3051,
+        "retention_drift": -0.19494
+      },
+      {
+        "task_id": "HumanEval/10",
+        "regime": "all_pass",
+        "r1_pass": true,
+        "frozen_repair_pass": true,
+        "signed_minsr_pass": true,
+        "train_s": 74.4,
+        "delta_w_frob": 0.1588,
+        "retention_drift": -0.29068
+      },
+      {
+        "task_id": "HumanEval/11",
+        "regime": "all_pass",
+        "r1_pass": true,
+        "frozen_repair_pass": true,
+        "signed_minsr_pass": true,
+        "train_s": 66.0,
+        "delta_w_frob": 0.275,
+        "retention_drift": -0.25957
+      },
+      {
+        "task_id": "HumanEval/12",
+        "regime": "all_pass",
+        "r1_pass": true,
+        "frozen_repair_pass": true,
+        "signed_minsr_pass": true,
+        "train_s": 68.4,
+        "delta_w_frob": 0.2558,
+        "retention_drift": 0.08613
+      },
+      {
+        "task_id": "HumanEval/13",
+        "regime": "all_pass",
+        "r1_pass": true,
+        "frozen_repair_pass": true,
+        "signed_minsr_pass": true,
+        "train_s": 64.1,
+        "delta_w_frob": 0.1911,
+        "retention_drift": -0.27179
+      },
+      {
+        "task_id": "HumanEval/14",
+        "regime": "all_pass",
+        "r1_pass": true,
+        "frozen_repair_pass": true,
+        "signed_minsr_pass": true,
+        "train_s": 62.5,
+        "delta_w_frob": 0.151,
+        "retention_drift": -0.00045
+      },
+      {
+        "task_id": "HumanEval/15",
+        "regime": "all_pass",
+        "r1_pass": true,
+        "frozen_repair_pass": true,
+        "signed_minsr_pass": true,
+        "train_s": 63.7,
+        "delta_w_frob": 0.1137,
+        "retention_drift": -0.20037
+      },
+      {
+        "task_id": "HumanEval/16",
+        "regime": "all_pass",
+        "r1_pass": true,
+        "frozen_repair_pass": true,
+        "signed_minsr_pass": true,
+        "train_s": 63.3,
+        "delta_w_frob": 0.0937,
+        "retention_drift": 0.1496
+      },
+      {
+        "task_id": "HumanEval/17",
+        "regime": "all_pass",
+        "r1_pass": false,
+        "frozen_repair_pass": false,
+        "signed_minsr_pass": false,
+        "train_s": 77.5,
+        "delta_w_frob": 0.2476,
+        "retention_drift": -0.0842
+      },
+      {
+        "task_id": "HumanEval/18",
+        "regime": "all_pass",
+        "r1_pass": true,
+        "frozen_repair_pass": true,
+        "signed_minsr_pass": true,
+        "train_s": 67.8,
+        "delta_w_frob": 0.2746,
+        "retention_drift": -0.10919
+      },
+      {
+        "task_id": "HumanEval/19",
+        "regime": "all_pass",
+        "r1_pass": true,
+        "frozen_repair_pass": true,
+        "signed_minsr_pass": true,
+        "train_s": 72.2,
+        "delta_w_frob": 0.2873,
+        "retention_drift": -0.1483
+      },
+      {
+        "task_id": "HumanEval/20",
+        "regime": "all_fail_repel",
+        "r1_pass": false,
+        "frozen_repair_pass": false,
+        "signed_minsr_pass": false,
+        "train_s": 79.3,
+        "delta_w_frob": 0.1424,
+        "retention_drift": -0.02382
+      },
+      {
+        "task_id": "HumanEval/21",
+        "regime": "all_pass",
+        "r1_pass": true,
+        "frozen_repair_pass": true,
+        "signed_minsr_pass": true,
+        "train_s": 71.5,
+        "delta_w_frob": 0.3122,
+        "retention_drift": -0.03746
+      },
+      {
+        "task_id": "HumanEval/22",
+        "regime": "all_pass",
+        "r1_pass": true,
+        "frozen_repair_pass": true,
+        "signed_minsr_pass": true,
+        "train_s": 65.6,
+        "delta_w_frob": 0.2969,
+        "retention_drift": -0.13679
+      },
+      {
+        "task_id": "HumanEval/23",
+        "regime": "all_pass",
+        "r1_pass": true,
+        "frozen_repair_pass": true,
+        "signed_minsr_pass": true,
+        "train_s": 59.7,
+        "delta_w_frob": 0.0781,
+        "retention_drift": -0.05706
+      },
+      {
+        "task_id": "HumanEval/24",
+        "regime": "all_pass",
+        "r1_pass": true,
+        "frozen_repair_pass": true,
+        "signed_minsr_pass": true,
+        "train_s": 62.8,
+        "delta_w_frob": 0.2147,
+        "retention_drift": -0.0383
+      },
+      {
+        "task_id": "HumanEval/25",
+        "regime": "all_pass",
+        "r1_pass": true,
+        "frozen_repair_pass": true,
+        "signed_minsr_pass": true,
+        "train_s": 73.6,
+        "delta_w_frob": 0.1858,
+        "retention_drift": -0.02151
+      },
+      {
+        "task_id": "HumanEval/26",
+        "regime": "all_pass",
+        "r1_pass": true,
+        "frozen_repair_pass": true,
+        "signed_minsr_pass": true,
+        "train_s": 65.8,
+        "delta_w_frob": 0.2339,
+        "retention_drift": -0.10055
+      },
+      {
+        "task_id": "HumanEval/27",
+        "regime": "all_pass",
+        "r1_pass": true,
+        "frozen_repair_pass": true,
+        "signed_minsr_pass": true,
+        "train_s": 61.0,
+        "delta_w_frob": 0.1759,
+        "retention_drift": -0.23913
+      },
+      {
+        "task_id": "HumanEval/28",
+        "regime": "all_pass",
+        "r1_pass": true,
+        "frozen_repair_pass": true,
+        "signed_minsr_pass": true,
+        "train_s": 61.5,
+        "delta_w_frob": 0.2089,
+        "retention_drift": -0.18357
+      },
+      {
+        "task_id": "HumanEval/29",
+        "regime": "all_pass",
+        "r1_pass": true,
+        "frozen_repair_pass": true,
+        "signed_minsr_pass": true,
+        "train_s": 64.9,
+        "delta_w_frob": 0.1956,
+        "retention_drift": -0.04746
+      },
+      {
+        "task_id": "HumanEval/30",
+        "regime": "all_pass",
+        "r1_pass": true,
+        "frozen_repair_pass": true,
+        "signed_minsr_pass": true,
+        "train_s": 68.9,
+        "delta_w_frob": 0.192,
+        "retention_drift": 0.03272
+      },
+      {
+        "task_id": "HumanEval/31",
+        "regime": "all_pass",
+        "r1_pass": true,
+        "frozen_repair_pass": true,
+        "signed_minsr_pass": true,
+        "train_s": 72.1,
+        "delta_w_frob": 0.1754,
+        "retention_drift": -0.29433
+      },
+      {
+        "task_id": "HumanEval/32",
+        "regime": "all_fail_repel",
+        "r1_pass": false,
+        "frozen_repair_pass": false,
+        "signed_minsr_pass": false,
+        "train_s": 86.2,
+        "delta_w_frob": 0.0907,
+        "retention_drift": 0.03562
+      },
+      {
+        "task_id": "HumanEval/33",
+        "regime": "all_pass",
+        "r1_pass": true,
+        "frozen_repair_pass": false,
+        "signed_minsr_pass": false,
+        "train_s": 75.9,
+        "delta_w_frob": 0.2589,
+        "retention_drift": 0.0153
+      },
+      {
+        "task_id": "HumanEval/34",
+        "regime": "all_pass",
+        "r1_pass": true,
+        "frozen_repair_pass": true,
+        "signed_minsr_pass": true,
+        "train_s": 63.8,
+        "delta_w_frob": 0.1812,
+        "retention_drift": -0.05559
+      }
+    ]
+  },
+  "base_vram_gib": 55.18,
+  "elapsed_sec": 6931.3
+}
