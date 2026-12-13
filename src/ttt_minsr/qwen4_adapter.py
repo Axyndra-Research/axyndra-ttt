@@ -703,3 +703,71 @@ def export_qwen4_cdkv_v3_bundle(
         "unit_vectors_file": str(uv_file),
         "checksums": spec["unit_vector_checksums"],
     }
+
+
+@torch.no_grad()
+def load_qwen4_cdkv_v3_basis(
+    basis_path: str | Any,
+    *,
+    rope_dim: int = 64,
+    device: torch.device | str = "cuda",
+) -> dict[str, dict[int, dict[str, Any]]]:
+    """Load an exported `qwen4_35b_cdkv_v3_basis.safetensors` directly into the `basis` dict
+    used by `clone_and_compress_qwen4_cache_v3` and packed Triton kernels (zero recalibration)."""
+    from safetensors.torch import load_file
+
+    raw = load_file(str(basis_path), device="cpu")
+    dev = torch.device(device)
+    layer_indices = sorted({int(k.split(".")[0].split("_")[1]) for k in raw.keys() if k.startswith("layer_")})
+    basis: dict[str, dict[int, dict[str, Any]]] = {"key": {}, "value": {}}
+    for l_idx in layer_indices:
+        k_entry: dict[str, Any] = {
+            "mu": raw[f"layer_{l_idx}.k_mu"].to(device=dev, dtype=torch.float32),
+            "U": raw[f"layer_{l_idx}.k_U"].to(device=dev, dtype=torch.float32),
+        }
+        if f"layer_{l_idx}.k_nope_mu" in raw and f"layer_{l_idx}.k_nope_U" in raw:
+            k_entry["mu_nope"] = raw[f"layer_{l_idx}.k_nope_mu"].to(device=dev, dtype=torch.float32)
+            k_entry["U_nope"] = raw[f"layer_{l_idx}.k_nope_U"].to(device=dev, dtype=torch.float32)
+            d_full = int(k_entry["mu"].shape[-1])
+            d_nope = int(k_entry["mu_nope"].shape[-1])
+            k_entry["rope_dim"] = int(d_full - d_nope) if d_full > d_nope else int(rope_dim)
+        v_entry: dict[str, Any] = {
+            "mu": raw[f"layer_{l_idx}.v_mu"].to(device=dev, dtype=torch.float32),
+            "U": raw[f"layer_{l_idx}.v_U"].to(device=dev, dtype=torch.float32),
+        }
+        basis["key"][l_idx] = k_entry
+        basis["value"][l_idx] = v_entry
+    return basis
+
+
+@torch.no_grad()
+def quant_dequant_fp8_e4m3_kv(x: torch.Tensor) -> tuple[torch.Tensor, float]:
+    """Stock FP8 E4M3 KV cache quantization (per-token, per-head dynamic absmax scaling).
+
+    Matches standard FP8 E4M3 KV serving (scale = max(|x|) / 448.0 stored in FP16 per (B, H, T) vector).
+    Effective bits = 8.0 + 16 / head_dim (= 8.0625 bpp for head_dim=256).
+    """
+    orig_dtype = x.dtype
+    xf = x.float()
+    amax = xf.abs().amax(dim=-1, keepdim=True).clamp_min(1e-8)
+    scale = (amax / 448.0).to(torch.float16).float().clamp_min(1e-12)
+    q_fp8 = (xf / scale).clamp(-448.0, 448.0).to(torch.float8_e4m3fn)
+    deq = (q_fp8.float() * scale).to(orig_dtype)
+    eff_bits = 8.0 + 16.0 / float(x.shape[-1])
+    return deq, eff_bits
+
+
+@torch.no_grad()
+def clone_and_compress_qwen4_cache_fp8(base_cache: Any) -> tuple[Any, float]:
+    """Clone Qwen4's hybrid `DynamicCache`, keeping all 30 Gated-DeltaNet layers bit-exact
+    and applying stock FP8 E4M3 KV quantization to the 10 `full_attention` layers."""
+    cloned = copy.deepcopy(base_cache)
+    bits_list: list[float] = []
+    for lay in cloned.layers:
+        if _is_full_attn_cache_layer(lay):
+            k_c, bk = quant_dequant_fp8_e4m3_kv(lay.keys)
+            v_c, bv = quant_dequant_fp8_e4m3_kv(lay.values)
+            lay.keys = k_c
+            lay.values = v_c
+            bits_list.append(0.5 * (bk + bv))
+    return cloned, float(np.mean(bits_list)) if bits_list else 16.0

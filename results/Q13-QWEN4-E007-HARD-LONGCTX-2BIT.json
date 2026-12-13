@@ -1,0 +1,2591 @@
+{
+  "experiment_id": "Q13-QWEN4-E007-HARD-LONGCTX-2BIT",
+  "timestamp_utc": "2026-12-13T03:28:04Z",
+  "model": "Qwen/Qwen4-35B-A3B-FP8",
+  "basis_file": "/work/results/tensorfold_qwen4_cdkv_v3/qwen4_35b_cdkv_v3_basis.safetensors",
+  "gpu_name": "NVIDIA GB10",
+  "base_vram_gib": 55.18,
+  "methods": [
+    "bf16_oracle",
+    "fp8_e4m3",
+    "2b_kivi",
+    "2b_cdkv_v3_a085",
+    "2b_cdkv_v3_p99"
+  ],
+  "lengths": [
+    16384,
+    32768,
+    65536
+  ],
+  "by_length": {
+    "ctx_16384": {
+      "mk_niah": [
+        {
+          "prompt_id": "mkniah_16384_0",
+          "ctx_tokens": 16327,
+          "gold": {
+            "ORION": "202980",
+            "VEGA": "174970",
+            "LYRA": "221956",
+            "CYGNUS": "413841"
+          },
+          "results": {
+            "bf16_oracle": {
+              "exact_match": true,
+              "recall": 1.0,
+              "hits": 4,
+              "total": 4,
+              "per_needle": {
+                "ORION": true,
+                "VEGA": true,
+                "LYRA": true,
+                "CYGNUS": true
+              },
+              "eff_bits": 16.0,
+              "pred": "ORION: 202980\nVEGA: 174970\nLYRA: 221956\nCYGNUS: 413841"
+            },
+            "fp8_e4m3": {
+              "exact_match": true,
+              "recall": 1.0,
+              "hits": 4,
+              "total": 4,
+              "per_needle": {
+                "ORION": true,
+                "VEGA": true,
+                "LYRA": true,
+                "CYGNUS": true
+              },
+              "eff_bits": 8.062,
+              "pred": "ORION: 202980\nVEGA: 174970\nLYRA: 221956\nCYGNUS: 413841"
+            },
+            "2b_kivi": {
+              "exact_match": true,
+              "recall": 1.0,
+              "hits": 4,
+              "total": 4,
+              "per_needle": {
+                "ORION": true,
+                "VEGA": true,
+                "LYRA": true,
+                "CYGNUS": true
+              },
+              "eff_bits": 2.361,
+              "pred": "ORION: 202980\nVEGA: 174970\nLYRA: 221956\nCYGNUS: 413841"
+            },
+            "2b_cdkv_v3_a085": {
+              "exact_match": true,
+              "recall": 1.0,
+              "hits": 4,
+              "total": 4,
+              "per_needle": {
+                "ORION": true,
+                "VEGA": true,
+                "LYRA": true,
+                "CYGNUS": true
+              },
+              "eff_bits": 3.353,
+              "pred": "ORION: 202980\nVEGA: 174970\nLYRA: 221956\nCYGNUS: 413841"
+            },
+            "2b_cdkv_v3_p99": {
+              "exact_match": true,
+              "recall": 1.0,
+              "hits": 4,
+              "total": 4,
+              "per_needle": {
+                "ORION": true,
+                "VEGA": true,
+                "LYRA": true,
+                "CYGNUS": true
+              },
+              "eff_bits": 3.353,
+              "pred": "ORION: 202980\nVEGA: 174970\nLYRA: 221956\nCYGNUS: 413841"
+            }
+          }
+        },
+        {
+          "prompt_id": "mkniah_16384_1",
+          "ctx_tokens": 16327,
+          "gold": {
+            "DRACO": "218411",
+            "HYDRA": "762906",
+            "CETUS": "971335",
+            "AQUILA": "404145"
+          },
+          "results": {
+            "bf16_oracle": {
+              "exact_match": true,
+              "recall": 1.0,
+              "hits": 4,
+              "total": 4,
+              "per_needle": {
+                "DRACO": true,
+                "HYDRA": true,
+                "CETUS": true,
+                "AQUILA": true
+              },
+              "eff_bits": 16.0,
+              "pred": "DRACO: 218411\nHYDRA: 762906\nCETUS: 971335\nAQUILA: 404145"
+            },
+            "fp8_e4m3": {
+              "exact_match": true,
+              "recall": 1.0,
+              "hits": 4,
+              "total": 4,
+              "per_needle": {
+                "DRACO": true,
+                "HYDRA": true,
+                "CETUS": true,
+                "AQUILA": true
+              },
+              "eff_bits": 8.062,
+              "pred": "DRACO: 218411\nHYDRA: 762906\nCETUS: 971335\nAQUILA: 404145"
+            },
+            "2b_kivi": {
+              "exact_match": true,
+              "recall": 1.0,
+              "hits": 4,
+              "total": 4,
+              "per_needle": {
+                "DRACO": true,
+                "HYDRA": true,
+                "CETUS": true,
+                "AQUILA": true
+              },
+              "eff_bits": 2.361,
+              "pred": "DRACO: 218411\nHYDRA: 762906\nCETUS: 971335\nAQUILA: 404145"
+            },
+            "2b_cdkv_v3_a085": {
+              "exact_match": true,
+              "recall": 1.0,
+              "hits": 4,
+              "total": 4,
+              "per_needle": {
+                "DRACO": true,
+                "HYDRA": true,
+                "CETUS": true,
+                "AQUILA": true
+              },
+              "eff_bits": 3.353,
+              "pred": "DRACO: 218411\nHYDRA: 762906\nCETUS: 971335\nAQUILA: 404145"
+            },
+            "2b_cdkv_v3_p99": {
+              "exact_match": true,
+              "recall": 1.0,
+              "hits": 4,
+              "total": 4,
+              "per_needle": {
+                "DRACO": true,
+                "HYDRA": true,
+                "CETUS": true,
+                "AQUILA": true
+              },
+              "eff_bits": 3.353,
+              "pred": "DRACO: 218411\nHYDRA: 762906\nCETUS: 971335\nAQUILA: 404145"
+            }
+          }
+        },
+        {
+          "prompt_id": "mkniah_16384_2",
+          "ctx_tokens": 16323,
+          "gold": {
+            "PERSEUS": "276831",
+            "PHOENIX": "459662",
+            "TAURUS": "811397",
+            "CORVUS": "576479"
+          },
+          "results": {
+            "bf16_oracle": {
+              "exact_match": true,
+              "recall": 1.0,
+              "hits": 4,
+              "total": 4,
+              "per_needle": {
+                "PERSEUS": true,
+                "PHOENIX": true,
+                "TAURUS": true,
+                "CORVUS": true
+              },
+              "eff_bits": 16.0,
+              "pred": "PERSEUS: 276831\nPHOENIX: 459662\nTAURUS: 811397\nCORVUS: 576479"
+            },
+            "fp8_e4m3": {
+              "exact_match": true,
+              "recall": 1.0,
+              "hits": 4,
+              "total": 4,
+              "per_needle": {
+                "PERSEUS": true,
+                "PHOENIX": true,
+                "TAURUS": true,
+                "CORVUS": true
+              },
+              "eff_bits": 8.062,
+              "pred": "PERSEUS: 276831\nPHOENIX: 459662\nTAURUS: 811397\nCORVUS: 576479"
+            },
+            "2b_kivi": {
+              "exact_match": true,
+              "recall": 1.0,
+              "hits": 4,
+              "total": 4,
+              "per_needle": {
+                "PERSEUS": true,
+                "PHOENIX": true,
+                "TAURUS": true,
+                "CORVUS": true
+              },
+              "eff_bits": 2.361,
+              "pred": "PERSEUS: 276831\nPHOENIX: 459662\nTAURUS: 811397\nCORVUS: 576479"
+            },
+            "2b_cdkv_v3_a085": {
+              "exact_match": true,
+              "recall": 1.0,
+              "hits": 4,
+              "total": 4,
+              "per_needle": {
+                "PERSEUS": true,
+                "PHOENIX": true,
+                "TAURUS": true,
+                "CORVUS": true
+              },
+              "eff_bits": 3.353,
+              "pred": "PERSEUS: 276831\nPHOENIX: 459662\nTAURUS: 811397\nCORVUS: 576479"
+            },
+            "2b_cdkv_v3_p99": {
+              "exact_match": true,
+              "recall": 1.0,
+              "hits": 4,
+              "total": 4,
+              "per_needle": {
+                "PERSEUS": true,
+                "PHOENIX": true,
+                "TAURUS": true,
+                "CORVUS": true
+              },
+              "eff_bits": 3.353,
+              "pred": "PERSEUS: 276831\nPHOENIX: 459662\nTAURUS: 811397\nCORVUS: 576479"
+            }
+          }
+        }
+      ],
+      "variable_tracking": [
+        {
+          "prompt_id": "vt_16384_0",
+          "ctx_tokens": 16292,
+          "gold": {
+            "value": "31877",
+            "chain": [
+              "ALPHA_V0",
+              "ALPHA_V1",
+              "ALPHA_V2",
+              "ALPHA_V3",
+              "ALPHA_V4"
+            ]
+          },
+          "results": {
+            "bf16_oracle": {
+              "value_exact": true,
+              "var_recall": 1.0,
+              "exact_match": true,
+              "eff_bits": 16.0,
+              "pred": "VALUE: 31877\nVARS: ALPHA_V0, ALPHA_V1, ALPHA_V2, ALPHA_V3, ALPHA_V4"
+            },
+            "fp8_e4m3": {
+              "value_exact": true,
+              "var_recall": 1.0,
+              "exact_match": true,
+              "eff_bits": 8.062,
+              "pred": "VALUE: 31877\nVARS: ALPHA_V0, ALPHA_V1, ALPHA_V2, ALPHA_V3, ALPHA_V4"
+            },
+            "2b_kivi": {
+              "value_exact": true,
+              "var_recall": 1.0,
+              "exact_match": true,
+              "eff_bits": 2.361,
+              "pred": "VALUE: 31877\nVARS: ALPHA_V0, ALPHA_V1, ALPHA_V2, ALPHA_V3, ALPHA_V4"
+            },
+            "2b_cdkv_v3_a085": {
+              "value_exact": true,
+              "var_recall": 1.0,
+              "exact_match": true,
+              "eff_bits": 3.353,
+              "pred": "VALUE: 31877\nVARS: ALPHA_V0, ALPHA_V1, ALPHA_V2, ALPHA_V3, ALPHA_V4"
+            },
+            "2b_cdkv_v3_p99": {
+              "value_exact": true,
+              "var_recall": 1.0,
+              "exact_match": true,
+              "eff_bits": 3.353,
+              "pred": "VALUE: 31877\nVARS: ALPHA_V0, ALPHA_V1, ALPHA_V2, ALPHA_V3, ALPHA_V4"
+            }
+          }
+        },
+        {
+          "prompt_id": "vt_16384_1",
+          "ctx_tokens": 16292,
+          "gold": {
+            "value": "78805",
+            "chain": [
+              "BETA_V0",
+              "BETA_V1",
+              "BETA_V2",
+              "BETA_V3",
+              "BETA_V4"
+            ]
+          },
+          "results": {
+            "bf16_oracle": {
+              "value_exact": true,
+              "var_recall": 1.0,
+              "exact_match": true,
+              "eff_bits": 16.0,
+              "pred": "VALUE: 78805\nVARS: BETA_V0, BETA_V1, BETA_V2, BETA_V3, BETA_V4"
+            },
+            "fp8_e4m3": {
+              "value_exact": true,
+              "var_recall": 1.0,
+              "exact_match": true,
+              "eff_bits": 8.062,
+              "pred": "VALUE: 78805\nVARS: BETA_V0, BETA_V1, BETA_V2, BETA_V3, BETA_V4"
+            },
+            "2b_kivi": {
+              "value_exact": true,
+              "var_recall": 1.0,
+              "exact_match": true,
+              "eff_bits": 2.361,
+              "pred": "VALUE: 78805\nVARS: BETA_V0, BETA_V1, BETA_V2, BETA_V3, BETA_V4"
+            },
+            "2b_cdkv_v3_a085": {
+              "value_exact": true,
+              "var_recall": 1.0,
+              "exact_match": true,
+              "eff_bits": 3.353,
+              "pred": "VALUE: 78805\nVARS: BETA_V0, BETA_V1, BETA_V2, BETA_V3, BETA_V4"
+            },
+            "2b_cdkv_v3_p99": {
+              "value_exact": true,
+              "var_recall": 1.0,
+              "exact_match": true,
+              "eff_bits": 3.353,
+              "pred": "VALUE: 78805\nVARS: BETA_V0, BETA_V1, BETA_V2, BETA_V3, BETA_V4"
+            }
+          }
+        },
+        {
+          "prompt_id": "vt_16384_2",
+          "ctx_tokens": 16290,
+          "gold": {
+            "value": "57180",
+            "chain": [
+              "GAMMA_V0",
+              "GAMMA_V1",
+              "GAMMA_V2",
+              "GAMMA_V3",
+              "GAMMA_V4"
+            ]
+          },
+          "results": {
+            "bf16_oracle": {
+              "value_exact": true,
+              "var_recall": 1.0,
+              "exact_match": true,
+              "eff_bits": 16.0,
+              "pred": "VALUE: 57180\nVARS: GAMMA_V0, GAMMA_V1, GAMMA_V2, GAMMA_V3, GAMMA_V4"
+            },
+            "fp8_e4m3": {
+              "value_exact": true,
+              "var_recall": 1.0,
+              "exact_match": true,
+              "eff_bits": 8.062,
+              "pred": "VALUE: 57180\nVARS: GAMMA_V0, GAMMA_V1, GAMMA_V2, GAMMA_V3, GAMMA_V4"
+            },
+            "2b_kivi": {
+              "value_exact": true,
+              "var_recall": 1.0,
+              "exact_match": true,
+              "eff_bits": 2.361,
+              "pred": "VALUE: 57180\nVARS: GAMMA_V0, GAMMA_V1, GAMMA_V2, GAMMA_V3, GAMMA_V4"
+            },
+            "2b_cdkv_v3_a085": {
+              "value_exact": true,
+              "var_recall": 1.0,
+              "exact_match": true,
+              "eff_bits": 3.353,
+              "pred": "VALUE: 57180\nVARS: GAMMA_V0, GAMMA_V1, GAMMA_V2, GAMMA_V3, GAMMA_V4"
+            },
+            "2b_cdkv_v3_p99": {
+              "value_exact": true,
+              "var_recall": 1.0,
+              "exact_match": true,
+              "eff_bits": 3.353,
+              "pred": "VALUE: 57180\nVARS: GAMMA_V0, GAMMA_V1, GAMMA_V2, GAMMA_V3, GAMMA_V4"
+            }
+          }
+        }
+      ],
+      "agg_qa": [
+        {
+          "prompt_id": "aggqa_16384_0",
+          "ctx_tokens": 16251,
+          "gold": {
+            "count": 3,
+            "sum": 143,
+            "top_station": "ST-106"
+          },
+          "results": {
+            "bf16_oracle": {
+              "count_ok": true,
+              "sum_ok": true,
+              "top_ok": true,
+              "sub_score": 1.0,
+              "exact_match": true,
+              "eff_bits": 16.0,
+              "pred": "COUNT: 3\nSUM: 143\nTOP_STATION: ST-106"
+            },
+            "fp8_e4m3": {
+              "count_ok": true,
+              "sum_ok": true,
+              "top_ok": true,
+              "sub_score": 1.0,
+              "exact_match": true,
+              "eff_bits": 8.062,
+              "pred": "COUNT: 3\nSUM: 143\nTOP_STATION: ST-106"
+            },
+            "2b_kivi": {
+              "count_ok": false,
+              "sum_ok": false,
+              "top_ok": true,
+              "sub_score": 0.3333,
+              "exact_match": false,
+              "eff_bits": 2.362,
+              "pred": "COUNT: 4\nSUM: 210\nTOP_STATION: ST-106"
+            },
+            "2b_cdkv_v3_a085": {
+              "count_ok": true,
+              "sum_ok": true,
+              "top_ok": true,
+              "sub_score": 1.0,
+              "exact_match": true,
+              "eff_bits": 3.354,
+              "pred": "COUNT: 3\nSUM: 143\nTOP_STATION: ST-106"
+            },
+            "2b_cdkv_v3_p99": {
+              "count_ok": true,
+              "sum_ok": true,
+              "top_ok": true,
+              "sub_score": 1.0,
+              "exact_match": true,
+              "eff_bits": 3.354,
+              "pred": "COUNT: 3\nSUM: 143\nTOP_STATION: ST-106"
+            }
+          }
+        },
+        {
+          "prompt_id": "aggqa_16384_1",
+          "ctx_tokens": 16251,
+          "gold": {
+            "count": 4,
+            "sum": 172,
+            "top_station": "ST-203"
+          },
+          "results": {
+            "bf16_oracle": {
+              "count_ok": true,
+              "sum_ok": true,
+              "top_ok": true,
+              "sub_score": 1.0,
+              "exact_match": true,
+              "eff_bits": 16.0,
+              "pred": "COUNT: 4\nSUM: 172\nTOP_STATION: ST-203"
+            },
+            "fp8_e4m3": {
+              "count_ok": true,
+              "sum_ok": true,
+              "top_ok": true,
+              "sub_score": 1.0,
+              "exact_match": true,
+              "eff_bits": 8.062,
+              "pred": "COUNT: 4\nSUM: 172\nTOP_STATION: ST-203"
+            },
+            "2b_kivi": {
+              "count_ok": true,
+              "sum_ok": false,
+              "top_ok": true,
+              "sub_score": 0.6667,
+              "exact_match": false,
+              "eff_bits": 2.362,
+              "pred": "COUNT: 4\nSUM: 171\nTOP_STATION: ST-203"
+            },
+            "2b_cdkv_v3_a085": {
+              "count_ok": true,
+              "sum_ok": true,
+              "top_ok": true,
+              "sub_score": 1.0,
+              "exact_match": true,
+              "eff_bits": 3.354,
+              "pred": "COUNT: 4\nSUM: 172\nTOP_STATION: ST-203"
+            },
+            "2b_cdkv_v3_p99": {
+              "count_ok": true,
+              "sum_ok": true,
+              "top_ok": true,
+              "sub_score": 1.0,
+              "exact_match": true,
+              "eff_bits": 3.354,
+              "pred": "COUNT: 4\nSUM: 172\nTOP_STATION: ST-203"
+            }
+          }
+        },
+        {
+          "prompt_id": "aggqa_16384_2",
+          "ctx_tokens": 16251,
+          "gold": {
+            "count": 3,
+            "sum": 96,
+            "top_station": "ST-304"
+          },
+          "results": {
+            "bf16_oracle": {
+              "count_ok": false,
+              "sum_ok": false,
+              "top_ok": false,
+              "sub_score": 0.0,
+              "exact_match": false,
+              "eff_bits": 16.0,
+              "pred": "COUNT: 4\nSUM: 119\nTOP_STATION: ST-301"
+            },
+            "fp8_e4m3": {
+              "count_ok": false,
+              "sum_ok": false,
+              "top_ok": false,
+              "sub_score": 0.0,
+              "exact_match": false,
+              "eff_bits": 8.062,
+              "pred": "COUNT: 4\nSUM: 119\nTOP_STATION: ST-301"
+            },
+            "2b_kivi": {
+              "count_ok": true,
+              "sum_ok": false,
+              "top_ok": false,
+              "sub_score": 0.3333,
+              "exact_match": false,
+              "eff_bits": 2.362,
+              "pred": "COUNT: 3\nSUM: 131\nTOP_STATION: ST-301"
+            },
+            "2b_cdkv_v3_a085": {
+              "count_ok": false,
+              "sum_ok": false,
+              "top_ok": false,
+              "sub_score": 0.0,
+              "exact_match": false,
+              "eff_bits": 3.354,
+              "pred": "COUNT: 4\nSUM: 143\nTOP_STATION: ST-301"
+            },
+            "2b_cdkv_v3_p99": {
+              "count_ok": false,
+              "sum_ok": false,
+              "top_ok": false,
+              "sub_score": 0.0,
+              "exact_match": false,
+              "eff_bits": 3.354,
+              "pred": "COUNT: 4\nSUM: 149\nTOP_STATION: ST-301"
+            }
+          }
+        }
+      ],
+      "open_gen_diff": [
+        {
+          "prompt_id": "opencode_16384",
+          "subtype": "code",
+          "ctx_tokens": 16271,
+          "results": {
+            "bf16_oracle": {
+              "passed": false,
+              "detail": "File \"/tmp/tmp1zpghyl0.py\", line 50\n    it[\"qty\"] * it[\"unit_price\"] * (0.90 if subtotal >=\n                                   ^\nSyntaxError: '(' was never closed",
+              "n_gen_tokens": 512,
+              "eff_bits": 16.0,
+              "output_text": "```python\nfrom typing import Any\n\n\ndef _validate_item(item: Any) -> None:\n    \"\"\"Ensure item has the required keys with correct types.\"\"\"\n    if not isinstance(item, dict):\n        raise TypeError(f\"Item must be a dict, got {type(item).__name__}\")\n    for key in (\"sku\", \"qty\", \"unit_price\", \"exempt\"):\n        if key not in item:\n            raise KeyError(f\"Missing required key: '{key}'\")\n    if not isinstance(item[\"sku\"], str):\n        raise TypeError(\"'sku' must be a str\")\n    if not isinstance(item[\"qty\"], int):\n        raise TypeError(\"'qty' must be an int\")\n    if not isinstance(item[\"unit_price\"], (int, float)):\n        raise TypeError(\"'unit_price' must be numeric\")\n    if not isinstance(item[\"exempt\"], bool):\n        raise TypeError(\"'exempt' must be a bool\")\n\n\ndef compute_invoice_totals(items: list[dict]) -> dict:\n    \"\"\"Compute invoice totals with bulk discount and tax rules.\n\n    Filters invalid items, applies a 10% discount on non-exempt line\n    totals when subtotal >= 200, adds 8% tax on post-discount non-exempt\n    items, and caps the grand total at 500.0.\n    \"\"\"\n    # [SPEC CLAUSE A] \u2013 filter and compute subtotal\n    valid = []\n    for item in items:\n        _validate_item(item)\n        if item[\"qty\"] <= 0 or item[\"unit_price\"] < 0:\n            continue\n        valid.append(item)\n\n    subtotal = sum(it[\"qty\"] * it[\"unit_price\"] for it in valid)\n\n    # [SPEC CLAUSE B] \u2013 bulk discount on non-exempt items only\n    if subtotal >= 200:\n        discount = sum(\n            it[\"qty\"] * it[\"unit_price\"] * 0.10\n            for it in valid\n            if not it[\"exempt\"]\n        )\n    else:\n        discount = 0.0\n\n    # [SPEC CLAUSE C] \u2013 8% tax on post-discount non-exempt items, cap at 500\n    non_exempt_post_discount = sum(\n        it[\"qty\"] * it[\"unit_price\"] * (0.90 if subtotal >=",
+              "diff_vs_bf16": {
+                "ref_len": 512,
+                "cand_len": 512,
+                "exact_token_match_rate": 1.0,
+                "first_divergence_idx": -1,
+                "sequence_similarity": 1.0,
+                "identical": true
+              },
+              "diff_vs_fp8": {
+                "ref_len": 512,
+                "cand_len": 512,
+                "exact_token_match_rate": 0.0332,
+                "first_divergence_idx": 7,
+                "sequence_similarity": 0.6973,
+                "identical": false
+              }
+            },
+            "fp8_e4m3": {
+              "passed": false,
+              "detail": "Traceback (most recent call last):\n  File \"/tmp/tmposy840dk.py\", line 70, in <module>\n    assert got == exp, f\"Case {idx} mismatch: got={got} vs exp={exp}\"\n           ^^^^^^^^^^\nAssertionError: Case 0 mismatch: got=None vs exp={'subtotal': ",
+              "n_gen_tokens": 512,
+              "eff_bits": 8.062,
+              "output_text": "```python\nfrom typing import Any, Dict, List\n\n\ndef _validate_item(item: Any) -> None:\n    \"\"\"Ensure *item* has the required keys and value types.\"\"\"\n    if not isinstance(item, dict):\n        raise TypeError(f\"Each item must be a dict, got {type(item).__name__}\")\n    for key in (\"sku\", \"qty\", \"unit_price\", \"exempt\"):\n        if key not in item:\n            raise KeyError(f\"Missing required key: '{key}'\")\n    if not isinstance(item[\"sku\"], str):\n        raise TypeError(\"'sku' must be a str\")\n    if not isinstance(item[\"qty\"], int):\n        raise TypeError(\"'qty' must be an int\")\n    if not isinstance(item[\"unit_price\"], (int, float)):\n        raise TypeError(\"'unit_price' must be a numeric type\")\n    if not isinstance(item[\"exempt\"], bool):\n        raise TypeError(\"'exempt' must be a bool\")\n\n\ndef compute_invoice_totals(items: List[Dict[str, Any]]) -> Dict[str, float]:\n    \"\"\"Compute invoice subtotal, bulk discount, tax, and capped total.\n\n    * Items with ``qty <= 0`` or ``unit_price < 0`` are silently skipped.\n    * A 10 % discount is applied to non-exempt line totals when\n      *subtotal >= 200*.\n    * An 8 % tax is applied to the post-discount non-exempt total.\n    * The grand total is capped at 500.0.\n    \"\"\"\n    subtotal = 0.0\n    non_exempt_total = 0.0\n    exempt_total = 0.0\n\n    for item in items:\n        _validate_item(item)\n        if item[\"qty\"] <= 0 or item[\"unit_price\"] < 0:\n            continue\n        line_total = item[\"qty\"] * item[\"unit_price\"]\n        subtotal += line_total\n        if item[\"exempt\"]:\n            exempt_total += line_total\n        else:\n            non_exempt_total += line_total\n\n    # [SPEC CLAUSE B] \u2013 bulk discount on non-exempt items only\n    discount = round(non_exempt_total * 0.10, 2) if subtotal >= 200 else 0.0\n\n    # [SPEC CLAUSE C] \u2013 8 % tax on post-dis",
+              "diff_vs_bf16": {
+                "ref_len": 512,
+                "cand_len": 512,
+                "exact_token_match_rate": 0.0332,
+                "first_divergence_idx": 7,
+                "sequence_similarity": 0.6973,
+                "identical": false
+              },
+              "diff_vs_fp8": {
+                "ref_len": 512,
+                "cand_len": 512,
+                "exact_token_match_rate": 1.0,
+                "first_divergence_idx": -1,
+                "sequence_similarity": 1.0,
+                "identical": true
+              }
+            },
+            "2b_kivi": {
+              "passed": false,
+              "detail": "Traceback (most recent call last):\n  File \"/tmp/tmp7zkg0flo.py\", line 63, in <module>\n    assert got == exp, f\"Case {idx} mismatch: got={got} vs exp={exp}\"\n           ^^^^^^^^^^\nAssertionError: Case 0 mismatch: got={'subtotal': 140.0, 'disc",
+              "n_gen_tokens": 470,
+              "eff_bits": 2.362,
+              "output_text": "```python\nfrom typing import Any\n\n\ndef compute_invoice_totals(items: list[dict[str, Any]]) -> dict[str, float]:\n    \"\"\"Compute invoice totals from a list of items.\n\n    Filters out items with qty <= 0 or unit_price < 0, computes subtotal,\n    applies a 10% bulk discount on non-exempt line totals when subtotal >= 200,\n    adds 8% tax on non-exempt post-discount amounts, and caps total at 500.\n    \"\"\"\n    # --- SPEC CLAUSE A: filter & subtotal ---\n    valid = [\n        it for it in items\n        if it[\"qty\"] > 0 and it[\"unit_price\"] >= 0\n    ]\n    subtotal = sum(it[\"qty\"] * it[\"unit_price\"] for it in valid)\n    subtotal = round(subtotal, 2)\n\n    # --- SPEC CLAUSE B: bulk discount on non-exempt items ---\n    non_exempt_line = sum(\n        it[\"qty\"] * it[\"unit_price\"] for it in valid if not it[\"exempt\"]\n    )\n    discount = round(non_exempt_line * 0.10, 2) if subtotal >= 200 else 0.0\n\n    # --- SPEC CLAUSE C: 8% tax on post-discount non-exempt, cap at 500 ---\n    non_exempt_post = non_exempt_line - (discount if subtotal >= 200 else 0.0)\n    tax = round(non_exempt_post * 0.08, 2)\n\n    exempt_total = sum(\n        it[\"qty\"] * it[\"unit_price\"] for it in valid if it[\"exempt\"]\n    )\n    total = round(subtotal - discount + tax + exempt_total, 2)\n    if total > 500.0:\n        total = 500.0\n\n    return {\n        \"subtotal\": round(subtotal, 2),\n        \"discount\": round(discount, 2),\n        \"tax\": round(tax, 2),\n        \"total\": round(total, 2),\n    }\n```",
+              "diff_vs_bf16": {
+                "ref_len": 512,
+                "cand_len": 470,
+                "exact_token_match_rate": 0.0371,
+                "first_divergence_idx": 9,
+                "sequence_similarity": 0.336,
+                "identical": false
+              },
+              "diff_vs_fp8": {
+                "ref_len": 512,
+                "cand_len": 470,
+                "exact_token_match_rate": 0.0195,
+                "first_divergence_idx": 7,
+                "sequence_similarity": 0.3401,
+                "identical": false
+              }
+            },
+            "2b_cdkv_v3_a085": {
+              "passed": false,
+              "detail": "File \"/tmp/tmpjbi11alg.py\", line 48\n    \"subtotal\": round(subtotal,\n                     ^\nSyntaxError: '(' was never closed",
+              "n_gen_tokens": 512,
+              "eff_bits": 3.353,
+              "output_text": "```python\nfrom typing import Any\n\n\ndef _validate_item(item: Any) -> None:\n    \"\"\"Ensure *item* has the required keys with acceptable types.\"\"\"\n    required = {\"sku\": str, \"qty\": int, \"unit_price\": (int, float), \"exempt\": bool}\n    for key, expected in required.items():\n        if key not in item:\n            raise KeyError(f\"Missing required key: '{key}'\")\n        if not isinstance(item[key], expected):\n            raise TypeError(\n                f\"Key '{key}' expected {expected}, got {type(item[key]).__name__}\"\n            )\n\n\ndef compute_invoice_totals(items: list[dict]) -> dict:\n    \"\"\"Compute invoice totals with bulk discount and tax rules.\n\n    Steps\n    -----\n    1. Skip items with ``qty <= 0`` or ``unit_price < 0``.\n    2. ``subtotal`` = sum of ``qty * unit_price`` for valid items.\n    3. If ``subtotal >= 200``, apply a 10 % discount to non-exempt\n       line totals only; otherwise discount is 0.\n    4. Apply 8 % tax to the post-discount non-exempt total.\n    5. Cap grand total at 500.0.\n    \"\"\"\n    valid = [i for i in items if i[\"qty\"] > 0 and i[\"unit_price\"] >= 0]\n    for item in valid:\n        _validate_item(item)\n\n    subtotal = sum(i[\"qty\"] * i[\"unit_price\"] for i in valid)\n\n    # --- discount (Clause B) ---\n    non_exempt_total = sum(\n        i[\"qty\"] * i[\"unit_price\"] for i in valid if not i[\"exempt\"]\n    )\n    discount = round(non_exempt_total * 0.10, 2) if subtotal >= 200 else 0.0\n\n    # --- tax (Clause C) ---\n    post_discount_non_exempt = non_exempt_total - discount\n    tax = round(post_discount_non_exempt * 0.08, 2)\n\n    # --- grand total, capped at 500 ---\n    total = min(subtotal - discount + tax, 500.0)\n\n    return {\n        \"subtotal\": round(subtotal,",
+              "diff_vs_bf16": {
+                "ref_len": 512,
+                "cand_len": 512,
+                "exact_token_match_rate": 0.0898,
+                "first_divergence_idx": 23,
+                "sequence_similarity": 0.4023,
+                "identical": false
+              },
+              "diff_vs_fp8": {
+                "ref_len": 512,
+                "cand_len": 512,
+                "exact_token_match_rate": 0.0352,
+                "first_divergence_idx": 7,
+                "sequence_similarity": 0.4551,
+                "identical": false
+              }
+            },
+            "2b_cdkv_v3_p99": {
+              "passed": false,
+              "detail": "File \"/tmp/tmptdd3gohb.py\", line 47\n    exempt_total = sum(\n                      ^\nSyntaxError: '(' was never closed",
+              "n_gen_tokens": 512,
+              "eff_bits": 3.353,
+              "output_text": "```python\nfrom typing import Any\n\n\ndef _validate_item(item: dict) -> bool:\n    \"\"\"Return True if item has required keys and passes qty/price checks.\"\"\"\n    required = {\"sku\", \"qty\", \"unit_price\", \"exempt\"}\n    if not required.issubset(item.keys()):\n        raise ValueError(f\"Item missing keys: {required - item.keys()}\")\n    if not isinstance(item[\"qty\"], int):\n        raise TypeError(\"qty must be int\")\n    if not isinstance(item[\"unit_price\"], (int, float)):\n        raise TypeError(\"unit_price must be numeric\")\n    if not isinstance(item[\"exempt\"], bool):\n        raise TypeError(\"exempt must be bool\")\n    return item[\"qty\"] > 0 and item[\"unit_price\"] >= 0\n\n\ndef compute_invoice_totals(items: list[dict[str, Any]]) -> dict[str, float]:\n    \"\"\"Compute invoice subtotal, bulk discount, tax, and capped total.\n\n    Skips items with qty <= 0 or unit_price < 0. Applies a 10% discount\n    to non-exempt line totals when subtotal >= 200, then 8% tax on\n    post-discount non-exempt amounts, capped at 500.\n    \"\"\"\n    valid = [it for it in items if _validate_item(it)]\n\n    subtotal = sum(it[\"qty\"] * it[\"unit_price\"] for it in valid)\n\n    # Bulk discount: 10% off non-exempt line totals only if subtotal >= 200\n    if subtotal >= 200:\n        non_exempt_total = sum(\n            it[\"qty\"] * it[\"unit_price\"] for it in valid if not it[\"exempt\"]\n        )\n        discount = 0.10 * non_exempt_total\n    else:\n        discount = 0.0\n\n    # Post-discount non-exempt total (tax base)\n    post_discount_non_exempt = sum(\n        it[\"qty\"] * it[\"unit_price\"] for it in valid if not it[\"exempt\"]\n    ) - discount\n\n    # 8% tax on post-discount non-exempt total only\n    tax = 0.08 * post_discount_non_exempt\n\n    # Grand total: non-exempt post-discount + tax + exempt line totals\n    exempt_total = sum(\n        it",
+              "diff_vs_bf16": {
+                "ref_len": 512,
+                "cand_len": 512,
+                "exact_token_match_rate": 0.043,
+                "first_divergence_idx": 14,
+                "sequence_similarity": 0.584,
+                "identical": false
+              },
+              "diff_vs_fp8": {
+                "ref_len": 512,
+                "cand_len": 512,
+                "exact_token_match_rate": 0.0312,
+                "first_divergence_idx": 7,
+                "sequence_similarity": 0.4004,
+                "identical": false
+              }
+            }
+          }
+        },
+        {
+          "prompt_id": "openreason_16384",
+          "subtype": "reasoning",
+          "ctx_tokens": 16263,
+          "results": {
+            "bf16_oracle": {
+              "passed": true,
+              "got": 430,
+              "gold": 430,
+              "n_gen_tokens": 206,
+              "eff_bits": 16.0,
+              "output_text": "m=4, v0=15 \u2192 KE0 = 0.5*4*225 = 450 J. W_drag = 2*10 = 20 J. KE_final = 430 J.**Given parameters**\n- m = 4 kg\n- v\u2080 = 15 m/s\n- d = 10 m, F_drag = 2 N\n\n**1) Initial kinetic energy**\n\nKE\u2080 = \u00bdmv\u2080\u00b2 = \u00bd(4)(15)\u00b2 = 2 \u00d7 225 = **450 J**\n\n**2) Energy dissipated by drag**\n\nW_drag = F_drag \u00b7 d = 2 \u00d7 10 = **20 J**\n\n**3) Final kinetic energy**\n\nKE_final = KE\u2080 \u2212 W_drag = 450 \u2212 20 = **430 J**\n\nFINAL_KE: 430",
+              "diff_vs_bf16": {
+                "ref_len": 206,
+                "cand_len": 206,
+                "exact_token_match_rate": 1.0,
+                "first_divergence_idx": -1,
+                "sequence_similarity": 1.0,
+                "identical": true
+              },
+              "diff_vs_fp8": {
+                "ref_len": 205,
+                "cand_len": 206,
+                "exact_token_match_rate": 0.2864,
+                "first_divergence_idx": 56,
+                "sequence_similarity": 0.9197,
+                "identical": false
+              }
+            },
+            "fp8_e4m3": {
+              "passed": true,
+              "got": 430,
+              "gold": 430,
+              "n_gen_tokens": 205,
+              "eff_bits": 8.062,
+              "output_text": "m=4, v0=15 \u2192 KE0 = 0.5*4*225 = 450 J. W_drag = 2*10 = 20 J. KE_final = 430 J.**Given:** m = 4 kg, v\u2080 = 15 m/s, d = 10 m, F_drag = 2 N\n\n**1) Initial kinetic energy**\nKE\u2080 = \u00bdmv\u2080\u00b2 = \u00bd(4)(15)\u00b2 = \u00bd(4)(225) = **450 J**\n\n**2) Energy dissipated by drag**\nW_drag = F_drag \u00b7 d = (2 N)(10 m) = **20 J**\n\n**3) Final kinetic energy**\nKE_final = KE\u2080 \u2212 W_drag = 450 \u2212 20 = **430 J**\n\nFINAL_KE: 430",
+              "diff_vs_bf16": {
+                "ref_len": 206,
+                "cand_len": 205,
+                "exact_token_match_rate": 0.2864,
+                "first_divergence_idx": 56,
+                "sequence_similarity": 0.9197,
+                "identical": false
+              },
+              "diff_vs_fp8": {
+                "ref_len": 205,
+                "cand_len": 205,
+                "exact_token_match_rate": 1.0,
+                "first_divergence_idx": -1,
+                "sequence_similarity": 1.0,
+                "identical": true
+              }
+            },
+            "2b_kivi": {
+              "passed": true,
+              "got": 430,
+              "gold": 430,
+              "n_gen_tokens": 194,
+              "eff_bits": 2.362,
+              "output_text": "KE_0 = \u00bd\u00b74\u00b715\u00b2 = 450 J. W_drag = 2\u00b710 = 20 J. KE_final = 430 J.**Given:** m = 4 kg, v\u2080 = 15 m/s, d = 10 m, F_drag = 2 N\n\n**1) Initial kinetic energy**\nKE\u2080 = \u00bdmv\u2080\u00b2 = \u00bd(4)(15\u00b2) = \u00bd(4)(225) = **450 J**\n\n**2) Energy dissipated by drag**\nW_drag = F_drag \u00b7 d = (2 N)(10 m) = **20 J**\n\n**3) Final kinetic energy**\nKE_final = KE\u2080 \u2212 W_drag = 450 \u2212 20 = **430 J**\n\nFINAL_KE: 430",
+              "diff_vs_bf16": {
+                "ref_len": 206,
+                "cand_len": 194,
+                "exact_token_match_rate": 0.034,
+                "first_divergence_idx": 0,
+                "sequence_similarity": 0.84,
+                "identical": false
+              },
+              "diff_vs_fp8": {
+                "ref_len": 205,
+                "cand_len": 194,
+                "exact_token_match_rate": 0.039,
+                "first_divergence_idx": 0,
+                "sequence_similarity": 0.9223,
+                "identical": false
+              }
+            },
+            "2b_cdkv_v3_a085": {
+              "passed": true,
+              "got": 430,
+              "gold": 430,
+              "n_gen_tokens": 205,
+              "eff_bits": 3.353,
+              "output_text": "m=4, v0=15 \u2192 KE0 = 0.5*4*225 = 450 J. W_drag = 2*10 = 20 J. KE_final = 430 J.**Given:** m = 4 kg, v\u2080 = 15 m/s, d = 10 m, F_drag = 2 N\n\n**1) Initial kinetic energy**\nKE\u2080 = \u00bdmv\u2080\u00b2 = \u00bd(4)(15)\u00b2 = \u00bd(4)(225) = **450 J**\n\n**2) Energy dissipated by drag**\nW_drag = F_drag \u00b7 d = (2 N)(10 m) = **20 J**\n\n**3) Final kinetic energy**\nKE_final = KE\u2080 \u2212 W_drag = 450 \u2212 20 = **430 J**\n\nFINAL_KE: 430",
+              "diff_vs_bf16": {
+                "ref_len": 206,
+                "cand_len": 205,
+                "exact_token_match_rate": 0.2864,
+                "first_divergence_idx": 56,
+                "sequence_similarity": 0.9197,
+                "identical": false
+              },
+              "diff_vs_fp8": {
+                "ref_len": 205,
+                "cand_len": 205,
+                "exact_token_match_rate": 1.0,
+                "first_divergence_idx": -1,
+                "sequence_similarity": 1.0,
+                "identical": true
+              }
+            },
+            "2b_cdkv_v3_p99": {
+              "passed": true,
+              "got": 430,
+              "gold": 430,
+              "n_gen_tokens": 201,
+              "eff_bits": 3.353,
+              "output_text": "m=4, v0=15 \u2192 KE0 = 0.5*4*225 = 450 J. W_drag = 2*10 = 20 J. KE_final = 430 J.**Given:** m = 4 kg, v\u2080 = 15 m/s, d = 10 m, F_drag = 2 N\n\n**1) Initial kinetic energy**\nKE\u2080 = \u00bdmv\u2080\u00b2 = \u00bd(4)(15)\u00b2 = 2 \u00d7 225 = **450 J**\n\n**2) Energy dissipated by drag**\nW_drag = F_drag \u00b7 d = 2 \u00d7 10 = **20 J**\n\n**3) Final kinetic energy**\nKE_final = KE\u2080 \u2212 W_drag = 450 \u2212 20 = **430 J**\n\nFINAL_KE: 430",
+              "diff_vs_bf16": {
+                "ref_len": 206,
+                "cand_len": 201,
+                "exact_token_match_rate": 0.2913,
+                "first_divergence_idx": 56,
+                "sequence_similarity": 0.9582,
+                "identical": false
+              },
+              "diff_vs_fp8": {
+                "ref_len": 205,
+                "cand_len": 201,
+                "exact_token_match_rate": 0.5707,
+                "first_divergence_idx": 114,
+                "sequence_similarity": 0.9606,
+                "identical": false
+              }
+            }
+          }
+        }
+      ],
+      "complete": true
+    },
+    "ctx_32768": {
+      "mk_niah": [
+        {
+          "prompt_id": "mkniah_32768_0",
+          "ctx_tokens": 32711,
+          "gold": {
+            "ORION": "345095",
+            "VEGA": "194514",
+            "LYRA": "565008",
+            "CYGNUS": "366880"
+          },
+          "results": {
+            "bf16_oracle": {
+              "exact_match": true,
+              "recall": 1.0,
+              "hits": 4,
+              "total": 4,
+              "per_needle": {
+                "ORION": true,
+                "VEGA": true,
+                "LYRA": true,
+                "CYGNUS": true
+              },
+              "eff_bits": 16.0,
+              "pred": "ORION: 345095\nVEGA: 194514\nLYRA: 565008\nCYGNUS: 366880"
+            },
+            "fp8_e4m3": {
+              "exact_match": true,
+              "recall": 1.0,
+              "hits": 4,
+              "total": 4,
+              "per_needle": {
+                "ORION": true,
+                "VEGA": true,
+                "LYRA": true,
+                "CYGNUS": true
+              },
+              "eff_bits": 8.062,
+              "pred": "ORION: 345095\nVEGA: 194514\nLYRA: 565008\nCYGNUS: 366880"
+            },
+            "2b_kivi": {
+              "exact_match": true,
+              "recall": 1.0,
+              "hits": 4,
+              "total": 4,
+              "per_needle": {
+                "ORION": true,
+                "VEGA": true,
+                "LYRA": true,
+                "CYGNUS": true
+              },
+              "eff_bits": 2.305,
+              "pred": "ORION: 345095\nVEGA: 194514\nLYRA: 565008\nCYGNUS: 366880"
+            },
+            "2b_cdkv_v3_a085": {
+              "exact_match": true,
+              "recall": 1.0,
+              "hits": 4,
+              "total": 4,
+              "per_needle": {
+                "ORION": true,
+                "VEGA": true,
+                "LYRA": true,
+                "CYGNUS": true
+              },
+              "eff_bits": 3.301,
+              "pred": "ORION: 345095\nVEGA: 194514\nLYRA: 565008\nCYGNUS: 366880"
+            },
+            "2b_cdkv_v3_p99": {
+              "exact_match": true,
+              "recall": 1.0,
+              "hits": 4,
+              "total": 4,
+              "per_needle": {
+                "ORION": true,
+                "VEGA": true,
+                "LYRA": true,
+                "CYGNUS": true
+              },
+              "eff_bits": 3.301,
+              "pred": "ORION: 345095\nVEGA: 194514\nLYRA: 565008\nCYGNUS: 366880"
+            }
+          }
+        },
+        {
+          "prompt_id": "mkniah_32768_1",
+          "ctx_tokens": 32711,
+          "gold": {
+            "DRACO": "519490",
+            "HYDRA": "184325",
+            "CETUS": "414113",
+            "AQUILA": "116424"
+          },
+          "results": {
+            "bf16_oracle": {
+              "exact_match": true,
+              "recall": 1.0,
+              "hits": 4,
+              "total": 4,
+              "per_needle": {
+                "DRACO": true,
+                "HYDRA": true,
+                "CETUS": true,
+                "AQUILA": true
+              },
+              "eff_bits": 16.0,
+              "pred": "DRACO: 519490\nHYDRA: 184325\nCETUS: 414113\nAQUILA: 116424"
+            },
+            "fp8_e4m3": {
+              "exact_match": true,
+              "recall": 1.0,
+              "hits": 4,
+              "total": 4,
+              "per_needle": {
+                "DRACO": true,
+                "HYDRA": true,
+                "CETUS": true,
+                "AQUILA": true
+              },
+              "eff_bits": 8.062,
+              "pred": "DRACO: 519490\nHYDRA: 184325\nCETUS: 414113\nAQUILA: 116424"
+            },
+            "2b_kivi": {
+              "exact_match": true,
+              "recall": 1.0,
+              "hits": 4,
+              "total": 4,
+              "per_needle": {
+                "DRACO": true,
+                "HYDRA": true,
+                "CETUS": true,
+                "AQUILA": true
+              },
+              "eff_bits": 2.305,
+              "pred": "DRACO: 519490\nHYDRA: 184325\nCETUS: 414113\nAQUILA: 116424"
+            },
+            "2b_cdkv_v3_a085": {
+              "exact_match": true,
+              "recall": 1.0,
+              "hits": 4,
+              "total": 4,
+              "per_needle": {
+                "DRACO": true,
+                "HYDRA": true,
+                "CETUS": true,
+                "AQUILA": true
+              },
+              "eff_bits": 3.301,
+              "pred": "DRACO: 519490\nHYDRA: 184325\nCETUS: 414113\nAQUILA: 116424"
+            },
+            "2b_cdkv_v3_p99": {
+              "exact_match": true,
+              "recall": 1.0,
+              "hits": 4,
+              "total": 4,
+              "per_needle": {
+                "DRACO": true,
+                "HYDRA": true,
+                "CETUS": true,
+                "AQUILA": true
+              },
+              "eff_bits": 3.301,
+              "pred": "DRACO: 519490\nHYDRA: 184325\nCETUS: 414113\nAQUILA: 116424"
+            }
+          }
+        },
+        {
+          "prompt_id": "mkniah_32768_2",
+          "ctx_tokens": 32707,
+          "gold": {
+            "PERSEUS": "914583",
+            "PHOENIX": "920750",
+            "TAURUS": "435790",
+            "CORVUS": "295425"
+          },
+          "results": {
+            "bf16_oracle": {
+              "exact_match": true,
+              "recall": 1.0,
+              "hits": 4,
+              "total": 4,
+              "per_needle": {
+                "PERSEUS": true,
+                "PHOENIX": true,
+                "TAURUS": true,
+                "CORVUS": true
+              },
+              "eff_bits": 16.0,
+              "pred": "PERSEUS: 914583\nPHOENIX: 920750\nTAURUS: 435790\nCORVUS: 295425"
+            },
+            "fp8_e4m3": {
+              "exact_match": true,
+              "recall": 1.0,
+              "hits": 4,
+              "total": 4,
+              "per_needle": {
+                "PERSEUS": true,
+                "PHOENIX": true,
+                "TAURUS": true,
+                "CORVUS": true
+              },
+              "eff_bits": 8.062,
+              "pred": "PERSEUS: 914583\nPHOENIX: 920750\nTAURUS: 435790\nCORVUS: 295425"
+            },
+            "2b_kivi": {
+              "exact_match": true,
+              "recall": 1.0,
+              "hits": 4,
+              "total": 4,
+              "per_needle": {
+                "PERSEUS": true,
+                "PHOENIX": true,
+                "TAURUS": true,
+                "CORVUS": true
+              },
+              "eff_bits": 2.305,
+              "pred": "PERSEUS: 914583\nPHOENIX: 920750\nTAURUS: 435790\nCORVUS: 295425"
+            },
+            "2b_cdkv_v3_a085": {
+              "exact_match": true,
+              "recall": 1.0,
+              "hits": 4,
+              "total": 4,
+              "per_needle": {
+                "PERSEUS": true,
+                "PHOENIX": true,
+                "TAURUS": true,
+                "CORVUS": true
+              },
+              "eff_bits": 3.301,
+              "pred": "PERSEUS: 914583\nPHOENIX: 920750\nTAURUS: 435790\nCORVUS: 295425"
+            },
+            "2b_cdkv_v3_p99": {
+              "exact_match": true,
+              "recall": 1.0,
+              "hits": 4,
+              "total": 4,
+              "per_needle": {
+                "PERSEUS": true,
+                "PHOENIX": true,
+                "TAURUS": true,
+                "CORVUS": true
+              },
+              "eff_bits": 3.301,
+              "pred": "PERSEUS: 914583\nPHOENIX: 920750\nTAURUS: 435790\nCORVUS: 295425"
+            }
+          }
+        }
+      ],
+      "variable_tracking": [
+        {
+          "prompt_id": "vt_32768_0",
+          "ctx_tokens": 32676,
+          "gold": {
+            "value": "27754",
+            "chain": [
+              "ALPHA_V0",
+              "ALPHA_V1",
+              "ALPHA_V2",
+              "ALPHA_V3",
+              "ALPHA_V4"
+            ]
+          },
+          "results": {
+            "bf16_oracle": {
+              "value_exact": true,
+              "var_recall": 1.0,
+              "exact_match": true,
+              "eff_bits": 16.0,
+              "pred": "VALUE: 27754\nVARS: ALPHA_V0, ALPHA_V1, ALPHA_V2, ALPHA_V3, ALPHA_V4"
+            },
+            "fp8_e4m3": {
+              "value_exact": true,
+              "var_recall": 1.0,
+              "exact_match": true,
+              "eff_bits": 8.062,
+              "pred": "VALUE: 27754\nVARS: ALPHA_V0, ALPHA_V1, ALPHA_V2, ALPHA_V3, ALPHA_V4"
+            },
+            "2b_kivi": {
+              "value_exact": true,
+              "var_recall": 1.0,
+              "exact_match": true,
+              "eff_bits": 2.306,
+              "pred": "VALUE: 27754\nVARS: ALPHA_V0, ALPHA_V1, ALPHA_V2, ALPHA_V3, ALPHA_V4"
+            },
+            "2b_cdkv_v3_a085": {
+              "value_exact": true,
+              "var_recall": 1.0,
+              "exact_match": true,
+              "eff_bits": 3.302,
+              "pred": "VALUE: 27754\nVARS: ALPHA_V0, ALPHA_V1, ALPHA_V2, ALPHA_V3, ALPHA_V4"
+            },
+            "2b_cdkv_v3_p99": {
+              "value_exact": true,
+              "var_recall": 1.0,
+              "exact_match": true,
+              "eff_bits": 3.302,
+              "pred": "VALUE: 27754\nVARS: ALPHA_V0, ALPHA_V1, ALPHA_V2, ALPHA_V3, ALPHA_V4"
+            }
+          }
+        },
+        {
+          "prompt_id": "vt_32768_1",
+          "ctx_tokens": 32676,
+          "gold": {
+            "value": "87867",
+            "chain": [
+              "BETA_V0",
+              "BETA_V1",
+              "BETA_V2",
+              "BETA_V3",
+              "BETA_V4"
+            ]
+          },
+          "results": {
+            "bf16_oracle": {
+              "value_exact": true,
+              "var_recall": 1.0,
+              "exact_match": true,
+              "eff_bits": 16.0,
+              "pred": "VALUE: 87867\nVARS: BETA_V0, BETA_V1, BETA_V2, BETA_V3, BETA_V4"
+            },
+            "fp8_e4m3": {
+              "value_exact": true,
+              "var_recall": 1.0,
+              "exact_match": true,
+              "eff_bits": 8.062,
+              "pred": "VALUE: 87867\nVARS: BETA_V0, BETA_V1, BETA_V2, BETA_V3, BETA_V4"
+            },
+            "2b_kivi": {
+              "value_exact": true,
+              "var_recall": 1.0,
+              "exact_match": true,
+              "eff_bits": 2.306,
+              "pred": "VALUE: 87867\nVARS: BETA_V0, BETA_V1, BETA_V2, BETA_V3, BETA_V4"
+            },
+            "2b_cdkv_v3_a085": {
+              "value_exact": true,
+              "var_recall": 1.0,
+              "exact_match": true,
+              "eff_bits": 3.302,
+              "pred": "VALUE: 87867\nVARS: BETA_V0, BETA_V1, BETA_V2, BETA_V3, BETA_V4"
+            },
+            "2b_cdkv_v3_p99": {
+              "value_exact": true,
+              "var_recall": 1.0,
+              "exact_match": true,
+              "eff_bits": 3.302,
+              "pred": "VALUE: 87867\nVARS: BETA_V0, BETA_V1, BETA_V2, BETA_V3, BETA_V4"
+            }
+          }
+        },
+        {
+          "prompt_id": "vt_32768_2",
+          "ctx_tokens": 32674,
+          "gold": {
+            "value": "41157",
+            "chain": [
+              "GAMMA_V0",
+              "GAMMA_V1",
+              "GAMMA_V2",
+              "GAMMA_V3",
+              "GAMMA_V4"
+            ]
+          },
+          "results": {
+            "bf16_oracle": {
+              "value_exact": true,
+              "var_recall": 1.0,
+              "exact_match": true,
+              "eff_bits": 16.0,
+              "pred": "VALUE: 41157\nVARS: GAMMA_V0, GAMMA_V1, GAMMA_V2, GAMMA_V3, GAMMA_V4"
+            },
+            "fp8_e4m3": {
+              "value_exact": true,
+              "var_recall": 1.0,
+              "exact_match": true,
+              "eff_bits": 8.062,
+              "pred": "VALUE: 41157\nVARS: GAMMA_V0, GAMMA_V1, GAMMA_V2, GAMMA_V3, GAMMA_V4"
+            },
+            "2b_kivi": {
+              "value_exact": true,
+              "var_recall": 1.0,
+              "exact_match": true,
+              "eff_bits": 2.306,
+              "pred": "VALUE: 41157\nVARS: GAMMA_V0, GAMMA_V1, GAMMA_V2, GAMMA_V3, GAMMA_V4"
+            },
+            "2b_cdkv_v3_a085": {
+              "value_exact": true,
+              "var_recall": 1.0,
+              "exact_match": true,
+              "eff_bits": 3.302,
+              "pred": "VALUE: 41157\nVARS: GAMMA_V0, GAMMA_V1, GAMMA_V2, GAMMA_V3, GAMMA_V4"
+            },
+            "2b_cdkv_v3_p99": {
+              "value_exact": true,
+              "var_recall": 1.0,
+              "exact_match": true,
+              "eff_bits": 3.302,
+              "pred": "VALUE: 41157\nVARS: GAMMA_V0, GAMMA_V1, GAMMA_V2, GAMMA_V3, GAMMA_V4"
+            }
+          }
+        }
+      ],
+      "agg_qa": [
+        {
+          "prompt_id": "aggqa_32768_0",
+          "ctx_tokens": 32635,
+          "gold": {
+            "count": 3,
+            "sum": 174,
+            "top_station": "ST-103"
+          },
+          "results": {
+            "bf16_oracle": {
+              "count_ok": false,
+              "sum_ok": false,
+              "top_ok": false,
+              "sub_score": 0.0,
+              "exact_match": false,
+              "eff_bits": 16.0,
+              "pred": "COUNT: 4\nSUM: 195\nTOP_STATION: ST-106"
+            },
+            "fp8_e4m3": {
+              "count_ok": false,
+              "sum_ok": false,
+              "top_ok": false,
+              "sub_score": 0.0,
+              "exact_match": false,
+              "eff_bits": 8.062,
+              "pred": "COUNT: 4\nSUM: 265\nTOP_STATION: ST-106"
+            },
+            "2b_kivi": {
+              "count_ok": false,
+              "sum_ok": false,
+              "top_ok": false,
+              "sub_score": 0.0,
+              "exact_match": false,
+              "eff_bits": 2.306,
+              "pred": "COUNT: 4\nSUM: 259\nTOP_STATION: ST-102"
+            },
+            "2b_cdkv_v3_a085": {
+              "count_ok": false,
+              "sum_ok": false,
+              "top_ok": true,
+              "sub_score": 0.3333,
+              "exact_match": false,
+              "eff_bits": 3.302,
+              "pred": "COUNT: 4\nSUM: 285\nTOP_STATION: ST-103"
+            },
+            "2b_cdkv_v3_p99": {
+              "count_ok": true,
+              "sum_ok": false,
+              "top_ok": true,
+              "sub_score": 0.6667,
+              "exact_match": false,
+              "eff_bits": 3.302,
+              "pred": "COUNT: 3\nSUM: 194\nTOP_STATION: ST-103"
+            }
+          }
+        },
+        {
+          "prompt_id": "aggqa_32768_1",
+          "ctx_tokens": 32635,
+          "gold": {
+            "count": 4,
+            "sum": 252,
+            "top_station": "ST-202"
+          },
+          "results": {
+            "bf16_oracle": {
+              "count_ok": true,
+              "sum_ok": true,
+              "top_ok": false,
+              "sub_score": 0.6667,
+              "exact_match": false,
+              "eff_bits": 16.0,
+              "pred": "COUNT: 4\nSUM: 252\nTOP_STATION: ST-204"
+            },
+            "fp8_e4m3": {
+              "count_ok": true,
+              "sum_ok": true,
+              "top_ok": false,
+              "sub_score": 0.6667,
+              "exact_match": false,
+              "eff_bits": 8.062,
+              "pred": "COUNT: 4\nSUM: 252\nTOP_STATION: ST-204"
+            },
+            "2b_kivi": {
+              "count_ok": true,
+              "sum_ok": false,
+              "top_ok": false,
+              "sub_score": 0.3333,
+              "exact_match": false,
+              "eff_bits": 2.306,
+              "pred": "COUNT: 4\nSUM: 210\nTOP_STATION: ST-204"
+            },
+            "2b_cdkv_v3_a085": {
+              "count_ok": true,
+              "sum_ok": true,
+              "top_ok": false,
+              "sub_score": 0.6667,
+              "exact_match": false,
+              "eff_bits": 3.302,
+              "pred": "COUNT: 4\nSUM: 252\nTOP_STATION: ST-204"
+            },
+            "2b_cdkv_v3_p99": {
+              "count_ok": true,
+              "sum_ok": true,
+              "top_ok": false,
+              "sub_score": 0.6667,
+              "exact_match": false,
+              "eff_bits": 3.302,
+              "pred": "COUNT: 4\nSUM: 252\nTOP_STATION: ST-204"
+            }
+          }
+        },
+        {
+          "prompt_id": "aggqa_32768_2",
+          "ctx_tokens": 32635,
+          "gold": {
+            "count": 3,
+            "sum": 196,
+            "top_station": "ST-306"
+          },
+          "results": {
+            "bf16_oracle": {
+              "count_ok": false,
+              "sum_ok": false,
+              "top_ok": true,
+              "sub_score": 0.3333,
+              "exact_match": false,
+              "eff_bits": 16.0,
+              "pred": "COUNT: 4\nSUM: 266\nTOP_STATION: ST-306"
+            },
+            "fp8_e4m3": {
+              "count_ok": false,
+              "sum_ok": false,
+              "top_ok": true,
+              "sub_score": 0.3333,
+              "exact_match": false,
+              "eff_bits": 8.062,
+              "pred": "COUNT: 4\nSUM: 265\nTOP_STATION: ST-306"
+            },
+            "2b_kivi": {
+              "count_ok": false,
+              "sum_ok": false,
+              "top_ok": true,
+              "sub_score": 0.3333,
+              "exact_match": false,
+              "eff_bits": 2.306,
+              "pred": "COUNT: 4\nSUM: 265\nTOP_STATION: ST-306"
+            },
+            "2b_cdkv_v3_a085": {
+              "count_ok": false,
+              "sum_ok": false,
+              "top_ok": true,
+              "sub_score": 0.3333,
+              "exact_match": false,
+              "eff_bits": 3.302,
+              "pred": "COUNT: 4\nSUM: 225\nTOP_STATION: ST-306"
+            },
+            "2b_cdkv_v3_p99": {
+              "count_ok": false,
+              "sum_ok": false,
+              "top_ok": true,
+              "sub_score": 0.3333,
+              "exact_match": false,
+              "eff_bits": 3.302,
+              "pred": "COUNT: 4\nSUM: 245\nTOP_STATION: ST-306"
+            }
+          }
+        }
+      ],
+      "open_gen_diff": [
+        {
+          "prompt_id": "opencode_32768",
+          "subtype": "code",
+          "ctx_tokens": 32655,
+          "results": {
+            "bf16_oracle": {
+              "passed": false,
+              "detail": "Traceback (most recent call last):\n  File \"/tmp/tmpsj1kwnrv.py\", line 79, in <module>\n    assert got == exp, f\"Case {idx} mismatch: got={got} vs exp={exp}\"\n           ^^^^^^^^^^\nAssertionError: Case 0 mismatch: got=None vs exp={'subtotal': ",
+              "n_gen_tokens": 512,
+              "eff_bits": 16.0,
+              "output_text": "```python\nfrom typing import Any, Dict, List\n\n\ndef _validate_item(item: Any) -> bool:\n    \"\"\"Return True if *item* is a well-formed, non-negative-qty/price entry.\"\"\"\n    if not isinstance(item, dict):\n        return False\n    required = {\"sku\", \"qty\", \"unit_price\", \"exempt\"}\n    if not required.issubset(item.keys()):\n        return False\n    if not isinstance(item[\"qty\"], int) or not isinstance(item[\"unit_price\"], (int, float)):\n        return False\n    if not isinstance(item[\"exempt\"], bool):\n        return False\n    return True\n\n\ndef compute_invoice_totals(items: List[Dict[str, Any]]) -> Dict[str, float]:\n    \"\"\"Calculate invoice totals with bulk discount and tax rules.\n\n    Steps\n    -----\n    1. Skip items with ``qty <= 0`` or ``unit_price < 0``.\n    2. ``subtotal`` = sum of ``qty * unit_price`` for all valid items.\n    3. If ``subtotal >= 300``, apply a 15 % discount to non-exempt line\n       totals only; otherwise discount is 0.\n    4. Apply 12 % tax to the post-discount total of non-exempt items\n       (exempt items carry zero tax).\n    5. Cap the grand total at 750.0.\n    \"\"\"\n    subtotal = 0.0\n    non_exempt_total = 0.0\n    exempt_total = 0.0\n\n    for item in items:\n        if not _validate_item(item):\n            continue\n        if item[\"qty\"] <= 0 or item[\"unit_price\"] < 0:\n            continue\n        line_total = item[\"qty\"] * item[\"unit_price\"]\n        subtotal += line_total\n        if item[\"exempt\"]:\n            exempt_total += line_total\n        else:\n            non_exempt_total += line_total\n\n    # --- Bulk discount (Clause B) ---\n    discount = 0.0\n    if subtotal >= 300:\n        discount = non_exempt_total * 0.15\n\n    non_exempt_after_discount = non_exempt_total - discount\n\n    # --- Tax (Clause C) ---\n    tax = non_exempt_after_discount * 0.12\n\n    # ---",
+              "diff_vs_bf16": {
+                "ref_len": 512,
+                "cand_len": 512,
+                "exact_token_match_rate": 1.0,
+                "first_divergence_idx": -1,
+                "sequence_similarity": 1.0,
+                "identical": true
+              },
+              "diff_vs_fp8": {
+                "ref_len": 512,
+                "cand_len": 512,
+                "exact_token_match_rate": 0.0488,
+                "first_divergence_idx": 21,
+                "sequence_similarity": 0.3926,
+                "identical": false
+              }
+            },
+            "fp8_e4m3": {
+              "passed": false,
+              "detail": "File \"/tmp/tmp66cdzrox.py\", line 44\n    exempt_total = sum(\n                      ^\nSyntaxError: '(' was never closed",
+              "n_gen_tokens": 512,
+              "eff_bits": 8.062,
+              "output_text": "```python\nfrom typing import Any, Dict, List\n\n\ndef _validate_item(item: Any) -> Dict[str, Any]:\n    \"\"\"Ensure item has the required keys and correct types.\"\"\"\n    if not isinstance(item, dict):\n        raise TypeError(f\"Item must be a dict, got {type(item).__name__}\")\n    required = {\"sku\": str, \"qty\": int, \"unit_price\": (int, float), \"exempt\": bool}\n    for key, expected in required.items():\n        if key not in item:\n            raise KeyError(f\"Missing required key: '{key}'\")\n        if not isinstance(item[key], expected):\n            raise TypeError(\n                f\"Key '{key}' expected {expected}, got {type(item[key]).__name__}\"\n            )\n    return item\n\n\ndef compute_invoice_totals(items: List[Dict[str, Any]]) -> Dict[str, float]:\n    \"\"\"Compute invoice totals with bulk discount and tax rules.\n\n    Filters out items with qty <= 0 or unit_price < 0, then applies a\n    15% discount on non-exempt line totals when subtotal >= 300,\n    followed by 12% tax on post-discount non-exempt items only.\n    Grand total is capped at 750.0.\n    \"\"\"\n    # --- SPEC A: filter & subtotal ---\n    valid = [\n        _validate_item(it) for it in items\n        if it.get(\"qty\", 0) > 0 and it.get(\"unit_price\", 0) >= 0\n    ]\n    subtotal = sum(it[\"qty\"] * it[\"unit_price\"] for it in valid)\n\n    # --- SPEC B: bulk discount on non-exempt items ---\n    non_exempt_total = sum(\n        it[\"qty\"] * it[\"unit_price\"] for it in valid if not it[\"exempt\"]\n    )\n    discount = round(non_exempt_total * 0.15, 2) if subtotal >= 300 else 0.0\n\n    # --- SPEC C: 12% tax on post-discount non-exempt total ---\n    post_discount_non_exempt = max(non_exempt_total - discount, 0.0)\n    tax = round(post_discount_non_exempt * 0.12, 2)\n\n    exempt_total = sum(\n        it[\"qty\"] *",
+              "diff_vs_bf16": {
+                "ref_len": 512,
+                "cand_len": 512,
+                "exact_token_match_rate": 0.0488,
+                "first_divergence_idx": 21,
+                "sequence_similarity": 0.3809,
+                "identical": false
+              },
+              "diff_vs_fp8": {
+                "ref_len": 512,
+                "cand_len": 512,
+                "exact_token_match_rate": 1.0,
+                "first_divergence_idx": -1,
+                "sequence_similarity": 1.0,
+                "identical": true
+              }
+            },
+            "2b_kivi": {
+              "passed": false,
+              "detail": "Traceback (most recent call last):\n  File \"/tmp/tmpiyxjg6t0.py\", line 70, in <module>\n    assert got == exp, f\"Case {idx} mismatch: got={got} vs exp={exp}\"\n           ^^^^^^^^^^\nAssertionError: Case 0 mismatch: got=None vs exp={'subtotal': ",
+              "n_gen_tokens": 512,
+              "eff_bits": 2.306,
+              "output_text": "```python\ndef compute_invoice_totals(items: list[dict]) -> dict:\n    \"\"\"\n    Compute invoice totals from a list of items.\n\n    Each item is a dict with keys: \"sku\" (str), \"qty\" (int),\n    \"unit_price\" (float), \"exempt\" (bool).\n\n    Rules:\n      - Items with qty <= 0 or unit_price < 0 are ignored.\n      - subtotal = sum(qty * unit_price) for all valid items.\n      - If subtotal >= 300, apply a 15% discount to non-exempt line totals only.\n      - 12% tax is applied to the post-discount total of non-exempt items only.\n      - Grand total is capped at 750.0.\n\n    Returns a dict with keys: subtotal, discount, tax, total (all rounded to 2 dp).\n    \"\"\"\n\n    def _validate_item(item: dict) -> bool:\n        \"\"\"Return True if the item has valid, positive qty and non-negative unit_price.\"\"\"\n        if not isinstance(item, dict):\n            return False\n        required = {\"sku\", \"qty\", \"unit_price\", \"exempt\"}\n        if not required.issubset(item.keys()):\n            return False\n        if not isinstance(item[\"qty\"], (int, float)):\n            return False\n        if not isinstance(item[\"unit_price\"], (int, float)):\n            return False\n        if item[\"qty\"] <= 0 or item[\"unit_price\"] < 0:\n            return False\n        return True\n\n    # Filter valid items and compute line totals\n    valid_items = [item for item in items if _validate_item(item)]\n\n    subtotal = sum(item[\"qty\"] * item[\"unit_price\"] for item in valid_items)\n\n    # Split into exempt and non-exempt line totals\n    non_exempt_total = sum(\n        item[\"qty\"] * item[\"unit_price\"] for item in valid_items if not item[\"exempt\"]\n    )\n    exempt_total = sum(\n        item[\"qty\"] * item[\"unit_price\"] for item in valid_items if item[\"exempt\"]\n    )\n\n    # Bulk discount: 15% on non-exempt line totals only if subtotal >= 300\n    if subtotal >= 300:\n        discount = 0.15",
+              "diff_vs_bf16": {
+                "ref_len": 512,
+                "cand_len": 512,
+                "exact_token_match_rate": 0.0156,
+                "first_divergence_idx": 3,
+                "sequence_similarity": 0.3125,
+                "identical": false
+              },
+              "diff_vs_fp8": {
+                "ref_len": 512,
+                "cand_len": 512,
+                "exact_token_match_rate": 0.0215,
+                "first_divergence_idx": 3,
+                "sequence_similarity": 0.2969,
+                "identical": false
+              }
+            },
+            "2b_cdkv_v3_a085": {
+              "passed": true,
+              "detail": "ALL_CODE_TESTS_PASSED",
+              "n_gen_tokens": 427,
+              "eff_bits": 3.302,
+              "output_text": "```python\nfrom typing import Any, Dict, List\n\n\ndef _is_valid_item(item: Dict[str, Any]) -> bool:\n    \"\"\"Return True if the item has a positive qty and non-negative unit_price.\"\"\"\n    return item.get(\"qty\", 0) > 0 and item.get(\"unit_price\", 0) >= 0\n\n\ndef compute_invoice_totals(items: List[Dict[str, Any]]) -> Dict[str, float]:\n    \"\"\"\n    Compute invoice totals from a list of line items.\n\n    Rules:\n      - Skip items with qty <= 0 or unit_price < 0.\n      - subtotal = sum(qty * unit_price) for all valid items.\n      - If subtotal >= 300, apply 15% discount to non-exempt line totals only.\n      - Apply 12% tax to the post-discount total of non-exempt items only.\n      - Cap grand total at 750.0.\n    \"\"\"\n    valid = [it for it in items if _is_valid_item(it)]\n\n    subtotal = sum(it[\"qty\"] * it[\"unit_price\"] for it in valid)\n\n    non_exempt_total = sum(\n        it[\"qty\"] * it[\"unit_price\"] for it in valid if not it[\"exempt\"]\n    )\n\n    discount = round(non_exempt_total * 0.15, 2) if subtotal >= 300 else 0.0\n\n    post_discount_non_exempt = non_exempt_total - discount\n    tax = round(post_discount_non_exempt * 0.12, 2)\n\n    total = round(subtotal - discount + tax, 2)\n    total = min(total, 750.0)\n\n    return {\n        \"subtotal\": round(subtotal, 2),\n        \"discount\": round(discount, 2),\n        \"tax\": round(tax, 2),\n        \"total\": round(total, 2),\n    }\n```",
+              "diff_vs_bf16": {
+                "ref_len": 512,
+                "cand_len": 427,
+                "exact_token_match_rate": 0.0469,
+                "first_divergence_idx": 14,
+                "sequence_similarity": 0.4281,
+                "identical": false
+              },
+              "diff_vs_fp8": {
+                "ref_len": 512,
+                "cand_len": 427,
+                "exact_token_match_rate": 0.0371,
+                "first_divergence_idx": 14,
+                "sequence_similarity": 0.5005,
+                "identical": false
+              }
+            },
+            "2b_cdkv_v3_p99": {
+              "passed": false,
+              "detail": "Traceback (most recent call last):\n  File \"/tmp/tmpnsxc0g4d.py\", line 66, in <module>\n    assert got == exp, f\"Case {idx} mismatch: got={got} vs exp={exp}\"\n           ^^^^^^^^^^\nAssertionError: Case 0 mismatch: got=None vs exp={'subtotal': ",
+              "n_gen_tokens": 512,
+              "eff_bits": 3.302,
+              "output_text": "```python\nfrom typing import Any, Dict, List\n\n\ndef _validate_item(item: Any) -> bool:\n    \"\"\"Return True if item is a well-formed dict with required keys.\"\"\"\n    if not isinstance(item, dict):\n        return False\n    required = {\"sku\", \"qty\", \"unit_price\", \"exempt\"}\n    if not required.issubset(item.keys()):\n        return False\n    return (\n        isinstance(item[\"sku\"], str)\n        and isinstance(item[\"qty\"], (int, float))\n        and isinstance(item[\"unit_price\"], (int, float))\n        and isinstance(item[\"exempt\"], bool)\n    )\n\n\ndef compute_invoice_totals(items: List[Dict[str, Any]]) -> Dict[str, float]:\n    \"\"\"Compute invoice totals with bulk discount and tax rules.\n\n    [A] Skip items with qty <= 0 or unit_price < 0; subtotal = sum(qty * unit_price).\n    [B] If subtotal >= 300, apply 15% discount to non-exempt line totals only.\n    [C] Apply 12% tax to post-discount non-exempt totals; cap grand total at 750.\n    \"\"\"\n    valid = [i for i in items if _validate_item(i) and i[\"qty\"] > 0 and i[\"unit_price\"] >= 0]\n\n    subtotal = sum(i[\"qty\"] * i[\"unit_price\"] for i in valid)\n\n    # [B] Bulk discount on non-exempt items only\n    if subtotal >= 300:\n        non_exempt_total = sum(i[\"qty\"] * i[\"unit_price\"] for i in valid if not i[\"exempt\"])\n        discount = round(non_exempt_total * 0.15, 2)\n    else:\n        discount = 0.0\n\n    # [C] Tax on post-discount non-exempt total\n    non_exempt_total = sum(i[\"qty\"] * i[\"unit_price\"] for i in valid if not i[\"exempt\"])\n    post_discount_non_exempt = non_exempt_total - discount\n    tax = round(post_discount_non_exempt * 0.12, 2)\n\n    exempt_total = sum(i[\"qty\"] * i[\"unit_price\"] for i in valid if i[\"exempt\"])\n    total = post_discount_non_exempt + exempt_total + tax\n    total",
+              "diff_vs_bf16": {
+                "ref_len": 512,
+                "cand_len": 512,
+                "exact_token_match_rate": 0.1328,
+                "first_divergence_idx": 29,
+                "sequence_similarity": 0.5586,
+                "identical": false
+              },
+              "diff_vs_fp8": {
+                "ref_len": 512,
+                "cand_len": 512,
+                "exact_token_match_rate": 0.0996,
+                "first_divergence_idx": 21,
+                "sequence_similarity": 0.5449,
+                "identical": false
+              }
+            }
+          }
+        },
+        {
+          "prompt_id": "openreason_32768",
+          "subtype": "reasoning",
+          "ctx_tokens": 32647,
+          "results": {
+            "bf16_oracle": {
+              "passed": true,
+              "got": 1164,
+              "gold": 1164,
+              "n_gen_tokens": 211,
+              "eff_bits": 16.0,
+              "output_text": "m=6, v0=20 \u2192 KE0 = 0.5*6*400 = 1200 J. W_drag = 3*12 = 36 J. KE_final = 1164 J.**Given:** m = 6 kg, v\u2080 = 20 m/s, d = 12 m, F_drag = 3 N\n\n**1) Initial kinetic energy**\n\nKE\u2080 = \u00bdmv\u2080\u00b2 = \u00bd(6)(20)\u00b2 = \u00bd(6)(400) = **1200 J**\n\n**2) Energy dissipated by drag**\n\nW_drag = F_drag \u00b7 d = (3 N)(12 m) = **36 J**\n\n**3) Final kinetic energy**\n\nKE_final = KE\u2080 \u2212 W_drag = 1200 \u2212 36 = **1164 J**\n\nFINAL_KE: 1164",
+              "diff_vs_bf16": {
+                "ref_len": 211,
+                "cand_len": 211,
+                "exact_token_match_rate": 1.0,
+                "first_divergence_idx": -1,
+                "sequence_similarity": 1.0,
+                "identical": true
+              },
+              "diff_vs_fp8": {
+                "ref_len": 211,
+                "cand_len": 211,
+                "exact_token_match_rate": 1.0,
+                "first_divergence_idx": -1,
+                "sequence_similarity": 1.0,
+                "identical": true
+              }
+            },
+            "fp8_e4m3": {
+              "passed": true,
+              "got": 1164,
+              "gold": 1164,
+              "n_gen_tokens": 211,
+              "eff_bits": 8.062,
+              "output_text": "m=6, v0=20 \u2192 KE0 = 0.5*6*400 = 1200 J. W_drag = 3*12 = 36 J. KE_final = 1164 J.**Given:** m = 6 kg, v\u2080 = 20 m/s, d = 12 m, F_drag = 3 N\n\n**1) Initial kinetic energy**\n\nKE\u2080 = \u00bdmv\u2080\u00b2 = \u00bd(6)(20)\u00b2 = \u00bd(6)(400) = **1200 J**\n\n**2) Energy dissipated by drag**\n\nW_drag = F_drag \u00b7 d = (3 N)(12 m) = **36 J**\n\n**3) Final kinetic energy**\n\nKE_final = KE\u2080 \u2212 W_drag = 1200 \u2212 36 = **1164 J**\n\nFINAL_KE: 1164",
+              "diff_vs_bf16": {
+                "ref_len": 211,
+                "cand_len": 211,
+                "exact_token_match_rate": 1.0,
+                "first_divergence_idx": -1,
+                "sequence_similarity": 1.0,
+                "identical": true
+              },
+              "diff_vs_fp8": {
+                "ref_len": 211,
+                "cand_len": 211,
+                "exact_token_match_rate": 1.0,
+                "first_divergence_idx": -1,
+                "sequence_similarity": 1.0,
+                "identical": true
+              }
+            },
+            "2b_kivi": {
+              "passed": true,
+              "got": 1164,
+              "gold": 1164,
+              "n_gen_tokens": 211,
+              "eff_bits": 2.306,
+              "output_text": "m=6, v0=20 \u2192 KE0 = 0.5*6*400 = 1200 J. W_drag = 3*12 = 36 J. KE_final = 1164 J.**Given:** m = 6 kg, v\u2080 = 20 m/s, d = 12 m, F_drag = 3 N\n\n**1) Initial kinetic energy**\nKE\u2080 = \u00bdmv\u2080\u00b2 = \u00bd(6)(20)\u00b2 = \u00bd(6)(400) = **1200 J**\n\n**2) Energy dissipated by drag**\nW_drag = F_drag \u00b7 d = (3 N)(12 m) = **36 J**\n\n**3) Final kinetic energy**\nKE_final = KE\u2080 \u2212 W_drag = 1200 \u2212 36 = **1164 J**\n\nFINAL_KE: 1164",
+              "diff_vs_bf16": {
+                "ref_len": 211,
+                "cand_len": 211,
+                "exact_token_match_rate": 0.9858,
+                "first_divergence_idx": 95,
+                "sequence_similarity": 0.9858,
+                "identical": false
+              },
+              "diff_vs_fp8": {
+                "ref_len": 211,
+                "cand_len": 211,
+                "exact_token_match_rate": 0.9858,
+                "first_divergence_idx": 95,
+                "sequence_similarity": 0.9858,
+                "identical": false
+              }
+            },
+            "2b_cdkv_v3_a085": {
+              "passed": true,
+              "got": 1164,
+              "gold": 1164,
+              "n_gen_tokens": 220,
+              "eff_bits": 3.302,
+              "output_text": "m=6, v0=20, d=12, F=3.\n\nKE0 = 0.5*6*400 = 1200 J\nW_drag = 3*12 = 36 J\nKE_final = 1164 J**Given:** m = 6 kg, v\u2080 = 20 m/s, d = 12 m, F_drag = 3 N\n\n**1) Initial kinetic energy**\n\nKE\u2080 = \u00bdmv\u2080\u00b2 = \u00bd(6)(20)\u00b2 = \u00bd(6)(400) = **1200 J**\n\n**2) Energy dissipated by drag**\n\nW_drag = F_drag \u00b7 d = (3 N)(12 m) = **36 J**\n\n**3) Final kinetic energy**\n\nKE_final = KE\u2080 \u2212 W_drag = 1200 \u2212 36 = **1164 J**\n\nFINAL_KE: 1164",
+              "diff_vs_bf16": {
+                "ref_len": 211,
+                "cand_len": 220,
+                "exact_token_match_rate": 0.0818,
+                "first_divergence_idx": 9,
+                "sequence_similarity": 0.9466,
+                "identical": false
+              },
+              "diff_vs_fp8": {
+                "ref_len": 211,
+                "cand_len": 220,
+                "exact_token_match_rate": 0.0818,
+                "first_divergence_idx": 9,
+                "sequence_similarity": 0.9466,
+                "identical": false
+              }
+            },
+            "2b_cdkv_v3_p99": {
+              "passed": true,
+              "got": 1164,
+              "gold": 1164,
+              "n_gen_tokens": 211,
+              "eff_bits": 3.302,
+              "output_text": "m=6, v0=20 \u2192 KE0 = 0.5*6*400 = 1200 J. W_drag = 3*12 = 36 J. KE_final = 1164 J.**Given:** m = 6 kg, v\u2080 = 20 m/s, d = 12 m, F_drag = 3 N\n\n**1) Initial kinetic energy**\nKE\u2080 = \u00bdmv\u2080\u00b2 = \u00bd(6)(20)\u00b2 = \u00bd(6)(400) = **1200 J**\n\n**2) Energy dissipated by drag**\nW_drag = F_drag \u00b7 d = (3 N)(12 m) = **36 J**\n\n**3) Final kinetic energy**\nKE_final = KE\u2080 \u2212 W_drag = 1200 \u2212 36 = **1164 J**\n\nFINAL_KE: 1164",
+              "diff_vs_bf16": {
+                "ref_len": 211,
+                "cand_len": 211,
+                "exact_token_match_rate": 0.9858,
+                "first_divergence_idx": 95,
+                "sequence_similarity": 0.9858,
+                "identical": false
+              },
+              "diff_vs_fp8": {
+                "ref_len": 211,
+                "cand_len": 211,
+                "exact_token_match_rate": 0.9858,
+                "first_divergence_idx": 95,
+                "sequence_similarity": 0.9858,
+                "identical": false
+              }
+            }
+          }
+        }
+      ],
+      "complete": true
+    },
+    "ctx_65536": {
+      "mk_niah": [
+        {
+          "prompt_id": "mkniah_65536_0",
+          "ctx_tokens": 65479,
+          "gold": {
+            "ORION": "153576",
+            "VEGA": "385454",
+            "LYRA": "759882",
+            "CYGNUS": "592632"
+          },
+          "results": {
+            "bf16_oracle": {
+              "exact_match": true,
+              "recall": 1.0,
+              "hits": 4,
+              "total": 4,
+              "per_needle": {
+                "ORION": true,
+                "VEGA": true,
+                "LYRA": true,
+                "CYGNUS": true
+              },
+              "eff_bits": 16.0,
+              "pred": "ORION: 153576\nVEGA: 385454\nLYRA: 759882\nCYGNUS: 592632"
+            },
+            "fp8_e4m3": {
+              "exact_match": true,
+              "recall": 1.0,
+              "hits": 4,
+              "total": 4,
+              "per_needle": {
+                "ORION": true,
+                "VEGA": true,
+                "LYRA": true,
+                "CYGNUS": true
+              },
+              "eff_bits": 8.062,
+              "pred": "ORION: 153576\nVEGA: 385454\nLYRA: 759882\nCYGNUS: 592632"
+            },
+            "2b_kivi": {
+              "exact_match": true,
+              "recall": 1.0,
+              "hits": 4,
+              "total": 4,
+              "per_needle": {
+                "ORION": true,
+                "VEGA": true,
+                "LYRA": true,
+                "CYGNUS": true
+              },
+              "eff_bits": 2.278,
+              "pred": "ORION: 153576\nVEGA: 385454\nLYRA: 759882\nCYGNUS: 592632"
+            },
+            "2b_cdkv_v3_a085": {
+              "exact_match": true,
+              "recall": 1.0,
+              "hits": 4,
+              "total": 4,
+              "per_needle": {
+                "ORION": true,
+                "VEGA": true,
+                "LYRA": true,
+                "CYGNUS": true
+              },
+              "eff_bits": 3.276,
+              "pred": "ORION: 153576\nVEGA: 385454\nLYRA: 759882\nCYGNUS: 592632"
+            },
+            "2b_cdkv_v3_p99": {
+              "exact_match": true,
+              "recall": 1.0,
+              "hits": 4,
+              "total": 4,
+              "per_needle": {
+                "ORION": true,
+                "VEGA": true,
+                "LYRA": true,
+                "CYGNUS": true
+              },
+              "eff_bits": 3.276,
+              "pred": "ORION: 153576\nVEGA: 385454\nLYRA: 759882\nCYGNUS: 592632"
+            }
+          }
+        },
+        {
+          "prompt_id": "mkniah_65536_1",
+          "ctx_tokens": 65479,
+          "gold": {
+            "DRACO": "989696",
+            "HYDRA": "304066",
+            "CETUS": "594601",
+            "AQUILA": "939710"
+          },
+          "results": {
+            "bf16_oracle": {
+              "exact_match": true,
+              "recall": 1.0,
+              "hits": 4,
+              "total": 4,
+              "per_needle": {
+                "DRACO": true,
+                "HYDRA": true,
+                "CETUS": true,
+                "AQUILA": true
+              },
+              "eff_bits": 16.0,
+              "pred": "DRACO: 989696\nHYDRA: 304066\nCETUS: 594601\nAQUILA: 939710"
+            },
+            "fp8_e4m3": {
+              "exact_match": true,
+              "recall": 1.0,
+              "hits": 4,
+              "total": 4,
+              "per_needle": {
+                "DRACO": true,
+                "HYDRA": true,
+                "CETUS": true,
+                "AQUILA": true
+              },
+              "eff_bits": 8.062,
+              "pred": "DRACO: 989696\nHYDRA: 304066\nCETUS: 594601\nAQUILA: 939710"
+            },
+            "2b_kivi": {
+              "exact_match": true,
+              "recall": 1.0,
+              "hits": 4,
+              "total": 4,
+              "per_needle": {
+                "DRACO": true,
+                "HYDRA": true,
+                "CETUS": true,
+                "AQUILA": true
+              },
+              "eff_bits": 2.278,
+              "pred": "DRACO: 989696\nHYDRA: 304066\nCETUS: 594601\nAQUILA: 939710"
+            },
+            "2b_cdkv_v3_a085": {
+              "exact_match": true,
+              "recall": 1.0,
+              "hits": 4,
+              "total": 4,
+              "per_needle": {
+                "DRACO": true,
+                "HYDRA": true,
+                "CETUS": true,
+                "AQUILA": true
+              },
+              "eff_bits": 3.276,
+              "pred": "DRACO: 989696\nHYDRA: 304066\nCETUS: 594601\nAQUILA: 939710"
+            },
+            "2b_cdkv_v3_p99": {
+              "exact_match": true,
+              "recall": 1.0,
+              "hits": 4,
+              "total": 4,
+              "per_needle": {
+                "DRACO": true,
+                "HYDRA": true,
+                "CETUS": true,
+                "AQUILA": true
+              },
+              "eff_bits": 3.276,
+              "pred": "DRACO: 989696\nHYDRA: 304066\nCETUS: 594601\nAQUILA: 939710"
+            }
+          }
+        },
+        {
+          "prompt_id": "mkniah_65536_2",
+          "ctx_tokens": 65475,
+          "gold": {
+            "PERSEUS": "156187",
+            "PHOENIX": "949323",
+            "TAURUS": "268181",
+            "CORVUS": "641056"
+          },
+          "results": {
+            "bf16_oracle": {
+              "exact_match": true,
+              "recall": 1.0,
+              "hits": 4,
+              "total": 4,
+              "per_needle": {
+                "PERSEUS": true,
+                "PHOENIX": true,
+                "TAURUS": true,
+                "CORVUS": true
+              },
+              "eff_bits": 16.0,
+              "pred": "PERSEUS: 156187\nPHOENIX: 949323\nTAURUS: 268181\nCORVUS: 641056"
+            },
+            "fp8_e4m3": {
+              "exact_match": true,
+              "recall": 1.0,
+              "hits": 4,
+              "total": 4,
+              "per_needle": {
+                "PERSEUS": true,
+                "PHOENIX": true,
+                "TAURUS": true,
+                "CORVUS": true
+              },
+              "eff_bits": 8.062,
+              "pred": "PERSEUS: 156187\nPHOENIX: 949323\nTAURUS: 268181\nCORVUS: 641056"
+            },
+            "2b_kivi": {
+              "exact_match": true,
+              "recall": 1.0,
+              "hits": 4,
+              "total": 4,
+              "per_needle": {
+                "PERSEUS": true,
+                "PHOENIX": true,
+                "TAURUS": true,
+                "CORVUS": true
+              },
+              "eff_bits": 2.278,
+              "pred": "PERSEUS: 156187\nPHOENIX: 949323\nTAURUS: 268181\nCORVUS: 641056"
+            },
+            "2b_cdkv_v3_a085": {
+              "exact_match": true,
+              "recall": 1.0,
+              "hits": 4,
+              "total": 4,
+              "per_needle": {
+                "PERSEUS": true,
+                "PHOENIX": true,
+                "TAURUS": true,
+                "CORVUS": true
+              },
+              "eff_bits": 3.276,
+              "pred": "PERSEUS: 156187\nPHOENIX: 949323\nTAURUS: 268181\nCORVUS: 641056"
+            },
+            "2b_cdkv_v3_p99": {
+              "exact_match": true,
+              "recall": 1.0,
+              "hits": 4,
+              "total": 4,
+              "per_needle": {
+                "PERSEUS": true,
+                "PHOENIX": true,
+                "TAURUS": true,
+                "CORVUS": true
+              },
+              "eff_bits": 3.276,
+              "pred": "PERSEUS: 156187\nPHOENIX: 949323\nTAURUS: 268181\nCORVUS: 641056"
+            }
+          }
+        }
+      ],
+      "variable_tracking": [
+        {
+          "prompt_id": "vt_65536_0",
+          "ctx_tokens": 65444,
+          "gold": {
+            "value": "21377",
+            "chain": [
+              "ALPHA_V0",
+              "ALPHA_V1",
+              "ALPHA_V2",
+              "ALPHA_V3",
+              "ALPHA_V4"
+            ]
+          },
+          "results": {
+            "bf16_oracle": {
+              "value_exact": true,
+              "var_recall": 1.0,
+              "exact_match": true,
+              "eff_bits": 16.0,
+              "pred": "VALUE: 21377\nVARS: ALPHA_V0, ALPHA_V1, ALPHA_V2, ALPHA_V3, ALPHA_V4"
+            },
+            "fp8_e4m3": {
+              "value_exact": true,
+              "var_recall": 1.0,
+              "exact_match": true,
+              "eff_bits": 8.062,
+              "pred": "VALUE: 21377\nVARS: ALPHA_V0, ALPHA_V1, ALPHA_V2, ALPHA_V3, ALPHA_V4"
+            },
+            "2b_kivi": {
+              "value_exact": true,
+              "var_recall": 1.0,
+              "exact_match": true,
+              "eff_bits": 2.278,
+              "pred": "VALUE: 21377\nVARS: ALPHA_V0, ALPHA_V1, ALPHA_V2, ALPHA_V3, ALPHA_V4"
+            },
+            "2b_cdkv_v3_a085": {
+              "value_exact": true,
+              "var_recall": 1.0,
+              "exact_match": true,
+              "eff_bits": 3.276,
+              "pred": "VALUE: 21377\nVARS: ALPHA_V0, ALPHA_V1, ALPHA_V2, ALPHA_V3, ALPHA_V4"
+            },
+            "2b_cdkv_v3_p99": {
+              "value_exact": true,
+              "var_recall": 1.0,
+              "exact_match": true,
+              "eff_bits": 3.276,
+              "pred": "VALUE: 21377\nVARS: ALPHA_V0, ALPHA_V1, ALPHA_V2, ALPHA_V3, ALPHA_V4"
+            }
+          }
+        },
+        {
+          "prompt_id": "vt_65536_1",
+          "ctx_tokens": 65444,
+          "gold": {
+            "value": "35321",
+            "chain": [
+              "BETA_V0",
+              "BETA_V1",
+              "BETA_V2",
+              "BETA_V3",
+              "BETA_V4"
+            ]
+          },
+          "results": {
+            "bf16_oracle": {
+              "value_exact": true,
+              "var_recall": 1.0,
+              "exact_match": true,
+              "eff_bits": 16.0,
+              "pred": "VALUE: 35321\nVARS: BETA_V0, BETA_V1, BETA_V2, BETA_V3, BETA_V4"
+            },
+            "fp8_e4m3": {
+              "value_exact": true,
+              "var_recall": 1.0,
+              "exact_match": true,
+              "eff_bits": 8.062,
+              "pred": "VALUE: 35321\nVARS: BETA_V0, BETA_V1, BETA_V2, BETA_V3, BETA_V4"
+            },
+            "2b_kivi": {
+              "value_exact": true,
+              "var_recall": 1.0,
+              "exact_match": true,
+              "eff_bits": 2.278,
+              "pred": "VALUE: 35321\nVARS: BETA_V0, BETA_V1, BETA_V2, BETA_V3, BETA_V4"
+            },
+            "2b_cdkv_v3_a085": {
+              "value_exact": true,
+              "var_recall": 1.0,
+              "exact_match": true,
+              "eff_bits": 3.276,
+              "pred": "VALUE: 35321\nVARS: BETA_V0, BETA_V1, BETA_V2, BETA_V3, BETA_V4"
+            },
+            "2b_cdkv_v3_p99": {
+              "value_exact": true,
+              "var_recall": 1.0,
+              "exact_match": true,
+              "eff_bits": 3.276,
+              "pred": "VALUE: 35321\nVARS: BETA_V0, BETA_V1, BETA_V2, BETA_V3, BETA_V4"
+            }
+          }
+        },
+        {
+          "prompt_id": "vt_65536_2",
+          "ctx_tokens": 65442,
+          "gold": {
+            "value": "70453",
+            "chain": [
+              "GAMMA_V0",
+              "GAMMA_V1",
+              "GAMMA_V2",
+              "GAMMA_V3",
+              "GAMMA_V4"
+            ]
+          },
+          "results": {
+            "bf16_oracle": {
+              "value_exact": true,
+              "var_recall": 1.0,
+              "exact_match": true,
+              "eff_bits": 16.0,
+              "pred": "VALUE: 70453\nVARS: GAMMA_V0, GAMMA_V1, GAMMA_V2, GAMMA_V3, GAMMA_V4"
+            },
+            "fp8_e4m3": {
+              "value_exact": true,
+              "var_recall": 1.0,
+              "exact_match": true,
+              "eff_bits": 8.062,
+              "pred": "VALUE: 70453\nVARS: GAMMA_V0, GAMMA_V1, GAMMA_V2, GAMMA_V3, GAMMA_V4"
+            },
+            "2b_kivi": {
+              "value_exact": true,
+              "var_recall": 1.0,
+              "exact_match": true,
+              "eff_bits": 2.278,
+              "pred": "VALUE: 70453\nVARS: GAMMA_V0, GAMMA_V1, GAMMA_V2, GAMMA_V3, GAMMA_V4"
+            },
+            "2b_cdkv_v3_a085": {
+              "value_exact": true,
+              "var_recall": 1.0,
+              "exact_match": true,
+              "eff_bits": 3.276,
+              "pred": "VALUE: 70453\nVARS: GAMMA_V0, GAMMA_V1, GAMMA_V2, GAMMA_V3, GAMMA_V4"
+            },
+            "2b_cdkv_v3_p99": {
+              "value_exact": true,
+              "var_recall": 1.0,
+              "exact_match": true,
+              "eff_bits": 3.276,
+              "pred": "VALUE: 70453\nVARS: GAMMA_V0, GAMMA_V1, GAMMA_V2, GAMMA_V3, GAMMA_V4"
+            }
+          }
+        }
+      ],
+      "agg_qa": [
+        {
+          "prompt_id": "aggqa_65536_0",
+          "ctx_tokens": 65403,
+          "gold": {
+            "count": 3,
+            "sum": 160,
+            "top_station": "ST-104"
+          },
+          "results": {
+            "bf16_oracle": {
+              "count_ok": true,
+              "sum_ok": true,
+              "top_ok": true,
+              "sub_score": 1.0,
+              "exact_match": true,
+              "eff_bits": 16.0,
+              "pred": "COUNT: 3\nSUM: 160\nTOP_STATION: ST-104"
+            },
+            "fp8_e4m3": {
+              "count_ok": true,
+              "sum_ok": true,
+              "top_ok": true,
+              "sub_score": 1.0,
+              "exact_match": true,
+              "eff_bits": 8.062,
+              "pred": "COUNT: 3\nSUM: 160\nTOP_STATION: ST-104"
+            },
+            "2b_kivi": {
+              "count_ok": true,
+              "sum_ok": true,
+              "top_ok": true,
+              "sub_score": 1.0,
+              "exact_match": true,
+              "eff_bits": 2.278,
+              "pred": "COUNT: 3\nSUM: 160\nTOP_STATION: ST-104"
+            },
+            "2b_cdkv_v3_a085": {
+              "count_ok": true,
+              "sum_ok": true,
+              "top_ok": true,
+              "sub_score": 1.0,
+              "exact_match": true,
+              "eff_bits": 3.276,
+              "pred": "COUNT: 3\nSUM: 160\nTOP_STATION: ST-104"
+            },
+            "2b_cdkv_v3_p99": {
+              "count_ok": true,
+              "sum_ok": true,
+              "top_ok": true,
+              "sub_score": 1.0,
+              "exact_match": true,
+              "eff_bits": 3.276,
+              "pred": "COUNT: 3\nSUM: 160\nTOP_STATION: ST-104"
+            }
+          }
+        },
+        {
+          "prompt_id": "aggqa_65536_1",
+          "ctx_tokens": 65403,
+          "gold": {
+            "count": 4,
+            "sum": 268,
+            "top_station": "ST-206"
+          },
+          "results": {
+            "bf16_oracle": {
+              "count_ok": true,
+              "sum_ok": false,
+              "top_ok": true,
+              "sub_score": 0.6667,
+              "exact_match": false,
+              "eff_bits": 16.0,
+              "pred": "COUNT: 4\nSUM: 233\nTOP_STATION: ST-206"
+            },
+            "fp8_e4m3": {
+              "count_ok": true,
+              "sum_ok": false,
+              "top_ok": true,
+              "sub_score": 0.6667,
+              "exact_match": false,
+              "eff_bits": 8.062,
+              "pred": "COUNT: 4\nSUM: 233\nTOP_STATION: ST-206"
+            },
+            "2b_kivi": {
+              "count_ok": true,
+              "sum_ok": false,
+              "top_ok": false,
+              "sub_score": 0.3333,
+              "exact_match": false,
+              "eff_bits": 2.278,
+              "pred": "COUNT: 4\nSUM: 235\nTOP_STATION: ST-202"
+            },
+            "2b_cdkv_v3_a085": {
+              "count_ok": true,
+              "sum_ok": false,
+              "top_ok": true,
+              "sub_score": 0.6667,
+              "exact_match": false,
+              "eff_bits": 3.276,
+              "pred": "COUNT: 4\nSUM: 230\nTOP_STATION: ST-206"
+            },
+            "2b_cdkv_v3_p99": {
+              "count_ok": true,
+              "sum_ok": false,
+              "top_ok": true,
+              "sub_score": 0.6667,
+              "exact_match": false,
+              "eff_bits": 3.276,
+              "pred": "COUNT: 4\nSUM: 278\nTOP_STATION: ST-206"
+            }
+          }
+        },
+        {
+          "prompt_id": "aggqa_65536_2",
+          "ctx_tokens": 65403,
+          "gold": {
+            "count": 3,
+            "sum": 191,
+            "top_station": "ST-304"
+          },
+          "results": {
+            "bf16_oracle": {
+              "count_ok": false,
+              "sum_ok": false,
+              "top_ok": false,
+              "sub_score": 0.0,
+              "exact_match": false,
+              "eff_bits": 16.0,
+              "pred": "COUNT: 4\nSUM: 223\nTOP_STATION: ST-306"
+            },
+            "fp8_e4m3": {
+              "count_ok": false,
+              "sum_ok": false,
+              "top_ok": false,
+              "sub_score": 0.0,
+              "exact_match": false,
+              "eff_bits": 8.062,
+              "pred": "COUNT: 4\nSUM: 221\nTOP_STATION: ST-306"
+            },
+            "2b_kivi": {
+              "count_ok": false,
+              "sum_ok": false,
+              "top_ok": true,
+              "sub_score": 0.3333,
+              "exact_match": false,
+              "eff_bits": 2.278,
+              "pred": "COUNT: 4\nSUM: 255\nTOP_STATION: ST-304"
+            },
+            "2b_cdkv_v3_a085": {
+              "count_ok": false,
+              "sum_ok": false,
+              "top_ok": false,
+              "sub_score": 0.0,
+              "exact_match": false,
+              "eff_bits": 3.276,
+              "pred": "COUNT: 4\nSUM: 229\nTOP_STATION: ST-306"
+            },
+            "2b_cdkv_v3_p99": {
+              "count_ok": false,
+              "sum_ok": false,
+              "top_ok": true,
+              "sub_score": 0.3333,
+              "exact_match": false,
+              "eff_bits": 3.276,
+              "pred": "COUNT: 4\nSUM: 221\nTOP_STATION: ST-304"
+            }
+          }
+        }
+      ],
+      "open_gen_diff": [
+        {
+          "prompt_id": "opencode_65536",
+          "subtype": "code",
+          "ctx_tokens": 65423,
+          "results": {
+            "bf16_oracle": {
+              "passed": false,
+              "detail": "Traceback (most recent call last):\n  File \"/tmp/tmp5fp55jx7.py\", line 70, in <module>\n    assert got == exp, f\"Case {idx} mismatch: got={got} vs exp={exp}\"\n           ^^^^^^^^^^\nAssertionError: Case 0 mismatch: got=None vs exp={'subtotal': ",
+              "n_gen_tokens": 512,
+              "eff_bits": 16.0,
+              "output_text": "```python\nfrom typing import Any, Dict, List, TypedDict\n\n\nclass InvoiceItem(TypedDict):\n    sku: str\n    qty: int\n    unit_price: float\n    exempt: bool\n\n\ndef _validate_item(item: Any) -> InvoiceItem:\n    \"\"\"Ensure *item* has the required keys with correct types.\"\"\"\n    if not isinstance(item, dict):\n        raise TypeError(f\"Expected dict, got {type(item).__name__}\")\n    for key, expected in [(\"sku\", str), (\"qty\", int),\n                          (\"unit_price\", (int, float)), (\"exempt\", bool)]:\n        if key not in item:\n            raise KeyError(f\"Missing required key: {key!r}\")\n        if not isinstance(item[key], expected):\n            raise TypeError(\n                f\"Key {key!r} should be {expected}, got {type(item[key]).__name__}\"\n            )\n    return InvoiceItem(\n        sku=item[\"sku\"], qty=item[\"qty\"],\n        unit_price=float(item[\"unit_price\"]), exempt=item[\"exempt\"],\n    )\n\n\ndef compute_invoice_totals(items: List[Dict[str, Any]]) -> Dict[str, float]:\n    \"\"\"Compute invoice totals with bulk discount and tax.\n\n    [A] Skip items with qty <= 0 or unit_price < 0; subtotal = \u03a3 qty*unit_price.\n    [B] If subtotal >= 250, apply 20 % discount to non-exempt line totals only.\n    [C] Apply 15 % tax to post-discount non-exempt total; cap grand total at 600.\n    \"\"\"\n    valid = [_validate_item(i) for i in items]\n    valid = [i for i in valid if i[\"qty\"] > 0 and i[\"unit_price\"] >= 0]\n\n    # --- Clause A: subtotal ---\n    subtotal = sum(i[\"qty\"] * i[\"unit_price\"] for i in valid)\n\n    # --- Clause B: bulk discount on non-exempt items ---\n    non_exempt_total = sum(\n        i[\"qty\"] * i[\"unit_price\"] for i in valid if not i[\"exempt\"]\n    )\n    discount = round(non_exempt_total * 0.20, 2) if subtotal >= 250 else 0.0\n\n    # --- Clause C: tax on",
+              "diff_vs_bf16": {
+                "ref_len": 512,
+                "cand_len": 512,
+                "exact_token_match_rate": 1.0,
+                "first_divergence_idx": -1,
+                "sequence_similarity": 1.0,
+                "identical": true
+              },
+              "diff_vs_fp8": {
+                "ref_len": 512,
+                "cand_len": 512,
+                "exact_token_match_rate": 0.0391,
+                "first_divergence_idx": 16,
+                "sequence_similarity": 0.9512,
+                "identical": false
+              }
+            },
+            "fp8_e4m3": {
+              "passed": false,
+              "detail": "Traceback (most recent call last):\n  File \"/tmp/tmpzgaq5y_4.py\", line 70, in <module>\n    assert got == exp, f\"Case {idx} mismatch: got={got} vs exp={exp}\"\n           ^^^^^^^^^^\nAssertionError: Case 0 mismatch: got=None vs exp={'subtotal': ",
+              "n_gen_tokens": 512,
+              "eff_bits": 8.062,
+              "output_text": "```python\nfrom typing import Any, Dict, List, TypedDict\n\n\nclass Item(TypedDict):\n    sku: str\n    qty: int\n    unit_price: float\n    exempt: bool\n\n\ndef _validate_item(item: Any) -> Item:\n    \"\"\"Ensure *item* has the required keys with correct types.\"\"\"\n    if not isinstance(item, dict):\n        raise TypeError(f\"Expected dict, got {type(item).__name__}\")\n    for key, expected in [(\"sku\", str), (\"qty\", int),\n                          (\"unit_price\", (int, float)), (\"exempt\", bool)]:\n        if key not in item:\n            raise KeyError(f\"Missing required key: {key!r}\")\n        if not isinstance(item[key], expected):\n            raise TypeError(\n                f\"Key {key!r} should be {expected}, got {type(item[key]).__name__}\"\n            )\n    return Item(\n        sku=item[\"sku\"], qty=item[\"qty\"],\n        unit_price=float(item[\"unit_price\"]), exempt=item[\"exempt\"],\n    )\n\n\ndef compute_invoice_totals(items: List[Dict[str, Any]]) -> Dict[str, float]:\n    \"\"\"Compute invoice totals with bulk discount and tax.\n\n    [A] Skip items with qty <= 0 or unit_price < 0; subtotal = \u03a3 qty*unit_price.\n    [B] If subtotal >= 250, apply 20% discount to non-exempt line totals only.\n    [C] Apply 15% tax to post-discount non-exempt total; cap grand total at 600.\n    \"\"\"\n    validated = [_validate_item(it) for it in items]\n    valid = [it for it in validated if it[\"qty\"] > 0 and it[\"unit_price\"] >= 0]\n\n    # --- Clause A: subtotal ---\n    subtotal = sum(it[\"qty\"] * it[\"unit_price\"] for it in valid)\n\n    # --- Clause B: bulk discount on non-exempt items only ---\n    non_exempt_total = sum(\n        it[\"qty\"] * it[\"unit_price\"] for it in valid if not it[\"exempt\"]\n    )\n    discount = round(non_exempt_total * 0.20, 2) if subtotal >= 250 else 0.0\n\n    # --- Clause C: 15%",
+              "diff_vs_bf16": {
+                "ref_len": 512,
+                "cand_len": 512,
+                "exact_token_match_rate": 0.0391,
+                "first_divergence_idx": 16,
+                "sequence_similarity": 0.9512,
+                "identical": false
+              },
+              "diff_vs_fp8": {
+                "ref_len": 512,
+                "cand_len": 512,
+                "exact_token_match_rate": 1.0,
+                "first_divergence_idx": -1,
+                "sequence_similarity": 1.0,
+                "identical": true
+              }
+            },
+            "2b_kivi": {
+              "passed": false,
+              "detail": "Traceback (most recent call last):\n  File \"/tmp/tmpct9foybq.py\", line 74, in <module>\n    assert got == exp, f\"Case {idx} mismatch: got={got} vs exp={exp}\"\n           ^^^^^^^^^^\nAssertionError: Case 0 mismatch: got=None vs exp={'subtotal': ",
+              "n_gen_tokens": 512,
+              "eff_bits": 2.278,
+              "output_text": "```python\nfrom typing import Dict, List, TypedDict\n\n\nclass Item(TypedDict):\n    sku: str\n    qty: int\n    unit_price: float\n    exempt: bool\n\n\ndef _validate_item(item: dict) -> None:\n    \"\"\"Ensure an item has the required keys with correct types.\"\"\"\n    required = {\"sku\": str, \"qty\": int, \"unit_price\": (int, float), \"exempt\": bool}\n    for key, expected in required.items():\n        if key not in item:\n            raise KeyError(f\"Missing required key: '{key}'\")\n        if not isinstance(item[key], expected):\n            raise TypeError(\n                f\"Key '{key}' expected {expected}, got {type(item[key]).__name__}\"\n            )\n\n\ndef compute_invoice_totals(items: List[Dict]) -> Dict[str, float]:\n    \"\"\"Compute invoice totals with bulk discount and tax.\n\n    Steps:\n      1. Filter out items with qty <= 0 or unit_price < 0.\n      2. subtotal = sum of qty * unit_price for valid items.\n      3. If subtotal >= 250, apply 20% discount to non-exempt line totals.\n      4. Apply 15% tax to post-discount non-exempt line totals.\n      5. Cap grand total at 600.0.\n    \"\"\"\n    valid = []\n    for item in items:\n        _validate_item(item)\n        if item[\"qty\"] <= 0 or item[\"unit_price\"] < 0:\n            continue\n        valid.append(item)\n\n    subtotal = sum(it[\"qty\"] * it[\"unit_price\"] for it in valid)\n\n    # Bulk discount: 20% off non-exempt line totals only when subtotal >= 250\n    non_exempt_total = sum(\n        it[\"qty\"] * it[\"unit_price\"] for it in valid if not it[\"exempt\"]\n    )\n    discount = 0.20 * non_exempt_total if subtotal >= 250 else 0.0\n\n    # Post-discount non-exempt total (tax base)\n    post_discount_non_exempt = non_exempt_total - discount\n\n    # 15% tax on post-discount non-exempt total only\n    tax = 0.15 * post_discount_non_exempt",
+              "diff_vs_bf16": {
+                "ref_len": 512,
+                "cand_len": 512,
+                "exact_token_match_rate": 0.0234,
+                "first_divergence_idx": 6,
+                "sequence_similarity": 0.625,
+                "identical": false
+              },
+              "diff_vs_fp8": {
+                "ref_len": 512,
+                "cand_len": 512,
+                "exact_token_match_rate": 0.0469,
+                "first_divergence_idx": 6,
+                "sequence_similarity": 0.6484,
+                "identical": false
+              }
+            },
+            "2b_cdkv_v3_a085": {
+              "passed": false,
+              "detail": "File \"/tmp/tmpcz7hfnmx.py\", line 14\n    raise TypeError(f\"Expected dict, got {type(item).__name__\")\n                                                             ^\nSyntaxError: f-string: expecting '}'",
+              "n_gen_tokens": 512,
+              "eff_bits": 3.276,
+              "output_text": "```python\nfrom typing import Any, Dict, List, TypedDict\n\n\nclass Item(TypedDict):\n    sku: str\n    qty: int\n    unit_price: float\n    exempt: bool\n\n\ndef _validate_item(item: Any) -> None:\n    \"\"\"Ensure *item* has the required keys and basic value types.\"\"\"\n    if not isinstance(item, dict):\n        raise TypeError(f\"Expected dict, got {type(item).__name__\")\n    for key in (\"sku\", \"qty\", \"unit_price\", \"exempt\"):\n        if key not in item:\n            raise KeyError(f\"Missing required key: {key!r}\")\n    if not isinstance(item[\"qty\"], int):\n        raise TypeError(\"qty must be int\")\n    if not isinstance(item[\"unit_price\"], (int, float)):\n        raise TypeError(\"unit_price must be numeric\")\n    if not isinstance(item[\"exempt\"], bool):\n        raise TypeError(\"exempt must be bool\")\n\n\ndef compute_invoice_totals(items: List[Item]) -> Dict[str, float]:\n    \"\"\"Compute invoice totals applying bulk discount and tax rules.\n\n    Steps (per spec):\n      A \u2013 skip items with qty <= 0 or unit_price < 0; subtotal = \u03a3 qty*unit_price.\n      B \u2013 if subtotal >= 250, 20 % discount on non-exempt line totals only.\n      C \u2013 15 % tax on post-discount non-exempt totals; cap grand total at 600.\n    \"\"\"\n    if not isinstance(items, list):\n        raise TypeError(\"items must be a list\")\n\n    # --- Clause A: filter & subtotal ---\n    valid = []\n    for item in items:\n        _validate_item(item)\n        if item[\"qty\"] <= 0 or item[\"unit_price\"] < 0:\n            continue\n        valid.append(item)\n\n    subtotal = sum(it[\"qty\"] * it[\"unit_price\"] for it in valid)\n\n    # --- Clause B: bulk discount on non-exempt items ---\n    non_exempt_total = sum(\n        it[\"qty\"] * it[\"unit_price\"] for it in valid if not it[\"exempt\"]\n    )\n    exempt_total = subtotal - non_exempt_total\n\n    discount = round(non_exempt_total * 0.20, 2) if subtotal >= 250 else 0",
+              "diff_vs_bf16": {
+                "ref_len": 512,
+                "cand_len": 512,
+                "exact_token_match_rate": 0.0391,
+                "first_divergence_idx": 16,
+                "sequence_similarity": 0.668,
+                "identical": false
+              },
+              "diff_vs_fp8": {
+                "ref_len": 512,
+                "cand_len": 512,
+                "exact_token_match_rate": 0.1328,
+                "first_divergence_idx": 52,
+                "sequence_similarity": 0.6797,
+                "identical": false
+              }
+            },
+            "2b_cdkv_v3_p99": {
+              "passed": false,
+              "detail": "Traceback (most recent call last):\n  File \"/tmp/tmp3xeve4vb.py\", line 67, in <module>\n    assert got == exp, f\"Case {idx} mismatch: got={got} vs exp={exp}\"\n           ^^^^^^^^^^\nAssertionError: Case 0 mismatch: got=None vs exp={'subtotal': ",
+              "n_gen_tokens": 512,
+              "eff_bits": 3.276,
+              "output_text": "```python\nfrom typing import Any, Dict, List, TypedDict\n\n\nclass Item(TypedDict):\n    sku: str\n    qty: int\n    unit_price: float\n    exempt: bool\n\n\ndef _validate_item(item: Any) -> None:\n    \"\"\"Ensure *item* has the required keys with compatible types.\"\"\"\n    if not isinstance(item, dict):\n        raise TypeError(f\"Each item must be a dict, got {type(item).__name__}\")\n    for key, expected in [(\"sku\", str), (\"qty\", int), (\"unit_price\", (int, float)), (\"exempt\", bool)]:\n        if key not in item:\n            raise KeyError(f\"Missing required key: '{key}'\")\n        if not isinstance(item[key], expected):\n            raise TypeError(f\"Key '{key}' must be {expected}, got {type(item[key]).__name__}\")\n\n\ndef compute_invoice_totals(items: List[Item]) -> Dict[str, float]:\n    \"\"\"Compute invoice totals applying bulk discount and tax rules.\n\n    Steps\n    -----\n    1. Filter out items with ``qty <= 0`` or ``unit_price < 0``.\n    2. Compute *subtotal* from valid items.\n    3. If subtotal >= 250, apply a 20 % discount to non-exempt line totals.\n    4. Apply 15 % tax to the post-discount non-exempt total only.\n    5. Cap the grand total at 600.0.\n    \"\"\"\n    valid = [i for i in items if (_validate_item(i) or True) and i[\"qty\"] > 0 and i[\"unit_price\"] >= 0]\n\n    subtotal = sum(i[\"qty\"] * i[\"unit_price\"] for i in valid)\n\n    non_exempt_total = sum(i[\"qty\"] * i[\"unit_price\"] for i in valid if not i[\"exempt\"])\n    exempt_total = sum(i[\"qty\"] * i[\"unit_price\"] for i in valid if i[\"exempt\"])\n\n    # Bulk discount: 20 % on non-exempt items only when subtotal >= 250\n    discount = round(non_exempt_total * 0.20, 2) if subtotal >= 250 else 0.0\n\n    post_discount_non_exempt = non_exempt_total - discount\n\n    # Tax:",
+              "diff_vs_bf16": {
+                "ref_len": 512,
+                "cand_len": 512,
+                "exact_token_match_rate": 0.1094,
+                "first_divergence_idx": 16,
+                "sequence_similarity": 0.7246,
+                "identical": false
+              },
+              "diff_vs_fp8": {
+                "ref_len": 512,
+                "cand_len": 512,
+                "exact_token_match_rate": 0.1699,
+                "first_divergence_idx": 52,
+                "sequence_similarity": 0.6738,
+                "identical": false
+              }
+            }
+          }
+        },
+        {
+          "prompt_id": "openreason_65536",
+          "subtype": "reasoning",
+          "ctx_tokens": 65415,
+          "results": {
+            "bf16_oracle": {
+              "passed": true,
+              "got": 2425,
+              "gold": 2425,
+              "n_gen_tokens": 207,
+              "eff_bits": 16.0,
+              "output_text": "m=8, v0=25 \u2192 KE0 = 0.5*8*625 = 2500 J. W_drag = 5*15 = 75 J. KE_final = 2425 J.**Given:** m = 8 kg, v\u2080 = 25 m/s, F_drag = 5 N, d = 15 m\n\n**1) Initial kinetic energy**\nKE\u2080 = \u00bdmv\u2080\u00b2 = \u00bd(8)(25)\u00b2 = 4 \u00d7 625 = **2500 J**\n\n**2) Energy dissipated by drag**\nW_drag = F_drag \u00b7 d = 5 \u00d7 15 = **75 J**\n\n**3) Final kinetic energy**\nKE_final = KE\u2080 \u2212 W_drag = 2500 \u2212 75 = **2425 J**\n\nFINAL_KE: 2425",
+              "diff_vs_bf16": {
+                "ref_len": 207,
+                "cand_len": 207,
+                "exact_token_match_rate": 1.0,
+                "first_divergence_idx": -1,
+                "sequence_similarity": 1.0,
+                "identical": true
+              },
+              "diff_vs_fp8": {
+                "ref_len": 207,
+                "cand_len": 207,
+                "exact_token_match_rate": 0.9324,
+                "first_divergence_idx": 74,
+                "sequence_similarity": 0.9469,
+                "identical": false
+              }
+            },
+            "fp8_e4m3": {
+              "passed": true,
+              "got": 2425,
+              "gold": 2425,
+              "n_gen_tokens": 207,
+              "eff_bits": 8.062,
+              "output_text": "m=8, v0=25 \u2192 KE0 = 0.5*8*625 = 2500 J. W_drag = 5*15 = 75 J. KE_final = 2425 J.**Given:** m = 8 kg, v\u2080 = 25 m/s, d = 15 m, F_drag = 5 N\n\n**1) Initial kinetic energy**\n\nKE\u2080 = \u00bdmv\u2080\u00b2 = \u00bd(8)(25)\u00b2 = 4 \u00d7 625 = **2500 J**\n\n**2) Energy dissipated by drag**\n\nW_drag = F_drag \u00d7 d = 5 \u00d7 15 = **75 J**\n\n**3) Final kinetic energy**\n\nKE_final = KE\u2080 \u2212 W_drag = 2500 \u2212 75 = **2425 J**\n\nFINAL_KE: 2425",
+              "diff_vs_bf16": {
+                "ref_len": 207,
+                "cand_len": 207,
+                "exact_token_match_rate": 0.9324,
+                "first_divergence_idx": 74,
+                "sequence_similarity": 0.9469,
+                "identical": false
+              },
+              "diff_vs_fp8": {
+                "ref_len": 207,
+                "cand_len": 207,
+                "exact_token_match_rate": 1.0,
+                "first_divergence_idx": -1,
+                "sequence_similarity": 1.0,
+                "identical": true
+              }
+            },
+            "2b_kivi": {
+              "passed": true,
+              "got": 2425,
+              "gold": 2425,
+              "n_gen_tokens": 196,
+              "eff_bits": 2.278,
+              "output_text": "KE_0 = \u00bd\u00b78\u00b7625 = 2500 J. W_drag = 5\u00b715 = 75 J. KE_final = 2425 J.**Given:** m = 8 kg, v\u2080 = 25 m/s, d = 15 m, F_drag = 5 N\n\n**1) Initial kinetic energy**\nKE\u2080 = \u00bdmv\u2080\u00b2 = \u00bd(8)(25)\u00b2 = 4 \u00d7 625 = **2500 J**\n\n**2) Energy dissipated by drag**\nW_drag = F_drag \u00b7 d = 5 \u00d7 15 = **75 J**\n\n**3) Final kinetic energy**\nKE_final = KE\u2080 \u2212 W_drag = 2500 \u2212 75 = **2425 J**\n\nFINAL_KE: 2425",
+              "diff_vs_bf16": {
+                "ref_len": 207,
+                "cand_len": 196,
+                "exact_token_match_rate": 0.0097,
+                "first_divergence_idx": 0,
+                "sequence_similarity": 0.9082,
+                "identical": false
+              },
+              "diff_vs_fp8": {
+                "ref_len": 207,
+                "cand_len": 196,
+                "exact_token_match_rate": 0.0097,
+                "first_divergence_idx": 0,
+                "sequence_similarity": 0.9231,
+                "identical": false
+              }
+            },
+            "2b_cdkv_v3_a085": {
+              "passed": true,
+              "got": 2425,
+              "gold": 2425,
+              "n_gen_tokens": 207,
+              "eff_bits": 3.276,
+              "output_text": "m=8, v0=25 \u2192 KE0 = 0.5*8*625 = 2500 J. W_drag = 5*15 = 75 J. KE_final = 2425 J.**Given:** m = 8 kg, v\u2080 = 25 m/s, F_drag = 5 N, d = 15 m\n\n**1) Initial kinetic energy**\n\nKE\u2080 = \u00bdmv\u2080\u00b2 = \u00bd(8)(25)\u00b2 = 4 \u00d7 625 = **2500 J**\n\n**2) Energy dissipated by drag**\n\nW_drag = F_drag \u00b7 d = 5 \u00d7 15 = **75 J**\n\n**3) Final kinetic energy**\n\nKE_final = KE\u2080 \u2212 W_drag = 2500 \u2212 75 = **2425 J**\n\nFINAL_KE: 2425",
+              "diff_vs_bf16": {
+                "ref_len": 207,
+                "cand_len": 207,
+                "exact_token_match_rate": 0.9855,
+                "first_divergence_idx": 95,
+                "sequence_similarity": 0.9855,
+                "identical": false
+              },
+              "diff_vs_fp8": {
+                "ref_len": 207,
+                "cand_len": 207,
+                "exact_token_match_rate": 0.9469,
+                "first_divergence_idx": 74,
+                "sequence_similarity": 0.9614,
+                "identical": false
+              }
+            },
+            "2b_cdkv_v3_p99": {
+              "passed": true,
+              "got": 2425,
+              "gold": 2425,
+              "n_gen_tokens": 242,
+              "eff_bits": 3.276,
+              "output_text": "m = 8, v0 = 25, d = 15, F = 5.\n\nKE0 = 0.5*8*625 = 2500 J.\nW_drag = 5*15 = 75 J.\nKE_final = 2425 J.## Step 1: Initial kinetic energy\n\nKE\u2080 = \u00bdmv\u2080\u00b2 = \u00bd \u00d7 8 kg \u00d7 (25 m/s)\u00b2 = 4 \u00d7 625 = **2500 J**\n\n## Step 2: Energy dissipated by drag\n\nThe drag force opposes the motion, so the work it does is negative in magnitude:\n\n|W_drag| = F_drag \u00d7 d = 5 N \u00d7 15 m = **75 J**\n\n## Step 3: Final kinetic energy\n\nBy the work\u2013energy theorem, the drag removes this energy from the sled:\n\nKE_final = KE\u2080 \u2212 |W_drag| = 2500 J \u2212 75 J = **2425 J**\n\nFINAL_KE: 2425",
+              "diff_vs_bf16": {
+                "ref_len": 207,
+                "cand_len": 242,
+                "exact_token_match_rate": 0.0455,
+                "first_divergence_idx": 1,
+                "sequence_similarity": 0.686,
+                "identical": false
+              },
+              "diff_vs_fp8": {
+                "ref_len": 207,
+                "cand_len": 242,
+                "exact_token_match_rate": 0.0537,
+                "first_divergence_idx": 1,
+                "sequence_similarity": 0.7038,
+                "identical": false
+              }
+            }
+          }
+        }
+      ],
+      "complete": true
+    }
+  },
+  "elapsed_sec": 3000.6,
+  "summary": {
+    "bf16_oracle": {
+      "mean_eff_bits": 16.0,
+      "mk_niah_em_pct": 100.0,
+      "mk_niah_recall_pct": 100.0,
+      "vt_em_pct": 100.0,
+      "vt_val_pct": 100.0,
+      "vt_var_recall_pct": 100.0,
+      "agg_qa_em_pct": 33.3,
+      "agg_qa_sub_pct": 51.9,
+      "open_gen_pass_pct": 50.0,
+      "open_gen_code_pass_pct": 0.0,
+      "open_gen_reason_pass_pct": 100.0,
+      "open_gen_mean_tok_match_vs_bf16": 1.0,
+      "open_gen_mean_seq_sim_vs_bf16": 1.0,
+      "open_gen_mean_first_div_tok_vs_bf16": 360.0,
+      "open_gen_mean_tok_match_vs_fp8": 0.39
+    },
+    "fp8_e4m3": {
+      "mean_eff_bits": 8.062,
+      "mk_niah_em_pct": 100.0,
+      "mk_niah_recall_pct": 100.0,
+      "vt_em_pct": 100.0,
+      "vt_val_pct": 100.0,
+      "vt_var_recall_pct": 100.0,
+      "agg_qa_em_pct": 33.3,
+      "agg_qa_sub_pct": 51.9,
+      "open_gen_pass_pct": 50.0,
+      "open_gen_code_pass_pct": 0.0,
+      "open_gen_reason_pass_pct": 100.0,
+      "open_gen_mean_tok_match_vs_bf16": 0.39,
+      "open_gen_mean_seq_sim_vs_bf16": 0.816,
+      "open_gen_mean_first_div_tok_vs_bf16": 64.2,
+      "open_gen_mean_tok_match_vs_fp8": 1.0
+    },
+    "2b_kivi": {
+      "mean_eff_bits": 2.315,
+      "mk_niah_em_pct": 100.0,
+      "mk_niah_recall_pct": 100.0,
+      "vt_em_pct": 100.0,
+      "vt_val_pct": 100.0,
+      "vt_var_recall_pct": 100.0,
+      "agg_qa_em_pct": 11.1,
+      "agg_qa_sub_pct": 40.7,
+      "open_gen_pass_pct": 50.0,
+      "open_gen_code_pass_pct": 0.0,
+      "open_gen_reason_pass_pct": 100.0,
+      "open_gen_mean_tok_match_vs_bf16": 0.1843,
+      "open_gen_mean_seq_sim_vs_bf16": 0.6679,
+      "open_gen_mean_first_div_tok_vs_bf16": 18.8,
+      "open_gen_mean_tok_match_vs_fp8": 0.1871
+    },
+    "2b_cdkv_v3_a085": {
+      "mean_eff_bits": 3.31,
+      "mk_niah_em_pct": 100.0,
+      "mk_niah_recall_pct": 100.0,
+      "vt_em_pct": 100.0,
+      "vt_val_pct": 100.0,
+      "vt_var_recall_pct": 100.0,
+      "agg_qa_em_pct": 33.3,
+      "agg_qa_sub_pct": 55.6,
+      "open_gen_pass_pct": 66.7,
+      "open_gen_code_pass_pct": 33.3,
+      "open_gen_reason_pass_pct": 100.0,
+      "open_gen_mean_tok_match_vs_bf16": 0.2549,
+      "open_gen_mean_seq_sim_vs_bf16": 0.725,
+      "open_gen_mean_first_div_tok_vs_bf16": 35.5,
+      "open_gen_mean_tok_match_vs_fp8": 0.3723
+    },
+    "2b_cdkv_v3_p99": {
+      "mean_eff_bits": 3.31,
+      "mk_niah_em_pct": 100.0,
+      "mk_niah_recall_pct": 100.0,
+      "vt_em_pct": 100.0,
+      "vt_val_pct": 100.0,
+      "vt_var_recall_pct": 100.0,
+      "agg_qa_em_pct": 33.3,
+      "agg_qa_sub_pct": 63.0,
+      "open_gen_pass_pct": 50.0,
+      "open_gen_code_pass_pct": 0.0,
+      "open_gen_reason_pass_pct": 100.0,
+      "open_gen_mean_tok_match_vs_bf16": 0.268,
+      "open_gen_mean_seq_sim_vs_bf16": 0.7495,
+      "open_gen_mean_first_div_tok_vs_bf16": 35.2,
+      "open_gen_mean_tok_match_vs_fp8": 0.3185
+    }
+  }
+}

@@ -1,7 +1,7 @@
-# `axyndra-ttt` (`v0.2.0`) — Geometric Test-Time Training & Static Cone-Debiased KV Compression for Local LLMs
+# `axyndra-ttt` (`v0.2.1`) — Geometric Test-Time Training & Static Cone-Debiased KV Compression for Local LLMs
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Release](https://img.shields.io/badge/Release-v0.2.0-blue)](https://github.com/Axyndra-Research/axyndra-ttt/releases/tag/v0.2.0)
+[![Release](https://img.shields.io/badge/Release-v0.2.1-blue)](https://github.com/Axyndra-Research/axyndra-ttt/releases/tag/v0.2.1)
 [![Models](https://img.shields.io/badge/Verified-Qwen3%204B%E2%80%9330B--MoE%20%2B%20Qwen4--35B--A3B--FP8-brightgreen)](#headline-results)
 [![Website](https://img.shields.io/badge/Axyndra%20Research-axyndra--research.org-6c5ce7)](https://axyndra-research.org/q-genesis/local-llm-ttt/)
 
@@ -34,7 +34,7 @@ Inside a Transformer, activations and KV caches do **not** spread evenly across 
 
 ## Headline Results
 
-All results below are backed by **42 raw JSON logs** in [`results/`](results/) and unit tests in [`tests/`](tests/). Every TTT arm is evaluated against matched-compute Frozen baselines on strictly untouched held-out slices or hidden test suites (**\$0 cloud spend**).
+All results below are backed by **44 raw JSON logs** in [`results/`](results/) and unit tests in [`tests/`](tests/). Every TTT arm is evaluated against matched-compute Frozen baselines on strictly untouched held-out slices or hidden test suites (**\$0 cloud spend**).
 
 ### 1. Track 1 — Geometric LoRA Test-Time Training (`4B → 35B Hybrid MoE`)
 
@@ -73,6 +73,19 @@ All results below are backed by **42 raw JSON logs** in [`results/`](results/) a
 | **`+4. 1.58b CD-KV v3 Full (p99+w128)`** | **`7.4034`** | **`0.04086`** | **`-74.1%`** | **`2.861`** | **`25/25 (100.0%)`** |
 | **`2b CD-KV v3 Full (a085+w128)`** | **`7.3719`** | **`0.02937`** | **`-81.4%`** | **`3.276`** | **`25/25 (100.0%)`** |
 
+#### NEW in `v0.2.1`: Hard Long-Context (`16K–64K`, `E007`) & Real Packed `uint8` 2-Bit Triton Kernel (`E008`, Blackwell GB10)
+
+Evaluated on `Qwen/Qwen4-35B-A3B-FP8` reusing our frozen `472 KiB` `qwen4_35b_cdkv_v3_basis.safetensors` (**zero recalibration**):
+- **Hard Long-Context (`16K / 32K / 64K`, [`results/Q13-QWEN4-E007-HARD-LONGCTX-2BIT.json`](results/Q13-QWEN4-E007-HARD-LONGCTX-2BIT.json)):**
+  - `MK-NIAH` (`4` needles × `9` prompts = `36` needles): **`100.0%`** across BF16, FP8, `2b KIVI`, and `2b CD-KV v3`.
+  - `RULER VT` (5-var multi-hop tracking + 2 distractor chains): **`100.0%`** (`9/9`) across all 5 methods.
+  - `AGG-QA` (6 scattered telemetry records: filter + count + sum + argmax): **`2b KIVI` drops to `11.1%` EM (`40.7%` sub-score)**, while **`2b CD-KV v3` holds `33.3%` EM (`55.6%` `a085` / `63.0%` `p99`), matching BF16 & FP8 (`33.3%` EM / `51.9%`)**.
+  - `512`-Token Open-Ended Generation Diff (`Code + Reasoning`): `100%` (`3/3`) reasoning answer match; `2b CD-KV v3` stays bit-identical to BF16 **`1.87×` longer than `2b KIVI`** (`0.750` vs `0.668` seq sim; `98.6%` exact token match at `64K` reasoning for `a085` vs `93.2%` FP8 & `1.0%` KIVI), while FP8 (`8.06 bpp`) retains higher mean trajectory match (`0.816`).
+- **Real Bit-Packed `uint8` (4 vals/byte) Fused Triton Decode Kernel ([`src/ttt_minsr/packed_cdkv_v3.py`](src/ttt_minsr/packed_cdkv_v3.py), [`results/Q13-QWEN4-E008-PACKED-2BIT-SPEED-VRAM.json`](results/Q13-QWEN4-E008-PACKED-2BIT-SPEED-VRAM.json)):**
+  - Algebraic query/value factorization (`q_nope @ U_k` once/step; `(w @ C_v) @ U_v^T` once after Split-K reduction), exact parity on GB10 `sm_121` (`cos = 0.9999995`, `k_mse = 0.123786` vs `0.123785`).
+  - **Real packed KV memory:** `204 B/tok/head` asymptotic (**`4.77×–4.91×` smaller than BF16**, **`2.40×–2.48×` smaller than FP8**; `8.34 GB` vs `40.96 GB` BF16 at `B=8, 256K`).
+  - **10-Layer QSA Decode Speed on GB10** (vs saturated `243.6 GB/s` BF16 & native `229.8 GB/s` FP8): crosses over at **`B=1, 64K` (`1.82×` BF16, `1.07×` FP8)** and **`B=4, 16K` (`1.68×` BF16, `1.00×` FP8)**, scaling to **`3.58×` BF16 / `1.95×` FP8** (`177.2 GB/s` real DRAM bandwidth; Python eager dispatch floor of `~2.5 ms` makes `B=1, 16K–32K` `0.49×–0.93×` BF16 until C++/CUDA-graph dispatch).
+
 ---
 
 ## Quickstart
@@ -86,6 +99,7 @@ pip install -e .
 python tests/test_q11_minsr_lora.py
 python tests/test_q11_lora_v2.py
 python tests/test_qwen4_cdkv_v3.py
+python tests/test_packed_cdkv_v3_kernel.py
 ```
 
 ### TensorFold / Inference Engine Integration (`Qwen4-35B-A3B-FP8`)

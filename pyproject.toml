@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "axyndra-ttt"
-version = "0.2.0"
+version = "0.2.1"
 description = "Zero-optimizer-state Geometric LoRA Test-Time Training (Focal-AdaMinSR, Nullspace-Cone-MinSR, Streaming X-SVD) and Zero-SVD Static Cone-Debiased KV-Cache Compression (CD-KV v3, 64K NIAH) for local open-weight LLMs and hybrid Sparse MoEs."
 readme = "README.md"
 license = {text = "MIT"}

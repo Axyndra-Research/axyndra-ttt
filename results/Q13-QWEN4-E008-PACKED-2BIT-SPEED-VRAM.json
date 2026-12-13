@@ -1,0 +1,39 @@
+{
+  "experiment_id": "Q13-QWEN4-E008-PACKED-2BIT-SPEED-VRAM",
+  "timestamp_utc": "2026-12-13T04:20:00Z",
+  "model": "Qwen/Qwen4-35B-A3B-FP8",
+  "gpu_name": "NVIDIA GB10",
+  "status": "part0_and_part1_complete_part2_interrupted_spark_offline",
+  "part2_note": "Part 0 (exact GB10 parity) and all 15/15 Part 1 cells (16K..256K x B=1,4,8) completed cleanly on NVIDIA GB10. Spark (100.93.51.94) went offline on Tailscale during Part 2 (~22:39 CST, likely unified-memory OOM/swap wedge during B=4 stock_bf16 prefill without Docker --memory cap). Re-run Part 2 with --skip-part1 --resume and Docker --memory=100g --memory-swap=100g once Spark is rebooted/online; any completed Part 2 cells already on Spark disk at ~/projects/qgenesis-ttt/results/Q13-QWEN4-E008-PACKED-2BIT-SPEED-VRAM.json can be harvested first.",
+  "parity_verification": {
+    "unit_vec_k_mse": 0.123786,
+    "unit_vec_k_mse_ref": 0.123785,
+    "unit_vec_v_mse": 0.124057,
+    "unit_vec_v_mse_ref": 0.124052,
+    "unit_vec_k_mean_abs_diff": 0.000831,
+    "unit_vec_v_mean_abs_diff": 0.000828,
+    "triton_cdkv_max_abs_diff": 0.007812,
+    "triton_cdkv_cos_sim": 0.9999995,
+    "triton_fp8_max_abs_diff": 0.007812,
+    "triton_bf16_max_abs_diff": 0.003906,
+    "native_fp8_sm": [12, 1]
+  },
+  "part1_microbench_10layer_qsa": [
+    {"batch_size": 1, "seq_len": 16384,  "n_layers": 10, "bf16": {"kv_mb": 320.0,   "best_med_ms": 1.52,   "best_bw_gbs": 220.5}, "fp8_e4m3": {"kv_mb": 161.2,   "med_ms": 1.09,  "eff_bw_gbs": 154.4}, "cdkv_v3_2bit": {"kv_mb": 67.1,   "med_ms": 3.08,  "eff_bw_gbs": 22.9,  "vram_ratio_vs_bf16": 4.77, "vram_ratio_vs_fp8": 2.40, "speedup_vs_bf16": 0.49, "speedup_vs_fp8": 0.36}},
+    {"batch_size": 1, "seq_len": 32768,  "n_layers": 10, "bf16": {"kv_mb": 640.0,   "best_med_ms": 2.90,   "best_bw_gbs": 231.3}, "fp8_e4m3": {"kv_mb": 322.5,   "med_ms": 1.92,  "eff_bw_gbs": 175.9}, "cdkv_v3_2bit": {"kv_mb": 132.1,  "med_ms": 3.11,  "eff_bw_gbs": 44.5,  "vram_ratio_vs_bf16": 4.84, "vram_ratio_vs_fp8": 2.44, "speedup_vs_bf16": 0.93, "speedup_vs_fp8": 0.62}},
+    {"batch_size": 1, "seq_len": 65536,  "n_layers": 10, "bf16": {"kv_mb": 1280.0,  "best_med_ms": 5.75,   "best_bw_gbs": 233.4}, "fp8_e4m3": {"kv_mb": 645.0,   "med_ms": 3.40,  "eff_bw_gbs": 199.0}, "cdkv_v3_2bit": {"kv_mb": 262.1,  "med_ms": 3.16,  "eff_bw_gbs": 86.9,  "vram_ratio_vs_bf16": 4.88, "vram_ratio_vs_fp8": 2.46, "speedup_vs_bf16": 1.82, "speedup_vs_fp8": 1.07}},
+    {"batch_size": 1, "seq_len": 131072, "n_layers": 10, "bf16": {"kv_mb": 2560.0,  "best_med_ms": 11.26,  "best_bw_gbs": 238.3}, "fp8_e4m3": {"kv_mb": 1290.0,  "med_ms": 6.33,  "eff_bw_gbs": 213.7}, "cdkv_v3_2bit": {"kv_mb": 522.1,  "med_ms": 4.02,  "eff_bw_gbs": 136.3, "vram_ratio_vs_bf16": 4.90, "vram_ratio_vs_fp8": 2.47, "speedup_vs_bf16": 2.80, "speedup_vs_fp8": 1.58}},
+    {"batch_size": 1, "seq_len": 262144, "n_layers": 10, "bf16": {"kv_mb": 5120.0,  "best_med_ms": 22.26,  "best_bw_gbs": 241.2}, "fp8_e4m3": {"kv_mb": 2580.0,  "med_ms": 12.14, "eff_bw_gbs": 222.8}, "cdkv_v3_2bit": {"kv_mb": 1042.1, "med_ms": 6.90,  "eff_bw_gbs": 158.3, "vram_ratio_vs_bf16": 4.91, "vram_ratio_vs_fp8": 2.48, "speedup_vs_bf16": 3.23, "speedup_vs_fp8": 1.76}},
+    {"batch_size": 4, "seq_len": 16384,  "n_layers": 10, "bf16": {"kv_mb": 1280.0,  "best_med_ms": 5.68,   "best_bw_gbs": 236.5}, "fp8_e4m3": {"kv_mb": 645.0,   "med_ms": 3.40,  "eff_bw_gbs": 199.0}, "cdkv_v3_2bit": {"kv_mb": 268.2,  "med_ms": 3.38,  "eff_bw_gbs": 83.1,  "vram_ratio_vs_bf16": 4.77, "vram_ratio_vs_fp8": 2.40, "speedup_vs_bf16": 1.68, "speedup_vs_fp8": 1.00}},
+    {"batch_size": 4, "seq_len": 32768,  "n_layers": 10, "bf16": {"kv_mb": 2560.0,  "best_med_ms": 11.17,  "best_bw_gbs": 240.3}, "fp8_e4m3": {"kv_mb": 1290.0,  "med_ms": 6.33,  "eff_bw_gbs": 213.6}, "cdkv_v3_2bit": {"kv_mb": 528.2,  "med_ms": 4.25,  "eff_bw_gbs": 130.3, "vram_ratio_vs_bf16": 4.85, "vram_ratio_vs_fp8": 2.44, "speedup_vs_bf16": 2.63, "speedup_vs_fp8": 1.49}},
+    {"batch_size": 4, "seq_len": 65536,  "n_layers": 10, "bf16": {"kv_mb": 5120.0,  "best_med_ms": 22.20,  "best_bw_gbs": 241.9}, "fp8_e4m3": {"kv_mb": 2580.0,  "med_ms": 12.13, "eff_bw_gbs": 223.0}, "cdkv_v3_2bit": {"kv_mb": 1048.2, "med_ms": 7.13,  "eff_bw_gbs": 154.2, "vram_ratio_vs_bf16": 4.88, "vram_ratio_vs_fp8": 2.46, "speedup_vs_bf16": 3.11, "speedup_vs_fp8": 1.70}},
+    {"batch_size": 4, "seq_len": 131072, "n_layers": 10, "bf16": {"kv_mb": 10240.0, "best_med_ms": 44.20,  "best_bw_gbs": 242.9}, "fp8_e4m3": {"kv_mb": 5160.0,  "med_ms": 23.78, "eff_bw_gbs": 227.5}, "cdkv_v3_2bit": {"kv_mb": 2088.2, "med_ms": 12.98, "eff_bw_gbs": 168.7, "vram_ratio_vs_bf16": 4.90, "vram_ratio_vs_fp8": 2.47, "speedup_vs_bf16": 3.40, "speedup_vs_fp8": 1.83}},
+    {"batch_size": 4, "seq_len": 262144, "n_layers": 10, "bf16": {"kv_mb": 20480.0, "best_med_ms": 88.33,  "best_bw_gbs": 243.1}, "fp8_e4m3": {"kv_mb": 10320.0, "med_ms": 47.09, "eff_bw_gbs": 229.8}, "cdkv_v3_2bit": {"kv_mb": 4168.2, "med_ms": 24.67, "eff_bw_gbs": 177.2, "vram_ratio_vs_bf16": 4.91, "vram_ratio_vs_fp8": 2.48, "speedup_vs_bf16": 3.58, "speedup_vs_fp8": 1.91}},
+    {"batch_size": 8, "seq_len": 16384,  "n_layers": 10, "bf16": {"kv_mb": 2560.0,  "best_med_ms": 11.17,  "best_bw_gbs": 240.3}, "fp8_e4m3": {"kv_mb": 1290.0,  "med_ms": 6.58,  "eff_bw_gbs": 205.5}, "cdkv_v3_2bit": {"kv_mb": 536.4,  "med_ms": 4.55,  "eff_bw_gbs": 123.6, "vram_ratio_vs_bf16": 4.77, "vram_ratio_vs_fp8": 2.40, "speedup_vs_bf16": 2.45, "speedup_vs_fp8": 1.45}},
+    {"batch_size": 8, "seq_len": 32768,  "n_layers": 10, "bf16": {"kv_mb": 5120.0,  "best_med_ms": 22.20,  "best_bw_gbs": 241.8}, "fp8_e4m3": {"kv_mb": 2580.0,  "med_ms": 12.54, "eff_bw_gbs": 215.7}, "cdkv_v3_2bit": {"kv_mb": 1056.4, "med_ms": 7.56,  "eff_bw_gbs": 146.5, "vram_ratio_vs_bf16": 4.85, "vram_ratio_vs_fp8": 2.44, "speedup_vs_bf16": 2.94, "speedup_vs_fp8": 1.66}},
+    {"batch_size": 8, "seq_len": 65536,  "n_layers": 10, "bf16": {"kv_mb": 10240.0, "best_med_ms": 44.30,  "best_bw_gbs": 242.4}, "fp8_e4m3": {"kv_mb": 5160.0,  "med_ms": 24.44, "eff_bw_gbs": 221.4}, "cdkv_v3_2bit": {"kv_mb": 2096.4, "med_ms": 13.49, "eff_bw_gbs": 162.9, "vram_ratio_vs_bf16": 4.88, "vram_ratio_vs_fp8": 2.46, "speedup_vs_bf16": 3.28, "speedup_vs_fp8": 1.81}},
+    {"batch_size": 8, "seq_len": 131072, "n_layers": 10, "bf16": {"kv_mb": 20480.0, "best_med_ms": 88.29,  "best_bw_gbs": 243.2}, "fp8_e4m3": {"kv_mb": 10320.0, "med_ms": 48.23, "eff_bw_gbs": 224.3}, "cdkv_v3_2bit": {"kv_mb": 4176.4, "med_ms": 25.30, "eff_bw_gbs": 173.1, "vram_ratio_vs_bf16": 4.90, "vram_ratio_vs_fp8": 2.47, "speedup_vs_bf16": 3.49, "speedup_vs_fp8": 1.91}},
+    {"batch_size": 8, "seq_len": 262144, "n_layers": 10, "bf16": {"kv_mb": 40960.0, "best_med_ms": 176.30, "best_bw_gbs": 243.6}, "fp8_e4m3": {"kv_mb": 20640.0, "med_ms": 96.05, "eff_bw_gbs": 225.3}, "cdkv_v3_2bit": {"kv_mb": 8336.4, "med_ms": 49.35, "eff_bw_gbs": 177.1, "vram_ratio_vs_bf16": 4.91, "vram_ratio_vs_fp8": 2.48, "speedup_vs_bf16": 3.57, "speedup_vs_fp8": 1.95}}
+  ],
+  "part2_e2e_qwen4_35b": []
+}
