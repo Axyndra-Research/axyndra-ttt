@@ -77,7 +77,19 @@ def verify_gb10_parity(basis: dict[str, Any], bundle_dir: Path, device: torch.de
     out_ref = F.scaled_dot_product_attention(
         q.float(), k_deq.repeat_interleave(8, dim=1).float(), v_deq.repeat_interleave(8, dim=1).float()
     ).to(torch.bfloat16)
-    out_tri = fused_cdkv_v3_decode_attention(q, cache)
+    out_tri = fused_cdkv_v3_decode_attention(q, cache, use_fused_epilogue=True)
+
+    # Also verify CD-KV v3.5 (4-bit RoPE + 2-bit Lloyd-Max + INT8 r=16 + fused epilogue)
+    cache_v35 = PackedCDKVv3LayerCache.from_dense_kv(
+        k_in, v_in, ek["mu_nope"], ek["U_nope"], ev["mu"], ev["U"],
+        rank=16, rope_dim=64, sink_tokens=4, recent_window=128, group_size=128,
+        clip_mode=clip_mode, rope_4bit=True, coeff_dtype="int8", quant_mode="lloyd_max",
+    )
+    k_deq_v35, v_deq_v35 = cache_v35.dequantize_full(dtype=torch.bfloat16)
+    out_v35_ref = F.scaled_dot_product_attention(
+        q.float(), k_deq_v35.repeat_interleave(8, dim=1).float(), v_deq_v35.repeat_interleave(8, dim=1).float()
+    ).to(torch.bfloat16)
+    out_v35_tri = fused_cdkv_v3_decode_attention(q, cache_v35, use_fused_epilogue=True)
 
     fp8_cache = PackedFP8LayerCache.from_dense_kv(k_in, v_in)
     k_fp8 = (fp8_cache.k_fp8.float() * fp8_cache.k_scale.float().unsqueeze(-1)).to(torch.bfloat16)
@@ -101,11 +113,16 @@ def verify_gb10_parity(basis: dict[str, Any], bundle_dir: Path, device: torch.de
         "unit_vec_v_mean_abs_diff": round(float((v_deq.float() - v_ref.float()).abs().mean().item()), 6),
         "triton_cdkv_max_abs_diff": round(float((out_tri.float() - out_ref.float()).abs().max().item()), 6),
         "triton_cdkv_cos_sim": round(float(F.cosine_similarity(out_tri.float().flatten(), out_ref.float().flatten(), dim=0).item()), 7),
+        "triton_cdkv_v35_max_abs_diff": round(float((out_v35_tri.float() - out_v35_ref.float()).abs().max().item()), 6),
+        "triton_cdkv_v35_cos_sim": round(float(F.cosine_similarity(out_v35_tri.float().flatten(), out_v35_ref.float().flatten(), dim=0).item()), 7),
+        "triton_cdkv_v35_k_mse": round(float((k_in.float() - k_deq_v35.float()).pow(2).mean().item()), 6),
+        "triton_cdkv_v35_v_mse": round(float((v_in.float() - v_deq_v35.float()).pow(2).mean().item()), 6),
         "triton_fp8_max_abs_diff": round(float((out_fp8_tri.float() - out_fp8_ref.float()).abs().max().item()), 6),
         "triton_bf16_max_abs_diff": round(float((out_bf16_tri.float() - out_bf16_ref.float()).abs().max().item()), 6),
         "native_fp8_sm": list(torch.cuda.get_device_capability(device)),
     }
     assert res["triton_cdkv_max_abs_diff"] < 1.5e-2 and res["triton_cdkv_cos_sim"] > 0.9999, f"CD-KV parity failed: {res}"
+    assert res["triton_cdkv_v35_max_abs_diff"] < 1.5e-2 and res["triton_cdkv_v35_cos_sim"] > 0.9999, f"CD-KV v3.5 parity failed: {res}"
     assert res["triton_fp8_max_abs_diff"] < 1.5e-2, f"FP8 parity failed: {res}"
     return res
 
@@ -222,7 +239,7 @@ def run_microbenchmark(
 
                 def _run_cdkv():
                     for i in range(n_layers):
-                        fused_cdkv_v3_decode_attention(q_list[i], cdkv_caches[i], scaling=scaling)
+                        fused_cdkv_v3_decode_attention(q_list[i], cdkv_caches[i], scaling=scaling, use_fused_epilogue=True)
 
                 cdkv_med, cdkv_mean = _time_fn(_run_cdkv)
                 rec["cdkv_v3_2bit"] = {
@@ -240,6 +257,44 @@ def run_microbenchmark(
                 del cdkv_caches
             except torch.cuda.OutOfMemoryError as e:
                 rec["cdkv_v3_2bit"] = {"error": f"OOM: {e}"}
+
+            # 4) Packed CD-KV v3.5 (4-bit RoPE + 2-bit Lloyd-Max NoPE + INT8 r=16 + Fused Epilogue)
+            try:
+                v35_caches = []
+                for l_idx in layer_ids:
+                    ek, ev = basis["key"][l_idx], basis["value"][l_idx]
+                    k_tmp = torch.randn((B, H_kv, T, D), device=device, dtype=torch.bfloat16) * 0.25
+                    v_tmp = torch.randn((B, H_kv, T, D), device=device, dtype=torch.bfloat16) * 0.25
+                    v35_caches.append(
+                        PackedCDKVv3LayerCache.from_dense_kv(
+                            k_tmp, v_tmp, ek["mu_nope"], ek["U_nope"], ev["mu"], ev["U"],
+                            rank=16, rope_dim=64, sink_tokens=4, recent_window=128, group_size=128,
+                            clip_mode="alpha_085", rope_4bit=True, coeff_dtype="int8", quant_mode="lloyd_max",
+                        )
+                    )
+                    del k_tmp, v_tmp
+                v35_bytes = sum(c.memory_bytes() for c in v35_caches)
+
+                def _run_v35():
+                    for i in range(n_layers):
+                        fused_cdkv_v3_decode_attention(q_list[i], v35_caches[i], scaling=scaling, use_fused_epilogue=True)
+
+                v35_med, v35_mean = _time_fn(_run_v35)
+                rec["cdkv_v35_fused"] = {
+                    "kv_mb": round(v35_bytes / (1024**2), 2),
+                    "med_ms": round(v35_med, 3),
+                    "mean_ms": round(v35_mean, 3),
+                    "eff_bw_gbs": round((v35_bytes / 1e9) / (v35_med / 1e3), 2),
+                }
+                if "best_med_ms" in rec.get("bf16", {}):
+                    rec["cdkv_v35_fused"]["vram_ratio_vs_bf16"] = round(rec["bf16"]["kv_mb"] / rec["cdkv_v35_fused"]["kv_mb"], 2)
+                    rec["cdkv_v35_fused"]["speedup_vs_bf16"] = round(rec["bf16"]["best_med_ms"] / v35_med, 2)
+                if "med_ms" in rec.get("fp8_e4m3", {}):
+                    rec["cdkv_v35_fused"]["vram_ratio_vs_fp8"] = round(rec["fp8_e4m3"]["kv_mb"] / rec["cdkv_v35_fused"]["kv_mb"], 2)
+                    rec["cdkv_v35_fused"]["speedup_vs_fp8"] = round(rec["fp8_e4m3"]["med_ms"] / v35_med, 2)
+                del v35_caches
+            except torch.cuda.OutOfMemoryError as e:
+                rec["cdkv_v35_fused"] = {"error": f"OOM: {e}"}
 
             del q_list
             gc.collect()
@@ -330,13 +385,26 @@ class PackedQwen4RuntimeState:
     """Holds per-layer packed KV caches (`PackedCDKVv3LayerCache` or `PackedFP8LayerCache`)
     outside HF's BF16 `DynamicCache` so full BF16 KV tensors are NEVER allocated."""
 
-    def __init__(self, mode: str, attn_mode: str, basis: dict[str, Any] | None = None, clip_mode: str = "alpha_085") -> None:
-        assert mode in ("stock_bf16", "packed_fp8", "packed_cdkv_v3_2bit")
+    def __init__(
+        self,
+        mode: str,
+        attn_mode: str,
+        basis: dict[str, Any] | None = None,
+        clip_mode: str = "p99",
+        *,
+        storage_mode: str = "C3_ring_recent",
+        init_capacity: int = 0,
+        layer_clip_modes: dict[int, str] | None = None,
+    ) -> None:
+        assert mode in ("stock_bf16", "packed_fp8", "packed_cdkv_v3_2bit", "packed_cdkv_v35_2bit")
         assert attn_mode in ("dense", "qsa_sparse")
         self.mode = mode
         self.attn_mode = attn_mode
         self.basis = basis
         self.clip_mode = clip_mode
+        self.storage_mode = storage_mode
+        self.init_capacity = int(init_capacity)
+        self.layer_clip_modes = dict(layer_clip_modes) if layer_clip_modes else {}
         self.layers: dict[int, Any] = {}
 
     def get_or_create(self, layer_idx: int) -> Any:
@@ -346,9 +414,21 @@ class PackedQwen4RuntimeState:
             elif self.mode == "packed_cdkv_v3_2bit":
                 ek = self.basis["key"][layer_idx]
                 ev = self.basis["value"][layer_idx]
+                l_clip = self.layer_clip_modes.get(layer_idx, self.clip_mode)
                 self.layers[layer_idx] = PackedCDKVv3LayerCache(
                     ek["mu_nope"], ek["U_nope"], ev["mu"], ev["U"],
-                    rank=16, rope_dim=64, sink_tokens=4, recent_window=128, group_size=128, clip_mode=self.clip_mode,
+                    rank=16, rope_dim=64, sink_tokens=4, recent_window=128, group_size=128,
+                    clip_mode=l_clip, storage_mode=self.storage_mode, init_capacity=self.init_capacity,
+                )
+            elif self.mode == "packed_cdkv_v35_2bit":
+                ek = self.basis["key"][layer_idx]
+                ev = self.basis["value"][layer_idx]
+                l_clip = self.layer_clip_modes.get(layer_idx, self.clip_mode)
+                self.layers[layer_idx] = PackedCDKVv3LayerCache(
+                    ek["mu_nope"], ek["U_nope"], ev["mu"], ev["U"],
+                    rank=16, rope_dim=64, sink_tokens=4, recent_window=128, group_size=128,
+                    clip_mode=l_clip, rope_4bit=True, coeff_dtype="int8", quant_mode="lloyd_max",
+                    storage_mode=self.storage_mode, init_capacity=self.init_capacity,
                 )
         return self.layers[layer_idx]
 
@@ -418,14 +498,39 @@ def patch_qwen4_packed_attention(state: PackedQwen4RuntimeState):
                 attn_output = fused_bf16_decode_attention(query_states, key_states, value_states, scaling=self.scaling)
                 attn_output = attn_output.transpose(1, 2).reshape(*input_shape, -1).contiguous()
             else:
+                # Bounded-VRAM tiled causal prefill for stock_bf16 too (prevents math-SDPA OOM at B=4, T=64K-128K!)
                 T_k = key_states.shape[2]
-                q_pos = torch.arange(T_k - q_len, T_k, device=query_states.device)[:, None]
-                k_pos = torch.arange(0, T_k, device=query_states.device)[None, :]
-                c_mask = (k_pos <= q_pos)[None, None, :, :]
-                attn_output = F.scaled_dot_product_attention(
-                    query_states, key_states, value_states, attn_mask=c_mask, scale=self.scaling, enable_gqa=True
-                )
-                attn_output = attn_output.transpose(1, 2).reshape(*input_shape, -1).contiguous()
+                B_k, H_q, Q_l, D_k = query_states.shape
+                G_k = H_q // key_states.shape[1]
+                q_start_pos = T_k - Q_l
+                out_bf = torch.empty_like(query_states)
+                q_tile = 256
+                kv_tile = 4096
+                for qs in range(0, Q_l, q_tile):
+                    qe = min(Q_l, qs + q_tile)
+                    q_blk = query_states[:, :, qs:qe, :].float()
+                    qb = qe - qs
+                    m_i = torch.full((B_k, H_q, qb), -1e20, device=query_states.device, dtype=torch.float32)
+                    l_i = torch.zeros((B_k, H_q, qb), device=query_states.device, dtype=torch.float32)
+                    acc = torch.zeros((B_k, H_q, qb, D_k), device=query_states.device, dtype=torch.float32)
+                    q_pos = torch.arange(q_start_pos + qs, q_start_pos + qe, device=query_states.device)[:, None]
+                    for ks in range(0, T_k, kv_tile):
+                        ke = min(T_k, ks + kv_tile)
+                        k_rep = key_states[:, :, ks:ke, :].repeat_interleave(G_k, dim=1).float()
+                        v_rep = value_states[:, :, ks:ke, :].repeat_interleave(G_k, dim=1).float()
+                        scores = torch.matmul(q_blk, k_rep.transpose(-1, -2)) * self.scaling
+                        k_pos = torch.arange(ks, ke, device=query_states.device)[None, :]
+                        scores = scores.masked_fill(~(k_pos <= q_pos)[None, None, :, :], -1e20)
+                        m_blk = scores.amax(dim=-1)
+                        m_new = torch.maximum(m_i, m_blk)
+                        alpha = torch.exp(m_i - m_new)
+                        p = torch.exp(scores - m_new.unsqueeze(-1))
+                        l_i = l_i * alpha + p.sum(dim=-1)
+                        acc = acc * alpha.unsqueeze(-1) + torch.matmul(p, v_rep)
+                        m_i = m_new
+                        del k_rep, v_rep, scores, p
+                    out_bf[:, :, qs:qe, :] = (acc / l_i.clamp_min(1e-20).unsqueeze(-1)).to(query_states.dtype)
+                attn_output = out_bf.transpose(1, 2).reshape(*input_shape, -1).contiguous()
             attn_output = attn_output * torch.sigmoid(gate)
             return self.o_proj(attn_output), None
 
@@ -516,9 +621,12 @@ def run_e2e_single_config(
         for s in range(0, T_prompt, chunk_size):
             chunk = input_ids[:, s : s + chunk_size]
             pos = torch.arange(s, s + chunk.shape[1], device=input_ids.device, dtype=torch.long).unsqueeze(0).expand(B, -1)
-            out = model(input_ids=chunk, position_ids=pos, past_key_values=pkv, use_cache=True)
+            try:
+                out = model(input_ids=chunk, position_ids=pos, past_key_values=pkv, use_cache=True, logits_to_keep=1)
+            except TypeError:
+                out = model(input_ids=chunk, position_ids=pos, past_key_values=pkv, use_cache=True)
             pkv = out.past_key_values
-            last_logits = out.logits[:, -1:, :]
+            last_logits = out.logits[:, -1:, :].detach()
             del out
         torch.cuda.synchronize()
         prefill_s = time.perf_counter() - t_pre0
@@ -588,12 +696,16 @@ def main() -> None:
     ap.add_argument("--e2e-lens", nargs="+", type=int, default=[16384, 32768, 65536, 131072])
     ap.add_argument("--e2e-batches", nargs="+", type=int, default=[1, 4])
     ap.add_argument("--skip-part1", action="store_true", help="Preserve existing part1_microbench_10layer_qsa from --out and resume Part 2 only")
+    ap.add_argument("--include-v35", action="store_true", help="Also run packed_cdkv_v35_2bit (4b RoPE + Lloyd-Max + INT8 + fused epilogue) in Part 2")
     ap.add_argument("--chunk-size", type=int, default=512, help="Prefill chunk size (512 bounds B=4 logits/mask peak RAM on GB10 unified memory)")
+    ap.add_argument("--cuda-mem-frac", type=float, default=0.72, help="Hard per-process CUDA memory cap (protects GB10 unified-memory OS from starvation)")
     ap.add_argument("--out", default=str(REPO_ROOT / "results" / "Q13-QWEN4-E008-PACKED-2BIT-SPEED-VRAM.json"))
     args = ap.parse_args()
 
     t0 = time.perf_counter()
     device = torch.device("cuda:0")
+    if 0.0 < args.cuda_mem_frac < 1.0:
+        torch.cuda.set_per_process_memory_fraction(args.cuda_mem_frac, device=0)
     gpu_name = torch.cuda.get_device_name(0)
     bundle_dir = Path(args.bundle_dir)
     out_path = Path(args.out)
@@ -673,7 +785,8 @@ def main() -> None:
                 cell: dict[str, Any] = {"attn_mode": attn_mode, "batch_size": B, "prompt_len": T, "runs": {}}
                 ref_ids = None
                 fp8_ids = None
-                for mode in ("stock_bf16", "packed_fp8", "packed_cdkv_v3_2bit"):
+                e2e_modes = ("stock_bf16", "packed_fp8", "packed_cdkv_v3_2bit", "packed_cdkv_v35_2bit") if args.include_v35 else ("stock_bf16", "packed_fp8", "packed_cdkv_v3_2bit")
+                for mode in e2e_modes:
                     try:
                         r = run_e2e_single_config(
                             model, input_ids, mode=mode, attn_mode=attn_mode, basis=basis,
@@ -699,7 +812,7 @@ def main() -> None:
                 e2e_rows.append(cell)
                 # Print compact live summary line
                 parts = []
-                for m in ("stock_bf16", "packed_fp8", "packed_cdkv_v3_2bit"):
+                for m in e2e_modes:
                     rv = cell["runs"].get(m, {})
                     if "decode_total_tok_s" in rv:
                         parts.append(

@@ -1,11 +1,11 @@
-# `axyndra-ttt` (`v0.2.1`) — Geometric Test-Time Training & Static Cone-Debiased KV Compression for Local LLMs
+# `axyndra-ttt` (`v0.2.2`) — Geometric Test-Time Training & Static Cone-Debiased KV Compression for Local LLMs
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Release](https://img.shields.io/badge/Release-v0.2.1-blue)](https://github.com/Axyndra-Research/axyndra-ttt/releases/tag/v0.2.1)
+[![Release](https://img.shields.io/badge/Release-v0.2.2-blue)](https://github.com/Axyndra-Research/axyndra-ttt/releases/tag/v0.2.2)
 [![Models](https://img.shields.io/badge/Verified-Qwen3%204B%E2%80%9330B--MoE%20%2B%20Qwen4--35B--A3B--FP8-brightgreen)](#headline-results)
 [![Website](https://img.shields.io/badge/Axyndra%20Research-axyndra--research.org-6c5ce7)](https://axyndra-research.org/q-genesis/local-llm-ttt/)
 
-> **Making local open-weight LLMs think harder at test time and remember 6× more context up to 64K tokens on a single consumer/workstation GPU — with zero optimizer VRAM overhead and zero runtime SVD.**
+> **Making local open-weight LLMs adapt selectively with 12.3× less forgetting and decode 2.36× faster at 256K context (4.9× smaller KV cache) on a single workstation GPU — with zero optimizer VRAM overhead, zero runtime SVD, and full 8 GB SHA-256 reset verification.**
 
 Want the plain-English breakdown before diving into code? Read **[EXPLAINER.md](EXPLAINER.md)** — or dive straight into the full **[Qwen4-35B-A3B-FP8 Benchmark Report](QWEN4_35B_MOE_BENCHMARK_REPORT.md)**.
 
@@ -73,7 +73,22 @@ All results below are backed by **44 raw JSON logs** in [`results/`](results/) a
 | **`+4. 1.58b CD-KV v3 Full (p99+w128)`** | **`7.4034`** | **`0.04086`** | **`-74.1%`** | **`2.861`** | **`25/25 (100.0%)`** |
 | **`2b CD-KV v3 Full (a085+w128)`** | **`7.3719`** | **`0.02937`** | **`-81.4%`** | **`3.276`** | **`25/25 (100.0%)`** |
 
-#### NEW in `v0.2.1`: Hard Long-Context (`16K–64K`, `E007`) & Real Packed `uint8` 2-Bit Triton Kernel (`E008`, Blackwell GB10)
+#### NEW in `v0.2.2`: Preallocated `C3_ring_recent` + Fused Triton Exact `p99` (`256K = 2.36× BF16`) & Track 2B Selective Adaptation (`N=99` ARC, `12.3×` Drift Cut)
+
+- **Promoted Default `CD-KV v3` Runtime ([`src/ttt_minsr/packed_cdkv_v3.py`](src/ttt_minsr/packed_cdkv_v3.py), `T2B-A08`, `T2B-A09`, `T2B-A10`):**
+  - **Fused Triton Exact Top-3/Bottom-3 `p01/p99` Kernel (`group_size=128`):** Quantizes a 128-token flush across all 10 QSA layers in **`3.812 ms`** — **`1.64×` faster than `torch.quantile` (`6.249 ms`) and `7.3%` faster than `amin/amax` `alpha_085` (`4.110 ms`)**, with `1.43e-5` max raw error and `9/9` bit-identical 32-token greedy generations at `64K`.
+  - **Exclusively Isolated `Qwen/Qwen4-35B-A3B-FP8` Scaling on Spark GB10:**
+    - **`64K B=1` (`T2B-A08`):** **`23.76 tok/s`** (`+36.9%` vs BF16 `17.36`, `+17.0%` vs FP8 `20.31`), flush spike cut **`-41.2%`** (`+4.14 ms` vs `+10.23 ms`), `264.2 MB` KV (`55.90 GiB` peak).
+    - **`64K B=2` (`T2B-A02`):** **`43.57 agg tok/s`** (`+67.5%` vs BF16 `26.01`, `+31.9%` vs FP8 `33.03`), completely eliminating `C0`'s `383.17 ms` allocator-reallocation stall (`24.5×` lower jitter).
+    - **`128K B=1 (3×)` (`T2B-A10`):** **`22.94 tok/s`** (**`+72.7%` vs BF16 `13.28`**, **`+33.2%` vs FP8 `17.22`**), flush spike **`+2.00 ms`** (`3.95×` smaller than `C0`), **`183×` less decode copying** (`22.0` vs `4,018 MB`), `524.2 MB` KV (`56.17 GiB`).
+    - **`256K B=1 (2× + headroom probe)` (`T2B-A10`):** **`21.41 tok/s`** (**`2.36×` BF16 `9.07`**, **`1.64×` FP8 `13.09`**), flush spike **`+1.77 ms`** (`7.3×` smaller than `C0`), **`277×` less copying** (`11.0` vs `3,048 MB`), **`1.02 GB` KV (`4.91×` smaller than `5.00 GB` BF16, saving `3.96 GiB` peak VRAM at `56.66 GiB`)**.
+  - **Clean `16K/32K` Quality & Honest Boundaries (`T2B-A09`, 56 prompts):** `31/32` (`97%`) parity with BF16/FP8 on `MK-NIAH`, `Variable Tracking`, sandbox `Code`, and fixed `Multi-Doc QA`; on 24 dense arithmetic ledger-summation (`agg_qa`) prompts, BOTH FP8 (`1/24`) and 2-bit CD-KV (`0/24`) trail BF16 (`5/24`). Cold prefill carries `+13.5%–16.1%` overhead vs BF16 at 64K–256K (pays off for long outputs or prefix reuse).
+- **Track 2B Selective Self-Gating & Retention Geometry (`Qwen3-4B`, `T2B-B02`, `B03`, `B06`, `B08`):**
+  - **Full 8.04 GB SHA-256 Reset Verification (`T2B-B08`, [`src/ttt_minsr/weight_fingerprint.py`](src/ttt_minsr/weight_fingerprint.py)):** Verified bit-exact base weight invariance across all 398 tensors (`912022cbb3f1bfc9`), `0.00e+00` post-reset logit diff, and `10/10` forward-vs-reversed task-order invariance.
+  - **`N=99` Disjoint Fresh ARC-AGI-1 (`T2B-B02`):** Zero-leakage `high_loo_gate` solves **`21/99 (21.21%)` HYB** vs uniform 3-step `15/99 (15.15%)` (**`+6.06 pp [+2.02, +11.11]`**, **`6W/0L/93T`**, `p=0.030` vs 200-seed random) in **`-40.9%` lower total wall-clock** and `1.91×` lower drift (strict OOS frozen threshold on held-out `N=75`: `+8.00 pp [+2.67, +14.67]`, `6W/0L`). *Honest boundary:* unweighted `MAJ` alone is inconclusive (`+1.01 pp [-3.03, +5.05]`), and cross-domain transfer exhibits an Inverted-U learnability window (`B05`/`B05b`).
+  - **`Retention-GEP + SVD Anchors` (`T2B-B06`, 8-cell Basis × Anchor Matrix):** Cuts unseen retention NLL drift **`12.3×`** (`0.0141` vs `0.1735` for `X-SVD + No`) and fresh chat KL **`3.0×`** (`0.0112` vs `0.0331`) at `100%` (`6/6`) sandbox coding retention and top-tied `8/24` ARC solves.
+
+#### `v0.2.1`: Hard Long-Context (`16K–64K`, `E007`) & Initial Packed `uint8` 2-Bit Triton Kernel (`E008`, Blackwell GB10)
 
 Evaluated on `Qwen/Qwen4-35B-A3B-FP8` reusing our frozen `472 KiB` `qwen4_35b_cdkv_v3_basis.safetensors` (**zero recalibration**):
 - **Hard Long-Context (`16K / 32K / 64K`, [`results/Q13-QWEN4-E007-HARD-LONGCTX-2BIT.json`](results/Q13-QWEN4-E007-HARD-LONGCTX-2BIT.json)):**

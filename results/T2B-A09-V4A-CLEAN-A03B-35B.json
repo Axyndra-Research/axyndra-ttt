@@ -1,0 +1,4285 @@
+{
+  "run_id": "T2B-A09-V4A-CLEAN-A03B-35B",
+  "timestamp_utc": "2026-12-15T22:56:54Z",
+  "model": "Qwen/Qwen4-35B-A3B-FP8",
+  "lens": [
+    16384,
+    32768
+  ],
+  "n_agg_per_len": 12,
+  "n_other_per_len": 4,
+  "v4a_layer_clips": {
+    "19": "alpha_085",
+    "27": "alpha_085"
+  },
+  "multi_doc_qa_leakage_fixed": true,
+  "elapsed_sec": 6322.2,
+  "aggregate": {
+    "bf16_oracle": {
+      "passed": 37,
+      "total": 56,
+      "pass_pct": 66.07,
+      "by_family": {
+        "agg_qa": "5/24",
+        "code": "8/8",
+        "mk_niah": "8/8",
+        "multi_doc_qa": "8/8",
+        "variable_tracking": "8/8"
+      },
+      "median_decode_tok_s": 21.27,
+      "median_prefill_s": 31.9,
+      "mean_first_tok_kl": 0.0,
+      "first_tok_top1_pct": 100.0
+    },
+    "fp8_e4m3": {
+      "passed": 33,
+      "total": 56,
+      "pass_pct": 58.93,
+      "by_family": {
+        "agg_qa": "1/24",
+        "code": "8/8",
+        "mk_niah": "8/8",
+        "multi_doc_qa": "8/8",
+        "variable_tracking": "8/8"
+      },
+      "median_decode_tok_s": 22.2,
+      "median_prefill_s": 23.26,
+      "mean_first_tok_kl": 0.293817,
+      "first_tok_top1_pct": 91.07
+    },
+    "cdkv_v3_p99": {
+      "passed": 31,
+      "total": 56,
+      "pass_pct": 55.36,
+      "by_family": {
+        "agg_qa": "0/24",
+        "code": "8/8",
+        "mk_niah": "8/8",
+        "multi_doc_qa": "7/8",
+        "variable_tracking": "8/8"
+      },
+      "median_decode_tok_s": 22.66,
+      "median_prefill_s": 24.79,
+      "mean_first_tok_kl": 0.439335,
+      "first_tok_top1_pct": 85.71
+    },
+    "cdkv_v4a_clip": {
+      "passed": 32,
+      "total": 56,
+      "pass_pct": 57.14,
+      "by_family": {
+        "agg_qa": "0/24",
+        "code": "8/8",
+        "mk_niah": "8/8",
+        "multi_doc_qa": "8/8",
+        "variable_tracking": "8/8"
+      },
+      "median_decode_tok_s": 22.57,
+      "median_prefill_s": 24.67,
+      "mean_first_tok_kl": 0.443953,
+      "first_tok_top1_pct": 83.93
+    }
+  },
+  "records": [
+    {
+      "id": "clean_mkniah_16384_0",
+      "ctx_len_target": 16384,
+      "prompt_tokens": 12545,
+      "family": "mk_niah",
+      "results": {
+        "bf16_oracle": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 63,
+          "prefill_s": 47.735,
+          "decode_s": 10.263,
+          "decode_tok_s": 6.14,
+          "kv_mb": 246.25,
+          "text_preview": "TAG-K0-208 => VAL-72702\nTAG-L0-196 => VAL-26006\nTAG-M0-772 => VAL-47256\nTAG-N0-354 => VAL-93171"
+        },
+        "fp8_e4m3": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 63,
+          "prefill_s": 13.065,
+          "decode_s": 3.894,
+          "decode_tok_s": 16.18,
+          "kv_mb": 124.09,
+          "text_preview": "TAG-K0-208 => VAL-72702\nTAG-L0-196 => VAL-26006\nTAG-M0-772 => VAL-47256\nTAG-N0-354 => VAL-93171"
+        },
+        "cdkv_v3_p99": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 63,
+          "prefill_s": 13.09,
+          "decode_s": 6.151,
+          "decode_tok_s": 10.24,
+          "kv_mb": 53.01,
+          "text_preview": "TAG-K0-208 => VAL-72702\nTAG-L0-196 => VAL-26006\nTAG-M0-772 => VAL-47256\nTAG-N0-354 => VAL-93171"
+        },
+        "cdkv_v4a_clip": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 63,
+          "prefill_s": 12.913,
+          "decode_s": 2.607,
+          "decode_tok_s": 24.16,
+          "kv_mb": 53.01,
+          "text_preview": "TAG-K0-208 => VAL-72702\nTAG-L0-196 => VAL-26006\nTAG-M0-772 => VAL-47256\nTAG-N0-354 => VAL-93171"
+        }
+      },
+      "first_tok_kl": {
+        "fp8_e4m3": {
+          "first_tok_kl": 0.000599,
+          "top1_match": 1
+        },
+        "cdkv_v3_p99": {
+          "first_tok_kl": 0.014538,
+          "top1_match": 1
+        },
+        "cdkv_v4a_clip": {
+          "first_tok_kl": 0.000535,
+          "top1_match": 1
+        }
+      },
+      "timestamp_utc": "2026-12-15T21:19:20Z"
+    },
+    {
+      "id": "clean_mkniah_16384_1",
+      "ctx_len_target": 16384,
+      "prompt_tokens": 12710,
+      "family": "mk_niah",
+      "results": {
+        "bf16_oracle": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 63,
+          "prefill_s": 12.79,
+          "decode_s": 3.28,
+          "decode_tok_s": 19.21,
+          "kv_mb": 249.47,
+          "text_preview": "TAG-K1-984 => VAL-72391\nTAG-L1-569 => VAL-68605\nTAG-M1-437 => VAL-55256\nTAG-N1-959 => VAL-83331"
+        },
+        "fp8_e4m3": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 63,
+          "prefill_s": 12.698,
+          "decode_s": 3.656,
+          "decode_tok_s": 17.23,
+          "kv_mb": 125.71,
+          "text_preview": "TAG-K1-984 => VAL-72391\nTAG-L1-569 => VAL-68605\nTAG-M1-437 => VAL-55256\nTAG-N1-959 => VAL-83331"
+        },
+        "cdkv_v3_p99": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 63,
+          "prefill_s": 13.023,
+          "decode_s": 2.98,
+          "decode_tok_s": 21.14,
+          "kv_mb": 54.24,
+          "text_preview": "TAG-K1-984 => VAL-72391\nTAG-L1-569 => VAL-68605\nTAG-M1-437 => VAL-55256\nTAG-N1-959 => VAL-83331"
+        },
+        "cdkv_v4a_clip": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 63,
+          "prefill_s": 13.078,
+          "decode_s": 2.802,
+          "decode_tok_s": 22.48,
+          "kv_mb": 54.24,
+          "text_preview": "TAG-K1-984 => VAL-72391\nTAG-L1-569 => VAL-68605\nTAG-M1-437 => VAL-55256\nTAG-N1-959 => VAL-83331"
+        }
+      },
+      "first_tok_kl": {
+        "fp8_e4m3": {
+          "first_tok_kl": 0.000299,
+          "top1_match": 1
+        },
+        "cdkv_v3_p99": {
+          "first_tok_kl": 0.002626,
+          "top1_match": 1
+        },
+        "cdkv_v4a_clip": {
+          "first_tok_kl": 0.001601,
+          "top1_match": 1
+        }
+      },
+      "timestamp_utc": "2026-12-15T21:20:26Z"
+    },
+    {
+      "id": "clean_mkniah_16384_2",
+      "ctx_len_target": 16384,
+      "prompt_tokens": 12443,
+      "family": "mk_niah",
+      "results": {
+        "bf16_oracle": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 63,
+          "prefill_s": 12.209,
+          "decode_s": 3.636,
+          "decode_tok_s": 17.33,
+          "kv_mb": 244.26,
+          "text_preview": "TAG-K2-687 => VAL-43226\nTAG-L2-220 => VAL-42109\nTAG-M2-349 => VAL-92976\nTAG-N2-678 => VAL-43320"
+        },
+        "fp8_e4m3": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 63,
+          "prefill_s": 12.705,
+          "decode_s": 3.584,
+          "decode_tok_s": 17.58,
+          "kv_mb": 123.08,
+          "text_preview": "TAG-K2-687 => VAL-43226\nTAG-L2-220 => VAL-42109\nTAG-M2-349 => VAL-92976\nTAG-N2-678 => VAL-43320"
+        },
+        "cdkv_v3_p99": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 63,
+          "prefill_s": 13.076,
+          "decode_s": 3.111,
+          "decode_tok_s": 20.25,
+          "kv_mb": 53.01,
+          "text_preview": "TAG-K2-687 => VAL-43226\nTAG-L2-220 => VAL-42109\nTAG-M2-349 => VAL-92976\nTAG-N2-678 => VAL-43320"
+        },
+        "cdkv_v4a_clip": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 63,
+          "prefill_s": 12.664,
+          "decode_s": 2.825,
+          "decode_tok_s": 22.3,
+          "kv_mb": 53.01,
+          "text_preview": "TAG-K2-687 => VAL-43226\nTAG-L2-220 => VAL-42109\nTAG-M2-349 => VAL-92976\nTAG-N2-678 => VAL-43320"
+        }
+      },
+      "first_tok_kl": {
+        "fp8_e4m3": {
+          "first_tok_kl": 0.058783,
+          "top1_match": 1
+        },
+        "cdkv_v3_p99": {
+          "first_tok_kl": 0.060901,
+          "top1_match": 1
+        },
+        "cdkv_v4a_clip": {
+          "first_tok_kl": 0.105268,
+          "top1_match": 1
+        }
+      },
+      "timestamp_utc": "2026-12-15T21:21:31Z"
+    },
+    {
+      "id": "clean_mkniah_16384_3",
+      "ctx_len_target": 16384,
+      "prompt_tokens": 12854,
+      "family": "mk_niah",
+      "results": {
+        "bf16_oracle": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 63,
+          "prefill_s": 12.707,
+          "decode_s": 3.46,
+          "decode_tok_s": 18.21,
+          "kv_mb": 252.29,
+          "text_preview": "TAG-K3-638 => VAL-69443\nTAG-L3-218 => VAL-23472\nTAG-M3-998 => VAL-43734\nTAG-N3-844 => VAL-78526"
+        },
+        "fp8_e4m3": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 63,
+          "prefill_s": 12.987,
+          "decode_s": 3.57,
+          "decode_tok_s": 17.65,
+          "kv_mb": 127.13,
+          "text_preview": "TAG-K3-638 => VAL-69443\nTAG-L3-218 => VAL-23472\nTAG-M3-998 => VAL-43734\nTAG-N3-844 => VAL-78526"
+        },
+        "cdkv_v3_p99": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 63,
+          "prefill_s": 13.513,
+          "decode_s": 2.809,
+          "decode_tok_s": 22.43,
+          "kv_mb": 55.06,
+          "text_preview": "TAG-K3-638 => VAL-69443\nTAG-L3-218 => VAL-23472\nTAG-M3-998 => VAL-43734\nTAG-N3-844 => VAL-78526"
+        },
+        "cdkv_v4a_clip": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 63,
+          "prefill_s": 13.386,
+          "decode_s": 2.975,
+          "decode_tok_s": 21.17,
+          "kv_mb": 55.06,
+          "text_preview": "TAG-K3-638 => VAL-69443\nTAG-L3-218 => VAL-23472\nTAG-M3-998 => VAL-43734\nTAG-N3-844 => VAL-78526"
+        }
+      },
+      "first_tok_kl": {
+        "fp8_e4m3": {
+          "first_tok_kl": 0.000458,
+          "top1_match": 1
+        },
+        "cdkv_v3_p99": {
+          "first_tok_kl": 0.001405,
+          "top1_match": 1
+        },
+        "cdkv_v4a_clip": {
+          "first_tok_kl": 0.001605,
+          "top1_match": 1
+        }
+      },
+      "timestamp_utc": "2026-12-15T21:22:38Z"
+    },
+    {
+      "id": "clean_vt_16384_0",
+      "ctx_len_target": 16384,
+      "prompt_tokens": 12861,
+      "family": "variable_tracking",
+      "results": {
+        "bf16_oracle": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 8,
+          "prefill_s": 13.425,
+          "decode_s": 0.455,
+          "decode_tok_s": 17.58,
+          "kv_mb": 251.35,
+          "text_preview": "**520286**"
+        },
+        "fp8_e4m3": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 8,
+          "prefill_s": 13.68,
+          "decode_s": 0.411,
+          "decode_tok_s": 19.47,
+          "kv_mb": 126.66,
+          "text_preview": "**520286**"
+        },
+        "cdkv_v3_p99": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 6,
+          "prefill_s": 13.386,
+          "decode_s": 0.267,
+          "decode_tok_s": 22.48,
+          "kv_mb": 54.08,
+          "text_preview": "520286"
+        },
+        "cdkv_v4a_clip": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 6,
+          "prefill_s": 13.418,
+          "decode_s": 0.268,
+          "decode_tok_s": 22.41,
+          "kv_mb": 54.08,
+          "text_preview": "520286"
+        }
+      },
+      "first_tok_kl": {
+        "fp8_e4m3": {
+          "first_tok_kl": 0.003188,
+          "top1_match": 1
+        },
+        "cdkv_v3_p99": {
+          "first_tok_kl": 4.76293,
+          "top1_match": 0
+        },
+        "cdkv_v4a_clip": {
+          "first_tok_kl": 4.123015,
+          "top1_match": 0
+        }
+      },
+      "timestamp_utc": "2026-12-15T21:23:35Z"
+    },
+    {
+      "id": "clean_vt_16384_1",
+      "ctx_len_target": 16384,
+      "prompt_tokens": 12428,
+      "family": "variable_tracking",
+      "results": {
+        "bf16_oracle": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 8,
+          "prefill_s": 12.689,
+          "decode_s": 0.351,
+          "decode_tok_s": 22.77,
+          "kv_mb": 242.89,
+          "text_preview": "**644240**"
+        },
+        "fp8_e4m3": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 8,
+          "prefill_s": 12.839,
+          "decode_s": 0.38,
+          "decode_tok_s": 21.04,
+          "kv_mb": 122.39,
+          "text_preview": "**644240**"
+        },
+        "cdkv_v3_p99": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 8,
+          "prefill_s": 12.718,
+          "decode_s": 0.359,
+          "decode_tok_s": 22.26,
+          "kv_mb": 51.64,
+          "text_preview": "**644240**"
+        },
+        "cdkv_v4a_clip": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 8,
+          "prefill_s": 12.872,
+          "decode_s": 0.441,
+          "decode_tok_s": 18.13,
+          "kv_mb": 51.64,
+          "text_preview": "**644240**"
+        }
+      },
+      "first_tok_kl": {
+        "fp8_e4m3": {
+          "first_tok_kl": 9e-06,
+          "top1_match": 1
+        },
+        "cdkv_v3_p99": {
+          "first_tok_kl": 0.056456,
+          "top1_match": 1
+        },
+        "cdkv_v4a_clip": {
+          "first_tok_kl": 6.4e-05,
+          "top1_match": 1
+        }
+      },
+      "timestamp_utc": "2026-12-15T21:24:29Z"
+    },
+    {
+      "id": "clean_vt_16384_2",
+      "ctx_len_target": 16384,
+      "prompt_tokens": 12825,
+      "family": "variable_tracking",
+      "results": {
+        "bf16_oracle": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 8,
+          "prefill_s": 13.296,
+          "decode_s": 0.426,
+          "decode_tok_s": 18.79,
+          "kv_mb": 250.64,
+          "text_preview": "**847691**"
+        },
+        "fp8_e4m3": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 8,
+          "prefill_s": 13.543,
+          "decode_s": 0.342,
+          "decode_tok_s": 23.41,
+          "kv_mb": 126.3,
+          "text_preview": "**847691**"
+        },
+        "cdkv_v3_p99": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 8,
+          "prefill_s": 13.189,
+          "decode_s": 0.329,
+          "decode_tok_s": 24.3,
+          "kv_mb": 53.42,
+          "text_preview": "**847691**"
+        },
+        "cdkv_v4a_clip": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 8,
+          "prefill_s": 13.306,
+          "decode_s": 0.33,
+          "decode_tok_s": 24.24,
+          "kv_mb": 53.42,
+          "text_preview": "**847691**"
+        }
+      },
+      "first_tok_kl": {
+        "fp8_e4m3": {
+          "first_tok_kl": 0.164365,
+          "top1_match": 1
+        },
+        "cdkv_v3_p99": {
+          "first_tok_kl": 0.006157,
+          "top1_match": 1
+        },
+        "cdkv_v4a_clip": {
+          "first_tok_kl": 0.012295,
+          "top1_match": 1
+        }
+      },
+      "timestamp_utc": "2026-12-15T21:25:25Z"
+    },
+    {
+      "id": "clean_vt_16384_3",
+      "ctx_len_target": 16384,
+      "prompt_tokens": 12606,
+      "family": "variable_tracking",
+      "results": {
+        "bf16_oracle": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 8,
+          "prefill_s": 11.936,
+          "decode_s": 0.346,
+          "decode_tok_s": 23.13,
+          "kv_mb": 246.37,
+          "text_preview": "**359482**"
+        },
+        "fp8_e4m3": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 8,
+          "prefill_s": 12.134,
+          "decode_s": 0.382,
+          "decode_tok_s": 20.93,
+          "kv_mb": 124.15,
+          "text_preview": "**359482**"
+        },
+        "cdkv_v3_p99": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 8,
+          "prefill_s": 12.909,
+          "decode_s": 0.338,
+          "decode_tok_s": 23.67,
+          "kv_mb": 53.12,
+          "text_preview": "**359482**"
+        },
+        "cdkv_v4a_clip": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 8,
+          "prefill_s": 13.572,
+          "decode_s": 0.412,
+          "decode_tok_s": 19.42,
+          "kv_mb": 53.12,
+          "text_preview": "**359482**"
+        }
+      },
+      "first_tok_kl": {
+        "fp8_e4m3": {
+          "first_tok_kl": 0.018275,
+          "top1_match": 1
+        },
+        "cdkv_v3_p99": {
+          "first_tok_kl": 0.245294,
+          "top1_match": 1
+        },
+        "cdkv_v4a_clip": {
+          "first_tok_kl": 0.01175,
+          "top1_match": 1
+        }
+      },
+      "timestamp_utc": "2026-12-15T21:26:18Z"
+    },
+    {
+      "id": "clean_aggqa_16384_0",
+      "ctx_len_target": 16384,
+      "prompt_tokens": 12427,
+      "family": "agg_qa",
+      "results": {
+        "bf16_oracle": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 11.841,
+          "decode_s": 0.349,
+          "decode_tok_s": 22.93,
+          "kv_mb": 242.87,
+          "text_preview": "COUNT=6 SUM=357"
+        },
+        "fp8_e4m3": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 12.748,
+          "decode_s": 0.446,
+          "decode_tok_s": 17.94,
+          "kv_mb": 122.38,
+          "text_preview": "COUNT=6 SUM=338"
+        },
+        "cdkv_v3_p99": {
+          "grade": {
+            "passed": false,
+            "partial": 0.5,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 12.668,
+          "decode_s": 0.349,
+          "decode_tok_s": 22.89,
+          "kv_mb": 51.62,
+          "text_preview": "COUNT=7 SUM=418"
+        },
+        "cdkv_v4a_clip": {
+          "grade": {
+            "passed": false,
+            "partial": 0.5,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 12.745,
+          "decode_s": 0.361,
+          "decode_tok_s": 22.13,
+          "kv_mb": 51.62,
+          "text_preview": "COUNT=7 SUM=375"
+        }
+      },
+      "first_tok_kl": {
+        "fp8_e4m3": {
+          "first_tok_kl": 0.342466,
+          "top1_match": 1
+        },
+        "cdkv_v3_p99": {
+          "first_tok_kl": 0.040998,
+          "top1_match": 1
+        },
+        "cdkv_v4a_clip": {
+          "first_tok_kl": 0.062561,
+          "top1_match": 1
+        }
+      },
+      "timestamp_utc": "2026-12-15T21:27:11Z"
+    },
+    {
+      "id": "clean_aggqa_16384_1",
+      "ctx_len_target": 16384,
+      "prompt_tokens": 12466,
+      "family": "agg_qa",
+      "results": {
+        "bf16_oracle": {
+          "grade": {
+            "passed": false,
+            "partial": 0.5,
+            "status": "wrong"
+          },
+          "n_gen": 7,
+          "prefill_s": 11.943,
+          "decode_s": 0.315,
+          "decode_tok_s": 22.23,
+          "kv_mb": 243.61,
+          "text_preview": "COUNT=4 SUM=95"
+        },
+        "fp8_e4m3": {
+          "grade": {
+            "passed": false,
+            "partial": 0.5,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 12.009,
+          "decode_s": 0.36,
+          "decode_tok_s": 22.19,
+          "kv_mb": 122.77,
+          "text_preview": "COUNT=4 SUM=193"
+        },
+        "cdkv_v3_p99": {
+          "grade": {
+            "passed": false,
+            "partial": 0.5,
+            "status": "wrong"
+          },
+          "n_gen": 7,
+          "prefill_s": 13.476,
+          "decode_s": 0.411,
+          "decode_tok_s": 17.01,
+          "kv_mb": 52.36,
+          "text_preview": "COUNT=4 SUM=93"
+        },
+        "cdkv_v4a_clip": {
+          "grade": {
+            "passed": false,
+            "partial": 0.5,
+            "status": "wrong"
+          },
+          "n_gen": 7,
+          "prefill_s": 13.702,
+          "decode_s": 0.385,
+          "decode_tok_s": 18.17,
+          "kv_mb": 52.36,
+          "text_preview": "COUNT=4 SUM=93"
+        }
+      },
+      "first_tok_kl": {
+        "fp8_e4m3": {
+          "first_tok_kl": 0.000848,
+          "top1_match": 1
+        },
+        "cdkv_v3_p99": {
+          "first_tok_kl": 0.001671,
+          "top1_match": 1
+        },
+        "cdkv_v4a_clip": {
+          "first_tok_kl": 0.039,
+          "top1_match": 1
+        }
+      },
+      "timestamp_utc": "2026-12-15T21:28:05Z"
+    },
+    {
+      "id": "clean_aggqa_16384_2",
+      "ctx_len_target": 16384,
+      "prompt_tokens": 12692,
+      "family": "agg_qa",
+      "results": {
+        "bf16_oracle": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 12.376,
+          "decode_s": 0.345,
+          "decode_tok_s": 23.17,
+          "kv_mb": 248.05,
+          "text_preview": "COUNT=3 SUM=106"
+        },
+        "fp8_e4m3": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 12.37,
+          "decode_s": 0.337,
+          "decode_tok_s": 23.72,
+          "kv_mb": 124.99,
+          "text_preview": "COUNT=3 SUM=106"
+        },
+        "cdkv_v3_p99": {
+          "grade": {
+            "passed": false,
+            "partial": 0.5,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 12.96,
+          "decode_s": 0.367,
+          "decode_tok_s": 21.79,
+          "kv_mb": 52.81,
+          "text_preview": "COUNT=4 SUM=106"
+        },
+        "cdkv_v4a_clip": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "truncated"
+          },
+          "n_gen": 128,
+          "prefill_s": 13.034,
+          "decode_s": 6.463,
+          "decode_tok_s": 19.8,
+          "kv_mb": 53.16,
+          "text_preview": "Looking through the document for all `[LEDGER]` entries with `ENTITY=CAPELLA`:\n\n1. `[LEDGER] ENTITY=CAPELLA UNITS=62` \u2014 found in the paragraph about MDF plants in Bintulu (\"...was simply used as a guide...\" section near the wood-waste processing text).\n\n2. `[LEDGER] ENTITY=CAPELLA UNITS=28` \u2014 found "
+        }
+      },
+      "first_tok_kl": {
+        "fp8_e4m3": {
+          "first_tok_kl": 0.009575,
+          "top1_match": 1
+        },
+        "cdkv_v3_p99": {
+          "first_tok_kl": 0.084084,
+          "top1_match": 1
+        },
+        "cdkv_v4a_clip": {
+          "first_tok_kl": 1.658809,
+          "top1_match": 0
+        }
+      },
+      "timestamp_utc": "2026-12-15T21:29:05Z"
+    },
+    {
+      "id": "clean_aggqa_16384_3",
+      "ctx_len_target": 16384,
+      "prompt_tokens": 12931,
+      "family": "agg_qa",
+      "results": {
+        "bf16_oracle": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 123,
+          "prefill_s": 12.702,
+          "decode_s": 6.661,
+          "decode_tok_s": 18.47,
+          "kv_mb": 254.96,
+          "text_preview": "**COUNT=8 SUM=395**\n\nBreakdown of the [LEDGER] entries for ENTITY=PROCYON:\n\n| # | UNITS |\n|---|-------|\n| 1 | 24 |\n| 2 | 94 |\n| 3 | 29 |\n| 4 | 13 |\n| 5 | 65 |\n| 6 | 91 |\n| 7 | 72 |\n| 8 | 7 |\n| **Total** | **395** |"
+        },
+        "fp8_e4m3": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 12.724,
+          "decode_s": 0.41,
+          "decode_tok_s": 19.52,
+          "kv_mb": 127.34,
+          "text_preview": "COUNT=7 SUM=286"
+        },
+        "cdkv_v3_p99": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "truncated"
+          },
+          "n_gen": 128,
+          "prefill_s": 13.441,
+          "decode_s": 5.77,
+          "decode_tok_s": 22.18,
+          "kv_mb": 55.84,
+          "text_preview": "Based on the document provided, here are the entries marked with **[LEDGER] ENTITY=PROCYON**:\n\n1.  `[LEDGER] ENTITY=PROCYON UNITS=24` (Located in the section regarding the Korean War/Walker)\n2.  `[LEDGER] ENTITY=PROCYON UNITS=94` (Located in the section regarding Temnospondyls/Triassic period)\n3.  `"
+        },
+        "cdkv_v4a_clip": {
+          "grade": {
+            "passed": false,
+            "partial": 0.5,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 13.877,
+          "decode_s": 0.44,
+          "decode_tok_s": 18.18,
+          "kv_mb": 53.5,
+          "text_preview": "COUNT=6 SUM=376"
+        }
+      },
+      "first_tok_kl": {
+        "fp8_e4m3": {
+          "first_tok_kl": 3.77605,
+          "top1_match": 0
+        },
+        "cdkv_v3_p99": {
+          "first_tok_kl": 4.129652,
+          "top1_match": 0
+        },
+        "cdkv_v4a_clip": {
+          "first_tok_kl": 4.365956,
+          "top1_match": 0
+        }
+      },
+      "timestamp_utc": "2026-12-15T21:30:12Z"
+    },
+    {
+      "id": "clean_aggqa_16384_4",
+      "ctx_len_target": 16384,
+      "prompt_tokens": 12727,
+      "family": "agg_qa",
+      "results": {
+        "bf16_oracle": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 13.069,
+          "decode_s": 0.412,
+          "decode_tok_s": 19.4,
+          "kv_mb": 248.73,
+          "text_preview": "COUNT=4 SUM=229"
+        },
+        "fp8_e4m3": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 12.975,
+          "decode_s": 0.347,
+          "decode_tok_s": 23.05,
+          "kv_mb": 125.34,
+          "text_preview": "COUNT=4 SUM=234"
+        },
+        "cdkv_v3_p99": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 13.023,
+          "decode_s": 0.334,
+          "decode_tok_s": 23.92,
+          "kv_mb": 53.5,
+          "text_preview": "COUNT=4 SUM=229"
+        },
+        "cdkv_v4a_clip": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 12.944,
+          "decode_s": 0.331,
+          "decode_tok_s": 24.18,
+          "kv_mb": 53.5,
+          "text_preview": "COUNT=4 SUM=204"
+        }
+      },
+      "first_tok_kl": {
+        "fp8_e4m3": {
+          "first_tok_kl": 0.002595,
+          "top1_match": 1
+        },
+        "cdkv_v3_p99": {
+          "first_tok_kl": 0.000255,
+          "top1_match": 1
+        },
+        "cdkv_v4a_clip": {
+          "first_tok_kl": 0.00025,
+          "top1_match": 1
+        }
+      },
+      "timestamp_utc": "2026-12-15T21:31:07Z"
+    },
+    {
+      "id": "clean_aggqa_16384_5",
+      "ctx_len_target": 16384,
+      "prompt_tokens": 12941,
+      "family": "agg_qa",
+      "results": {
+        "bf16_oracle": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 8,
+          "prefill_s": 12.491,
+          "decode_s": 0.375,
+          "decode_tok_s": 21.31,
+          "kv_mb": 252.91,
+          "text_preview": "COUNT=5 SUM=299"
+        },
+        "fp8_e4m3": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 12.615,
+          "decode_s": 0.335,
+          "decode_tok_s": 23.86,
+          "kv_mb": 127.44,
+          "text_preview": "COUNT=4 SUM=213"
+        },
+        "cdkv_v3_p99": {
+          "grade": {
+            "passed": false,
+            "partial": 0.5,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 14.204,
+          "decode_s": 0.329,
+          "decode_tok_s": 24.29,
+          "kv_mb": 53.69,
+          "text_preview": "COUNT=5 SUM=236"
+        },
+        "cdkv_v4a_clip": {
+          "grade": {
+            "passed": false,
+            "partial": 0.5,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 13.685,
+          "decode_s": 0.413,
+          "decode_tok_s": 19.38,
+          "kv_mb": 53.69,
+          "text_preview": "COUNT=5 SUM=243"
+        }
+      },
+      "first_tok_kl": {
+        "fp8_e4m3": {
+          "first_tok_kl": 0.032299,
+          "top1_match": 1
+        },
+        "cdkv_v3_p99": {
+          "first_tok_kl": 0.083498,
+          "top1_match": 1
+        },
+        "cdkv_v4a_clip": {
+          "first_tok_kl": 0.138345,
+          "top1_match": 1
+        }
+      },
+      "timestamp_utc": "2026-12-15T21:32:03Z"
+    },
+    {
+      "id": "clean_aggqa_16384_6",
+      "ctx_len_target": 16384,
+      "prompt_tokens": 12692,
+      "family": "agg_qa",
+      "results": {
+        "bf16_oracle": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 12.567,
+          "decode_s": 0.358,
+          "decode_tok_s": 22.36,
+          "kv_mb": 248.05,
+          "text_preview": "COUNT=5 SUM=245"
+        },
+        "fp8_e4m3": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 12.394,
+          "decode_s": 0.367,
+          "decode_tok_s": 21.77,
+          "kv_mb": 124.99,
+          "text_preview": "COUNT=5 SUM=245"
+        },
+        "cdkv_v3_p99": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 12.98,
+          "decode_s": 0.415,
+          "decode_tok_s": 19.3,
+          "kv_mb": 52.81,
+          "text_preview": "COUNT=5 SUM=278"
+        },
+        "cdkv_v4a_clip": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 103,
+          "prefill_s": 12.988,
+          "decode_s": 5.152,
+          "decode_tok_s": 19.99,
+          "kv_mb": 54.67,
+          "text_preview": "**COUNT=5 SUM=276**\n\nEntries found (in order of appearance):\n1. ENTITY=SPICA UNITS=45\n2. ENTITY=SPICA UNITS=46\n3. ENTITY=SPICA UNITS=32\n4. ENTITY=SPICA UNITS=74\n5. ENTITY=SPICA UNITS=76\n\n45 + 46 + 32 + 74 + 76 = 276"
+        }
+      },
+      "first_tok_kl": {
+        "fp8_e4m3": {
+          "first_tok_kl": 0.001849,
+          "top1_match": 1
+        },
+        "cdkv_v3_p99": {
+          "first_tok_kl": 0.550105,
+          "top1_match": 1
+        },
+        "cdkv_v4a_clip": {
+          "first_tok_kl": 0.824487,
+          "top1_match": 0
+        }
+      },
+      "timestamp_utc": "2026-12-15T21:33:01Z"
+    },
+    {
+      "id": "clean_aggqa_16384_7",
+      "ctx_len_target": 16384,
+      "prompt_tokens": 13355,
+      "family": "agg_qa",
+      "results": {
+        "bf16_oracle": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 8,
+          "prefill_s": 14.124,
+          "decode_s": 0.41,
+          "decode_tok_s": 19.53,
+          "kv_mb": 261.0,
+          "text_preview": "COUNT=5 SUM=202"
+        },
+        "fp8_e4m3": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 8,
+          "prefill_s": 14.123,
+          "decode_s": 0.336,
+          "decode_tok_s": 23.79,
+          "kv_mb": 131.52,
+          "text_preview": "COUNT=5 SUM=202"
+        },
+        "cdkv_v3_p99": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 14.049,
+          "decode_s": 0.375,
+          "decode_tok_s": 21.32,
+          "kv_mb": 55.8,
+          "text_preview": "COUNT=4 SUM=175"
+        },
+        "cdkv_v4a_clip": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 13.994,
+          "decode_s": 0.334,
+          "decode_tok_s": 23.96,
+          "kv_mb": 55.8,
+          "text_preview": "COUNT=4 SUM=175"
+        }
+      },
+      "first_tok_kl": {
+        "fp8_e4m3": {
+          "first_tok_kl": 0.270843,
+          "top1_match": 1
+        },
+        "cdkv_v3_p99": {
+          "first_tok_kl": 0.45631,
+          "top1_match": 1
+        },
+        "cdkv_v4a_clip": {
+          "first_tok_kl": 0.422802,
+          "top1_match": 1
+        }
+      },
+      "timestamp_utc": "2026-12-15T21:34:00Z"
+    },
+    {
+      "id": "clean_aggqa_16384_8",
+      "ctx_len_target": 16384,
+      "prompt_tokens": 12839,
+      "family": "agg_qa",
+      "results": {
+        "bf16_oracle": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 12.36,
+          "decode_s": 0.357,
+          "decode_tok_s": 22.43,
+          "kv_mb": 250.92,
+          "text_preview": "COUNT=5 SUM=241"
+        },
+        "fp8_e4m3": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 12.636,
+          "decode_s": 0.367,
+          "decode_tok_s": 21.81,
+          "kv_mb": 126.44,
+          "text_preview": "COUNT=5 SUM=241"
+        },
+        "cdkv_v3_p99": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 13.62,
+          "decode_s": 0.446,
+          "decode_tok_s": 17.94,
+          "kv_mb": 53.69,
+          "text_preview": "COUNT=5 SUM=191"
+        },
+        "cdkv_v4a_clip": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 13.63,
+          "decode_s": 0.356,
+          "decode_tok_s": 22.47,
+          "kv_mb": 53.69,
+          "text_preview": "COUNT=5 SUM=211"
+        }
+      },
+      "first_tok_kl": {
+        "fp8_e4m3": {
+          "first_tok_kl": 0.001864,
+          "top1_match": 1
+        },
+        "cdkv_v3_p99": {
+          "first_tok_kl": 0.011536,
+          "top1_match": 1
+        },
+        "cdkv_v4a_clip": {
+          "first_tok_kl": 0.014073,
+          "top1_match": 1
+        }
+      },
+      "timestamp_utc": "2026-12-15T21:34:55Z"
+    },
+    {
+      "id": "clean_aggqa_16384_9",
+      "ctx_len_target": 16384,
+      "prompt_tokens": 12975,
+      "family": "agg_qa",
+      "results": {
+        "bf16_oracle": {
+          "grade": {
+            "passed": false,
+            "partial": 0.5,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 13.179,
+          "decode_s": 0.441,
+          "decode_tok_s": 18.12,
+          "kv_mb": 253.57,
+          "text_preview": "COUNT=7 SUM=473"
+        },
+        "fp8_e4m3": {
+          "grade": {
+            "passed": false,
+            "partial": 0.5,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 12.883,
+          "decode_s": 0.356,
+          "decode_tok_s": 22.44,
+          "kv_mb": 127.78,
+          "text_preview": "COUNT=7 SUM=433"
+        },
+        "cdkv_v3_p99": {
+          "grade": {
+            "passed": false,
+            "partial": 0.5,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 13.508,
+          "decode_s": 0.362,
+          "decode_tok_s": 22.08,
+          "kv_mb": 54.36,
+          "text_preview": "COUNT=7 SUM=533"
+        },
+        "cdkv_v4a_clip": {
+          "grade": {
+            "passed": false,
+            "partial": 0.5,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 13.467,
+          "decode_s": 0.355,
+          "decode_tok_s": 22.56,
+          "kv_mb": 54.36,
+          "text_preview": "COUNT=7 SUM=483"
+        }
+      },
+      "first_tok_kl": {
+        "fp8_e4m3": {
+          "first_tok_kl": 2.452477,
+          "top1_match": 1
+        },
+        "cdkv_v3_p99": {
+          "first_tok_kl": 3.614435,
+          "top1_match": 1
+        },
+        "cdkv_v4a_clip": {
+          "first_tok_kl": 3.143478,
+          "top1_match": 1
+        }
+      },
+      "timestamp_utc": "2026-12-15T21:35:51Z"
+    },
+    {
+      "id": "clean_aggqa_16384_10",
+      "ctx_len_target": 16384,
+      "prompt_tokens": 12245,
+      "family": "agg_qa",
+      "results": {
+        "bf16_oracle": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 8,
+          "prefill_s": 11.464,
+          "decode_s": 0.353,
+          "decode_tok_s": 22.65,
+          "kv_mb": 239.32,
+          "text_preview": "COUNT=5 SUM=284"
+        },
+        "fp8_e4m3": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 12.513,
+          "decode_s": 0.464,
+          "decode_tok_s": 17.24,
+          "kv_mb": 120.59,
+          "text_preview": "COUNT=4 SUM=226"
+        },
+        "cdkv_v3_p99": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 13.292,
+          "decode_s": 0.431,
+          "decode_tok_s": 18.55,
+          "kv_mb": 52.05,
+          "text_preview": "COUNT=4 SUM=226"
+        },
+        "cdkv_v4a_clip": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 12.582,
+          "decode_s": 0.367,
+          "decode_tok_s": 21.77,
+          "kv_mb": 52.05,
+          "text_preview": "COUNT=4 SUM=246"
+        }
+      },
+      "first_tok_kl": {
+        "fp8_e4m3": {
+          "first_tok_kl": 0.585015,
+          "top1_match": 1
+        },
+        "cdkv_v3_p99": {
+          "first_tok_kl": 0.442514,
+          "top1_match": 1
+        },
+        "cdkv_v4a_clip": {
+          "first_tok_kl": 0.251967,
+          "top1_match": 1
+        }
+      },
+      "timestamp_utc": "2026-12-15T21:36:44Z"
+    },
+    {
+      "id": "clean_aggqa_16384_11",
+      "ctx_len_target": 16384,
+      "prompt_tokens": 12612,
+      "family": "agg_qa",
+      "results": {
+        "bf16_oracle": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 8,
+          "prefill_s": 12.027,
+          "decode_s": 0.351,
+          "decode_tok_s": 22.77,
+          "kv_mb": 246.48,
+          "text_preview": "COUNT=6 SUM=282"
+        },
+        "fp8_e4m3": {
+          "grade": {
+            "passed": false,
+            "partial": 0.5,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 12.467,
+          "decode_s": 0.447,
+          "decode_tok_s": 17.89,
+          "kv_mb": 124.21,
+          "text_preview": "COUNT=6 SUM=286"
+        },
+        "cdkv_v3_p99": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "truncated"
+          },
+          "n_gen": 128,
+          "prefill_s": 13.496,
+          "decode_s": 6.999,
+          "decode_tok_s": 18.29,
+          "kv_mb": 53.59,
+          "text_preview": "Based on the document provided, here are the entries found for the entity **ARCTURUS**:\n\n1.  `[LEDGER] ENTITY=ARCTURUS UNITS=36`\n2.  `[LEDGER] ENTITY=ARCTURUS UNITS=25`\n3.  `[LEDGER] ENTITY=ARCTURUS UNITS=31`\n4.  `[LEDGER] ENTITY=ARCTURUS UNITS=81`\n5.  `[LEDGER] ENTITY=ARCTURUS UNITS=51`\n6.  `[LEDGE"
+        },
+        "cdkv_v4a_clip": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 13.094,
+          "decode_s": 0.354,
+          "decode_tok_s": 22.58,
+          "kv_mb": 53.24,
+          "text_preview": "COUNT=5 SUM=252"
+        }
+      },
+      "first_tok_kl": {
+        "fp8_e4m3": {
+          "first_tok_kl": 0.001503,
+          "top1_match": 1
+        },
+        "cdkv_v3_p99": {
+          "first_tok_kl": 2.151736,
+          "top1_match": 0
+        },
+        "cdkv_v4a_clip": {
+          "first_tok_kl": 0.010326,
+          "top1_match": 1
+        }
+      },
+      "timestamp_utc": "2026-12-15T21:37:45Z"
+    },
+    {
+      "id": "clean_code_16384_code_two_sum_sorted",
+      "ctx_len_target": 16384,
+      "prompt_tokens": 12682,
+      "family": "code",
+      "results": {
+        "bf16_oracle": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 68,
+          "prefill_s": 12.126,
+          "decode_s": 3.196,
+          "decode_tok_s": 21.28,
+          "kv_mb": 249.02,
+          "text_preview": "```python\nfrom collections import defaultdict\n\ndef count_pairs_with_sum(nums: list[int], target: int) -> int:\n    count = 0\n    seen = defaultdict(int)\n    for num in nums:\n        count += seen[target - num]\n        seen[num] += 1\n    return count\n```"
+        },
+        "fp8_e4m3": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 68,
+          "prefill_s": 13.044,
+          "decode_s": 3.556,
+          "decode_tok_s": 19.12,
+          "kv_mb": 125.48,
+          "text_preview": "```python\nfrom collections import defaultdict\n\ndef count_pairs_with_sum(nums: list[int], target: int) -> int:\n    count = 0\n    seen = defaultdict(int)\n    for num in nums:\n        count += seen[target - num]\n        seen[num] += 1\n    return count\n```"
+        },
+        "cdkv_v3_p99": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 68,
+          "prefill_s": 13.799,
+          "decode_s": 2.779,
+          "decode_tok_s": 24.47,
+          "kv_mb": 53.79,
+          "text_preview": "```python\nfrom collections import defaultdict\n\ndef count_pairs_with_sum(nums: list[int], target: int) -> int:\n    count = 0\n    seen = defaultdict(int)\n    for num in nums:\n        count += seen[target - num]\n        seen[num] += 1\n    return count\n```"
+        },
+        "cdkv_v4a_clip": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 238,
+          "prefill_s": 12.991,
+          "decode_s": 9.764,
+          "decode_tok_s": 24.38,
+          "kv_mb": 55.12,
+          "text_preview": "```python\nfrom collections import defaultdict\n\n\ndef count_pairs_with_sum(nums: list[int], target: int) -> int:\n    \"\"\"\n    Count the number of index pairs (i, j) with i < j such that\n    nums[i] + nums[j] == target.\n\n    Uses a single pass with a running hash map of the values already seen,\n    so e"
+        }
+      },
+      "first_tok_kl": {
+        "fp8_e4m3": {
+          "first_tok_kl": 2e-06,
+          "top1_match": 1
+        },
+        "cdkv_v3_p99": {
+          "first_tok_kl": 2e-06,
+          "top1_match": 1
+        },
+        "cdkv_v4a_clip": {
+          "first_tok_kl": 2e-06,
+          "top1_match": 1
+        }
+      },
+      "timestamp_utc": "2026-12-15T21:38:58Z"
+    },
+    {
+      "id": "clean_code_16384_code_toposort",
+      "ctx_len_target": 16384,
+      "prompt_tokens": 12411,
+      "family": "code",
+      "results": {
+        "bf16_oracle": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 213,
+          "prefill_s": 11.806,
+          "decode_s": 11.035,
+          "decode_tok_s": 19.3,
+          "kv_mb": 246.56,
+          "text_preview": "```python\ndef has_cycle(n: int, edges: list[tuple[int, int]]) -> bool:\n    \"\"\"Return True iff the directed graph with vertices 0..n-1 contains a directed cycle.\"\"\"\n    adj = [[] for _ in range(n)]\n    for u, v in edges:\n        adj[u].append(v)\n\n    # 0 = unvisited, 1 = in current DFS stack, 2 = ful"
+        },
+        "fp8_e4m3": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 185,
+          "prefill_s": 12.189,
+          "decode_s": 9.182,
+          "decode_tok_s": 20.15,
+          "kv_mb": 123.97,
+          "text_preview": "```python\ndef has_cycle(n: int, edges: list[tuple[int, int]]) -> bool:\n    adj = [[] for _ in range(n)]\n    for u, v in edges:\n        adj[u].append(v)\n\n    # 0 = unvisited, 1 = in current DFS stack, 2 = fully processed\n    state = [0] * n\n\n    def dfs(u: int) -> bool:\n        state[u] = 1\n        f"
+        },
+        "cdkv_v3_p99": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 302,
+          "prefill_s": 12.564,
+          "decode_s": 13.558,
+          "decode_tok_s": 22.27,
+          "kv_mb": 53.07,
+          "text_preview": "```python\ndef has_cycle(n: int, edges: list[tuple[int, int]]) -> bool:\n    \"\"\"Return True iff the directed graph with vertices 0..n-1 contains a directed cycle.\"\"\"\n    # Build adjacency list\n    adj = [[] for _ in range(n)]\n    for u, v in edges:\n        adj[u].append(v)\n\n    # Iterative DFS with ex"
+        },
+        "cdkv_v4a_clip": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 219,
+          "prefill_s": 13.321,
+          "decode_s": 12.466,
+          "decode_tok_s": 17.57,
+          "kv_mb": 53.44,
+          "text_preview": "```python\ndef has_cycle(n: int, edges: list[tuple[int, int]]) -> bool:\n    \"\"\"Return True iff the directed graph with vertices 0..n-1 contains a directed cycle.\"\"\"\n    # Build adjacency list\n    adj = [[] for _ in range(n)]\n    for u, v in edges:\n        adj[u].append(v)\n\n    # 0 = unvisited, 1 = in"
+        }
+      },
+      "first_tok_kl": {
+        "fp8_e4m3": {
+          "first_tok_kl": 1.5e-05,
+          "top1_match": 1
+        },
+        "cdkv_v3_p99": {
+          "first_tok_kl": 1e-05,
+          "top1_match": 1
+        },
+        "cdkv_v4a_clip": {
+          "first_tok_kl": 7.4e-05,
+          "top1_match": 1
+        }
+      },
+      "timestamp_utc": "2026-12-15T21:40:35Z"
+    },
+    {
+      "id": "clean_code_16384_code_lis",
+      "ctx_len_target": 16384,
+      "prompt_tokens": 12561,
+      "family": "code",
+      "results": {
+        "bf16_oracle": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 93,
+          "prefill_s": 11.945,
+          "decode_s": 4.282,
+          "decode_tok_s": 21.72,
+          "kv_mb": 247.15,
+          "text_preview": "```python\ndef lis_length(nums: list[int]) -> int:\n    if not nums:\n        return 0\n\n    from bisect import bisect_left\n    tails = []\n\n    for num in nums:\n        idx = bisect_left(tails, num)\n        if idx == len(tails):\n            tails.append(num)\n        else:\n            tails[idx] = num\n\n "
+        },
+        "fp8_e4m3": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 93,
+          "prefill_s": 12.035,
+          "decode_s": 3.896,
+          "decode_tok_s": 23.87,
+          "kv_mb": 124.54,
+          "text_preview": "```python\ndef lis_length(nums: list[int]) -> int:\n    if not nums:\n        return 0\n\n    from bisect import bisect_left\n\n    tails = []\n    for n in nums:\n        idx = bisect_left(tails, n)\n        if idx == len(tails):\n            tails.append(n)\n        else:\n            tails[idx] = n\n\n    retur"
+        },
+        "cdkv_v3_p99": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 92,
+          "prefill_s": 12.854,
+          "decode_s": 4.54,
+          "decode_tok_s": 20.26,
+          "kv_mb": 53.89,
+          "text_preview": "```python\ndef lis_length(nums: list[int]) -> int:\n    if not nums:\n        return 0\n\n    import bisect\n    tails = []\n    for n in nums:\n        idx = bisect.bisect_left(tails, n)\n        if idx == len(tails):\n            tails.append(n)\n        else:\n            tails[idx] = n\n    return len(tails)"
+        },
+        "cdkv_v4a_clip": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 93,
+          "prefill_s": 13.311,
+          "decode_s": 4.483,
+          "decode_tok_s": 20.74,
+          "kv_mb": 53.91,
+          "text_preview": "```python\ndef lis_length(nums: list[int]) -> int:\n    if not nums:\n        return 0\n\n    from bisect import bisect_left\n    tails = []\n    for n in nums:\n        i = bisect_left(tails, n)\n        if i == len(tails):\n            tails.append(n)\n        else:\n            tails[i] = n\n    return len(ta"
+        }
+      },
+      "first_tok_kl": {
+        "fp8_e4m3": {
+          "first_tok_kl": 7.2e-05,
+          "top1_match": 1
+        },
+        "cdkv_v3_p99": {
+          "first_tok_kl": 3.4e-05,
+          "top1_match": 1
+        },
+        "cdkv_v4a_clip": {
+          "first_tok_kl": 2.8e-05,
+          "top1_match": 1
+        }
+      },
+      "timestamp_utc": "2026-12-15T21:41:44Z"
+    },
+    {
+      "id": "clean_code_16384_code_lru_evict",
+      "ctx_len_target": 16384,
+      "prompt_tokens": 12350,
+      "family": "code",
+      "results": {
+        "bf16_oracle": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 134,
+          "prefill_s": 12.317,
+          "decode_s": 5.998,
+          "decode_tok_s": 22.34,
+          "kv_mb": 243.83,
+          "text_preview": "```python\nfrom collections import OrderedDict\n\ndef lru_final_keys(capacity: int, ops: list[tuple[str, int]]) -> list[int]:\n    cache = OrderedDict()\n    for op in ops:\n        action, key = op\n        if action == 'get':\n            if key in cache:\n                cache.move_to_end(key)\n        eli"
+        },
+        "fp8_e4m3": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 149,
+          "prefill_s": 11.904,
+          "decode_s": 6.855,
+          "decode_tok_s": 21.74,
+          "kv_mb": 123.01,
+          "text_preview": "```python\nfrom collections import OrderedDict\n\ndef lru_final_keys(capacity: int, ops: list[tuple[str, int]]) -> list[int]:\n    cache = OrderedDict()\n    for op in ops:\n        if op[0] == 'get':\n            k = op[1]\n            if k in cache:\n                cache.move_to_end(k)\n        elif op[0] "
+        },
+        "cdkv_v3_p99": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 134,
+          "prefill_s": 12.857,
+          "decode_s": 6.778,
+          "decode_tok_s": 19.77,
+          "kv_mb": 52.58,
+          "text_preview": "```python\nfrom collections import OrderedDict\n\ndef lru_final_keys(capacity: int, ops: list[tuple[str, int]]) -> list[int]:\n    cache = OrderedDict()\n    for op in ops:\n        action, key = op\n        if action == 'get':\n            if key in cache:\n                cache.move_to_end(key)\n        eli"
+        },
+        "cdkv_v4a_clip": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 134,
+          "prefill_s": 13.789,
+          "decode_s": 5.951,
+          "decode_tok_s": 22.52,
+          "kv_mb": 52.58,
+          "text_preview": "```python\nfrom collections import OrderedDict\n\ndef lru_final_keys(capacity: int, ops: list[tuple[str, int]]) -> list[int]:\n    cache = OrderedDict()\n    for op in ops:\n        action, key = op\n        if action == 'get':\n            if key in cache:\n                cache.move_to_end(key)\n        eli"
+        }
+      },
+      "first_tok_kl": {
+        "fp8_e4m3": {
+          "first_tok_kl": 0.000141,
+          "top1_match": 1
+        },
+        "cdkv_v3_p99": {
+          "first_tok_kl": 2.1e-05,
+          "top1_match": 1
+        },
+        "cdkv_v4a_clip": {
+          "first_tok_kl": 1.3e-05,
+          "top1_match": 1
+        }
+      },
+      "timestamp_utc": "2026-12-15T21:43:02Z"
+    },
+    {
+      "id": "clean_multidoc_16384_0",
+      "ctx_len_target": 16384,
+      "prompt_tokens": 12641,
+      "family": "multi_doc_qa",
+      "results": {
+        "bf16_oracle": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 20,
+          "prefill_s": 12.037,
+          "decode_s": 0.863,
+          "decode_tok_s": 23.18,
+          "kv_mb": 247.29,
+          "text_preview": "Ljubljana | 2016 | 90000000"
+        },
+        "fp8_e4m3": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 20,
+          "prefill_s": 12.346,
+          "decode_s": 0.915,
+          "decode_tok_s": 21.86,
+          "kv_mb": 124.61,
+          "text_preview": "Ljubljana | 2016 | 90000000"
+        },
+        "cdkv_v3_p99": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 20,
+          "prefill_s": 12.888,
+          "decode_s": 0.871,
+          "decode_tok_s": 22.97,
+          "kv_mb": 54.04,
+          "text_preview": "Ljubljana | 2016 | 90000000"
+        },
+        "cdkv_v4a_clip": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 20,
+          "prefill_s": 12.911,
+          "decode_s": 0.869,
+          "decode_tok_s": 23.02,
+          "kv_mb": 54.04,
+          "text_preview": "Ljubljana | 2016 | 90000000"
+        }
+      },
+      "first_tok_kl": {
+        "fp8_e4m3": {
+          "first_tok_kl": 0.03111,
+          "top1_match": 1
+        },
+        "cdkv_v3_p99": {
+          "first_tok_kl": 0.398707,
+          "top1_match": 1
+        },
+        "cdkv_v4a_clip": {
+          "first_tok_kl": 0.03235,
+          "top1_match": 1
+        }
+      },
+      "timestamp_utc": "2026-12-15T21:43:57Z"
+    },
+    {
+      "id": "clean_multidoc_16384_1",
+      "ctx_len_target": 16384,
+      "prompt_tokens": 12560,
+      "family": "multi_doc_qa",
+      "results": {
+        "bf16_oracle": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 20,
+          "prefill_s": 12.126,
+          "decode_s": 0.863,
+          "decode_tok_s": 23.17,
+          "kv_mb": 245.7,
+          "text_preview": "Valparaiso | 2019 | 18000000"
+        },
+        "fp8_e4m3": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 20,
+          "prefill_s": 12.277,
+          "decode_s": 1.147,
+          "decode_tok_s": 17.44,
+          "kv_mb": 123.81,
+          "text_preview": "Valparaiso | 2019 | 18000000"
+        },
+        "cdkv_v3_p99": {
+          "grade": {
+            "passed": false,
+            "partial": 0.6666666666666666,
+            "status": "truncated"
+          },
+          "n_gen": 96,
+          "prefill_s": 13.48,
+          "decode_s": 4.113,
+          "decode_tok_s": 23.34,
+          "kv_mb": 53.95,
+          "text_preview": "Based on the scattered memos provided:\n\n1.  **Primary Hub City**: Memo-A states, \"Initiative-Vega-21 maintains its primary hub in **Valparaiso**.\"\n2.  **Charter Year**: Memo-B states, \"Initiative-Vega-21 was chartered in the year **2019**.\"\n3.  **Grant Amount**: Memo-C states, \"Initiative-Vega-21 re"
+        },
+        "cdkv_v4a_clip": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 88,
+          "prefill_s": 13.56,
+          "decode_s": 4.263,
+          "decode_tok_s": 20.65,
+          "kv_mb": 53.79,
+          "text_preview": "Based on the scattered memos provided:\n\n*   **Primary Hub City:** Valparaiso (Source: Memo-A)\n*   **Charter Year:** 2019 (Source: Memo-B)\n*   **Grant Amount:** 18000000 (Source: Memo-C)\n\nValparaiso | 2019 | 18000000"
+        }
+      },
+      "first_tok_kl": {
+        "fp8_e4m3": {
+          "first_tok_kl": 0.011844,
+          "top1_match": 1
+        },
+        "cdkv_v3_p99": {
+          "first_tok_kl": 1.053149,
+          "top1_match": 0
+        },
+        "cdkv_v4a_clip": {
+          "first_tok_kl": 1.405747,
+          "top1_match": 0
+        }
+      },
+      "timestamp_utc": "2026-12-15T21:45:00Z"
+    },
+    {
+      "id": "clean_multidoc_16384_2",
+      "ctx_len_target": 16384,
+      "prompt_tokens": 12907,
+      "family": "multi_doc_qa",
+      "results": {
+        "bf16_oracle": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 19,
+          "prefill_s": 12.47,
+          "decode_s": 0.812,
+          "decode_tok_s": 23.39,
+          "kv_mb": 252.46,
+          "text_preview": "Tallinn | 2022 | 84000000"
+        },
+        "fp8_e4m3": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 19,
+          "prefill_s": 12.752,
+          "decode_s": 0.794,
+          "decode_tok_s": 23.94,
+          "kv_mb": 127.22,
+          "text_preview": "Tallinn | 2022 | 84000000"
+        },
+        "cdkv_v3_p99": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 80,
+          "prefill_s": 13.353,
+          "decode_s": 3.49,
+          "decode_tok_s": 22.93,
+          "kv_mb": 54.43,
+          "text_preview": "Based on the scattered memos provided:\n\n*   **Primary Hub City:** Tallinn (from MEMO-A)\n*   **Charter Year:** 2022 (from MEMO-B)\n*   **Grant Amount:** 84 million (from MEMO-C)\n\nTallinn | 2022 | 84000000"
+        },
+        "cdkv_v4a_clip": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 19,
+          "prefill_s": 13.349,
+          "decode_s": 0.78,
+          "decode_tok_s": 24.36,
+          "kv_mb": 55.23,
+          "text_preview": "Tallinn | 2022 | 84000000"
+        }
+      },
+      "first_tok_kl": {
+        "fp8_e4m3": {
+          "first_tok_kl": 0.028604,
+          "top1_match": 1
+        },
+        "cdkv_v3_p99": {
+          "first_tok_kl": 0.531345,
+          "top1_match": 0
+        },
+        "cdkv_v4a_clip": {
+          "first_tok_kl": 0.526333,
+          "top1_match": 1
+        }
+      },
+      "timestamp_utc": "2026-12-15T21:45:59Z"
+    },
+    {
+      "id": "clean_multidoc_16384_3",
+      "ctx_len_target": 16384,
+      "prompt_tokens": 12770,
+      "family": "multi_doc_qa",
+      "results": {
+        "bf16_oracle": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 19,
+          "prefill_s": 12.757,
+          "decode_s": 0.967,
+          "decode_tok_s": 19.65,
+          "kv_mb": 249.79,
+          "text_preview": "Fukuoka | 2015 | 42000000"
+        },
+        "fp8_e4m3": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 19,
+          "prefill_s": 13.407,
+          "decode_s": 0.998,
+          "decode_tok_s": 19.05,
+          "kv_mb": 125.87,
+          "text_preview": "Fukuoka | 2015 | 42000000"
+        },
+        "cdkv_v3_p99": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 19,
+          "prefill_s": 13.554,
+          "decode_s": 0.783,
+          "decode_tok_s": 24.28,
+          "kv_mb": 54.55,
+          "text_preview": "Fukuoka | 2015 | 42000000"
+        },
+        "cdkv_v4a_clip": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 19,
+          "prefill_s": 13.178,
+          "decode_s": 0.782,
+          "decode_tok_s": 24.3,
+          "kv_mb": 54.55,
+          "text_preview": "Fukuoka | 2015 | 42000000"
+        }
+      },
+      "first_tok_kl": {
+        "fp8_e4m3": {
+          "first_tok_kl": 0.011026,
+          "top1_match": 1
+        },
+        "cdkv_v3_p99": {
+          "first_tok_kl": 0.02687,
+          "top1_match": 1
+        },
+        "cdkv_v4a_clip": {
+          "first_tok_kl": 0.144824,
+          "top1_match": 1
+        }
+      },
+      "timestamp_utc": "2026-12-15T21:46:56Z"
+    },
+    {
+      "id": "clean_mkniah_32768_0",
+      "ctx_len_target": 32768,
+      "prompt_tokens": 24863,
+      "family": "mk_niah",
+      "results": {
+        "bf16_oracle": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 63,
+          "prefill_s": 32.911,
+          "decode_s": 3.411,
+          "decode_tok_s": 18.47,
+          "kv_mb": 486.84,
+          "text_preview": "TAG-K0-440 => VAL-75259\nTAG-L0-326 => VAL-71428\nTAG-M0-844 => VAL-30832\nTAG-N0-493 => VAL-70698"
+        },
+        "fp8_e4m3": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 63,
+          "prefill_s": 34.059,
+          "decode_s": 2.989,
+          "decode_tok_s": 21.08,
+          "kv_mb": 245.32,
+          "text_preview": "TAG-K0-440 => VAL-75259\nTAG-L0-326 => VAL-71428\nTAG-M0-844 => VAL-30832\nTAG-N0-493 => VAL-70698"
+        },
+        "cdkv_v3_p99": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 63,
+          "prefill_s": 36.177,
+          "decode_s": 2.59,
+          "decode_tok_s": 24.32,
+          "kv_mb": 102.34,
+          "text_preview": "TAG-K0-440 => VAL-75259\nTAG-L0-326 => VAL-71428\nTAG-M0-844 => VAL-30832\nTAG-N0-493 => VAL-70698"
+        },
+        "cdkv_v4a_clip": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 63,
+          "prefill_s": 36.66,
+          "decode_s": 3.218,
+          "decode_tok_s": 19.57,
+          "kv_mb": 102.34,
+          "text_preview": "TAG-K0-440 => VAL-75259\nTAG-L0-326 => VAL-71428\nTAG-M0-844 => VAL-30832\nTAG-N0-493 => VAL-70698"
+        }
+      },
+      "first_tok_kl": {
+        "fp8_e4m3": {
+          "first_tok_kl": 0.000768,
+          "top1_match": 1
+        },
+        "cdkv_v3_p99": {
+          "first_tok_kl": 0.002168,
+          "top1_match": 1
+        },
+        "cdkv_v4a_clip": {
+          "first_tok_kl": 0.009497,
+          "top1_match": 1
+        }
+      },
+      "timestamp_utc": "2026-12-15T21:49:30Z"
+    },
+    {
+      "id": "clean_mkniah_32768_1",
+      "ctx_len_target": 32768,
+      "prompt_tokens": 24718,
+      "family": "mk_niah",
+      "results": {
+        "bf16_oracle": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 63,
+          "prefill_s": 34.67,
+          "decode_s": 3.783,
+          "decode_tok_s": 16.65,
+          "kv_mb": 484.0,
+          "text_preview": "TAG-K1-240 => VAL-37192\nTAG-L1-937 => VAL-44159\nTAG-M1-966 => VAL-15627\nTAG-N1-940 => VAL-33560"
+        },
+        "fp8_e4m3": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 63,
+          "prefill_s": 34.728,
+          "decode_s": 3.409,
+          "decode_tok_s": 18.48,
+          "kv_mb": 243.89,
+          "text_preview": "TAG-K1-240 => VAL-37192\nTAG-L1-937 => VAL-44159\nTAG-M1-966 => VAL-15627\nTAG-N1-940 => VAL-33560"
+        },
+        "cdkv_v3_p99": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 63,
+          "prefill_s": 38.187,
+          "decode_s": 3.625,
+          "decode_tok_s": 17.38,
+          "kv_mb": 101.5,
+          "text_preview": "TAG-K1-240 => VAL-37192\nTAG-L1-937 => VAL-44159\nTAG-M1-966 => VAL-15627\nTAG-N1-940 => VAL-33560"
+        },
+        "cdkv_v4a_clip": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 63,
+          "prefill_s": 38.206,
+          "decode_s": 3.639,
+          "decode_tok_s": 17.31,
+          "kv_mb": 101.5,
+          "text_preview": "TAG-K1-240 => VAL-37192\nTAG-L1-937 => VAL-44159\nTAG-M1-966 => VAL-15627\nTAG-N1-940 => VAL-33560"
+        }
+      },
+      "first_tok_kl": {
+        "fp8_e4m3": {
+          "first_tok_kl": 0.000447,
+          "top1_match": 1
+        },
+        "cdkv_v3_p99": {
+          "first_tok_kl": 0.000251,
+          "top1_match": 1
+        },
+        "cdkv_v4a_clip": {
+          "first_tok_kl": 0.000446,
+          "top1_match": 1
+        }
+      },
+      "timestamp_utc": "2026-12-15T21:52:12Z"
+    },
+    {
+      "id": "clean_mkniah_32768_2",
+      "ctx_len_target": 32768,
+      "prompt_tokens": 24946,
+      "family": "mk_niah",
+      "results": {
+        "bf16_oracle": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 63,
+          "prefill_s": 34.902,
+          "decode_s": 3.282,
+          "decode_tok_s": 19.2,
+          "kv_mb": 488.46,
+          "text_preview": "TAG-K2-251 => VAL-45750\nTAG-L2-977 => VAL-37374\nTAG-M2-303 => VAL-38453\nTAG-N2-181 => VAL-86612"
+        },
+        "fp8_e4m3": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 63,
+          "prefill_s": 35.908,
+          "decode_s": 2.774,
+          "decode_tok_s": 22.71,
+          "kv_mb": 246.14,
+          "text_preview": "TAG-K2-251 => VAL-45750\nTAG-L2-977 => VAL-37374\nTAG-M2-303 => VAL-38453\nTAG-N2-181 => VAL-86612"
+        },
+        "cdkv_v3_p99": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 63,
+          "prefill_s": 39.042,
+          "decode_s": 3.119,
+          "decode_tok_s": 20.2,
+          "kv_mb": 101.97,
+          "text_preview": "TAG-K2-251 => VAL-45750\nTAG-L2-977 => VAL-37374\nTAG-M2-303 => VAL-38453\nTAG-N2-181 => VAL-86612"
+        },
+        "cdkv_v4a_clip": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 63,
+          "prefill_s": 38.903,
+          "decode_s": 3.398,
+          "decode_tok_s": 18.54,
+          "kv_mb": 101.97,
+          "text_preview": "TAG-K2-251 => VAL-45750\nTAG-L2-977 => VAL-37374\nTAG-M2-303 => VAL-38453\nTAG-N2-181 => VAL-86612"
+        }
+      },
+      "first_tok_kl": {
+        "fp8_e4m3": {
+          "first_tok_kl": 0.000184,
+          "top1_match": 1
+        },
+        "cdkv_v3_p99": {
+          "first_tok_kl": 0.005711,
+          "top1_match": 1
+        },
+        "cdkv_v4a_clip": {
+          "first_tok_kl": 0.010864,
+          "top1_match": 1
+        }
+      },
+      "timestamp_utc": "2026-12-15T21:54:54Z"
+    },
+    {
+      "id": "clean_mkniah_32768_3",
+      "ctx_len_target": 32768,
+      "prompt_tokens": 24826,
+      "family": "mk_niah",
+      "results": {
+        "bf16_oracle": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 63,
+          "prefill_s": 34.471,
+          "decode_s": 3.726,
+          "decode_tok_s": 16.91,
+          "kv_mb": 486.11,
+          "text_preview": "TAG-K3-556 => VAL-61092\nTAG-L3-369 => VAL-45387\nTAG-M3-220 => VAL-34343\nTAG-N3-618 => VAL-87912"
+        },
+        "fp8_e4m3": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 63,
+          "prefill_s": 35.153,
+          "decode_s": 3.749,
+          "decode_tok_s": 16.81,
+          "kv_mb": 244.96,
+          "text_preview": "TAG-K3-556 => VAL-61092\nTAG-L3-369 => VAL-45387\nTAG-M3-220 => VAL-34343\nTAG-N3-618 => VAL-87912"
+        },
+        "cdkv_v3_p99": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 63,
+          "prefill_s": 38.454,
+          "decode_s": 3.684,
+          "decode_tok_s": 17.1,
+          "kv_mb": 101.62,
+          "text_preview": "TAG-K3-556 => VAL-61092\nTAG-L3-369 => VAL-45387\nTAG-M3-220 => VAL-34343\nTAG-N3-618 => VAL-87912"
+        },
+        "cdkv_v4a_clip": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 63,
+          "prefill_s": 38.449,
+          "decode_s": 3.65,
+          "decode_tok_s": 17.26,
+          "kv_mb": 101.62,
+          "text_preview": "TAG-K3-556 => VAL-61092\nTAG-L3-369 => VAL-45387\nTAG-M3-220 => VAL-34343\nTAG-N3-618 => VAL-87912"
+        }
+      },
+      "first_tok_kl": {
+        "fp8_e4m3": {
+          "first_tok_kl": 0.006637,
+          "top1_match": 1
+        },
+        "cdkv_v3_p99": {
+          "first_tok_kl": 0.002937,
+          "top1_match": 1
+        },
+        "cdkv_v4a_clip": {
+          "first_tok_kl": 0.003052,
+          "top1_match": 1
+        }
+      },
+      "timestamp_utc": "2026-12-15T21:57:37Z"
+    },
+    {
+      "id": "clean_vt_32768_0",
+      "ctx_len_target": 32768,
+      "prompt_tokens": 24809,
+      "family": "variable_tracking",
+      "results": {
+        "bf16_oracle": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 6,
+          "prefill_s": 34.745,
+          "decode_s": 0.287,
+          "decode_tok_s": 20.9,
+          "kv_mb": 484.67,
+          "text_preview": "765840"
+        },
+        "fp8_e4m3": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 8,
+          "prefill_s": 35.263,
+          "decode_s": 0.474,
+          "decode_tok_s": 16.89,
+          "kv_mb": 244.25,
+          "text_preview": "**765840**"
+        },
+        "cdkv_v3_p99": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 6,
+          "prefill_s": 38.321,
+          "decode_s": 0.338,
+          "decode_tok_s": 17.74,
+          "kv_mb": 102.17,
+          "text_preview": "765840"
+        },
+        "cdkv_v4a_clip": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 6,
+          "prefill_s": 38.543,
+          "decode_s": 0.344,
+          "decode_tok_s": 17.42,
+          "kv_mb": 102.17,
+          "text_preview": "765840"
+        }
+      },
+      "first_tok_kl": {
+        "fp8_e4m3": {
+          "first_tok_kl": 1.847982,
+          "top1_match": 0
+        },
+        "cdkv_v3_p99": {
+          "first_tok_kl": 0.512434,
+          "top1_match": 1
+        },
+        "cdkv_v4a_clip": {
+          "first_tok_kl": 0.058895,
+          "top1_match": 1
+        }
+      },
+      "timestamp_utc": "2026-12-15T22:00:07Z"
+    },
+    {
+      "id": "clean_vt_32768_1",
+      "ctx_len_target": 32768,
+      "prompt_tokens": 25264,
+      "family": "variable_tracking",
+      "results": {
+        "bf16_oracle": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 6,
+          "prefill_s": 35.956,
+          "decode_s": 0.354,
+          "decode_tok_s": 16.94,
+          "kv_mb": 493.55,
+          "text_preview": "657325"
+        },
+        "fp8_e4m3": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 8,
+          "prefill_s": 36.013,
+          "decode_s": 0.456,
+          "decode_tok_s": 17.55,
+          "kv_mb": 248.72,
+          "text_preview": "**657325**"
+        },
+        "cdkv_v3_p99": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 8,
+          "prefill_s": 39.768,
+          "decode_s": 0.453,
+          "decode_tok_s": 17.66,
+          "kv_mb": 103.12,
+          "text_preview": "**657325**"
+        },
+        "cdkv_v4a_clip": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 8,
+          "prefill_s": 39.815,
+          "decode_s": 0.374,
+          "decode_tok_s": 21.38,
+          "kv_mb": 103.12,
+          "text_preview": "**657325**"
+        }
+      },
+      "first_tok_kl": {
+        "fp8_e4m3": {
+          "first_tok_kl": 2.824146,
+          "top1_match": 0
+        },
+        "cdkv_v3_p99": {
+          "first_tok_kl": 0.839357,
+          "top1_match": 0
+        },
+        "cdkv_v4a_clip": {
+          "first_tok_kl": 1.057402,
+          "top1_match": 0
+        }
+      },
+      "timestamp_utc": "2026-12-15T22:02:42Z"
+    },
+    {
+      "id": "clean_vt_32768_2",
+      "ctx_len_target": 32768,
+      "prompt_tokens": 24865,
+      "family": "variable_tracking",
+      "results": {
+        "bf16_oracle": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 8,
+          "prefill_s": 34.992,
+          "decode_s": 0.436,
+          "decode_tok_s": 18.34,
+          "kv_mb": 485.8,
+          "text_preview": "**204866**"
+        },
+        "fp8_e4m3": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 8,
+          "prefill_s": 35.137,
+          "decode_s": 0.427,
+          "decode_tok_s": 18.72,
+          "kv_mb": 244.8,
+          "text_preview": "**204866**"
+        },
+        "cdkv_v3_p99": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 6,
+          "prefill_s": 38.781,
+          "decode_s": 0.258,
+          "decode_tok_s": 23.24,
+          "kv_mb": 101.27,
+          "text_preview": "204866"
+        },
+        "cdkv_v4a_clip": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 33,
+          "prefill_s": 38.998,
+          "decode_s": 1.535,
+          "decode_tok_s": 21.49,
+          "kv_mb": 101.8,
+          "text_preview": "R2_4 = R2_3 = R2_2 = R2_1 = R2_0 = **204866**"
+        }
+      },
+      "first_tok_kl": {
+        "fp8_e4m3": {
+          "first_tok_kl": 0.170151,
+          "top1_match": 1
+        },
+        "cdkv_v3_p99": {
+          "first_tok_kl": 2.665588,
+          "top1_match": 0
+        },
+        "cdkv_v4a_clip": {
+          "first_tok_kl": 4.218662,
+          "top1_match": 0
+        }
+      },
+      "timestamp_utc": "2026-12-15T22:05:14Z"
+    },
+    {
+      "id": "clean_vt_32768_3",
+      "ctx_len_target": 32768,
+      "prompt_tokens": 24810,
+      "family": "variable_tracking",
+      "results": {
+        "bf16_oracle": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 6,
+          "prefill_s": 34.396,
+          "decode_s": 0.355,
+          "decode_tok_s": 16.91,
+          "kv_mb": 484.69,
+          "text_preview": "960131"
+        },
+        "fp8_e4m3": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 6,
+          "prefill_s": 35.242,
+          "decode_s": 0.273,
+          "decode_tok_s": 21.98,
+          "kv_mb": 244.24,
+          "text_preview": "960131"
+        },
+        "cdkv_v3_p99": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 6,
+          "prefill_s": 38.773,
+          "decode_s": 0.339,
+          "decode_tok_s": 17.72,
+          "kv_mb": 102.19,
+          "text_preview": "960131"
+        },
+        "cdkv_v4a_clip": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 8,
+          "prefill_s": 38.109,
+          "decode_s": 0.457,
+          "decode_tok_s": 17.49,
+          "kv_mb": 102.23,
+          "text_preview": "**960131**"
+        }
+      },
+      "first_tok_kl": {
+        "fp8_e4m3": {
+          "first_tok_kl": 0.13239,
+          "top1_match": 1
+        },
+        "cdkv_v3_p99": {
+          "first_tok_kl": 0.309194,
+          "top1_match": 1
+        },
+        "cdkv_v4a_clip": {
+          "first_tok_kl": 0.718501,
+          "top1_match": 0
+        }
+      },
+      "timestamp_utc": "2026-12-15T22:07:43Z"
+    },
+    {
+      "id": "clean_aggqa_32768_0",
+      "ctx_len_target": 32768,
+      "prompt_tokens": 25337,
+      "family": "agg_qa",
+      "results": {
+        "bf16_oracle": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 33.901,
+          "decode_s": 0.376,
+          "decode_tok_s": 21.27,
+          "kv_mb": 495.02,
+          "text_preview": "COUNT=6 SUM=250"
+        },
+        "fp8_e4m3": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 33.838,
+          "decode_s": 0.361,
+          "decode_tok_s": 22.17,
+          "kv_mb": 249.44,
+          "text_preview": "COUNT=6 SUM=250"
+        },
+        "cdkv_v3_p99": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 36.881,
+          "decode_s": 0.353,
+          "decode_tok_s": 22.67,
+          "kv_mb": 104.55,
+          "text_preview": "COUNT=6 SUM=165"
+        },
+        "cdkv_v4a_clip": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 36.951,
+          "decode_s": 0.353,
+          "decode_tok_s": 22.69,
+          "kv_mb": 104.55,
+          "text_preview": "COUNT=6 SUM=235"
+        }
+      },
+      "first_tok_kl": {
+        "fp8_e4m3": {
+          "first_tok_kl": 0.00017,
+          "top1_match": 1
+        },
+        "cdkv_v3_p99": {
+          "first_tok_kl": 0.006086,
+          "top1_match": 1
+        },
+        "cdkv_v4a_clip": {
+          "first_tok_kl": 0.01047,
+          "top1_match": 1
+        }
+      },
+      "timestamp_utc": "2026-12-15T22:10:08Z"
+    },
+    {
+      "id": "clean_aggqa_32768_1",
+      "ctx_len_target": 32768,
+      "prompt_tokens": 25107,
+      "family": "agg_qa",
+      "results": {
+        "bf16_oracle": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 32.823,
+          "decode_s": 0.377,
+          "decode_tok_s": 21.23,
+          "kv_mb": 490.53,
+          "text_preview": "COUNT=6 SUM=271"
+        },
+        "fp8_e4m3": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 33.394,
+          "decode_s": 0.36,
+          "decode_tok_s": 22.2,
+          "kv_mb": 247.18,
+          "text_preview": "COUNT=6 SUM=271"
+        },
+        "cdkv_v3_p99": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 36.535,
+          "decode_s": 0.351,
+          "decode_tok_s": 22.79,
+          "kv_mb": 102.05,
+          "text_preview": "COUNT=6 SUM=255"
+        },
+        "cdkv_v4a_clip": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 36.575,
+          "decode_s": 0.35,
+          "decode_tok_s": 22.88,
+          "kv_mb": 102.05,
+          "text_preview": "COUNT=5 SUM=254"
+        }
+      },
+      "first_tok_kl": {
+        "fp8_e4m3": {
+          "first_tok_kl": 0.001452,
+          "top1_match": 1
+        },
+        "cdkv_v3_p99": {
+          "first_tok_kl": 0.000423,
+          "top1_match": 1
+        },
+        "cdkv_v4a_clip": {
+          "first_tok_kl": 0.000831,
+          "top1_match": 1
+        }
+      },
+      "timestamp_utc": "2026-12-15T22:12:30Z"
+    },
+    {
+      "id": "clean_aggqa_32768_2",
+      "ctx_len_target": 32768,
+      "prompt_tokens": 24925,
+      "family": "agg_qa",
+      "results": {
+        "bf16_oracle": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 32.384,
+          "decode_s": 0.378,
+          "decode_tok_s": 21.16,
+          "kv_mb": 486.97,
+          "text_preview": "COUNT=3 SUM=166"
+        },
+        "fp8_e4m3": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 32.974,
+          "decode_s": 0.36,
+          "decode_tok_s": 22.21,
+          "kv_mb": 245.39,
+          "text_preview": "COUNT=3 SUM=166"
+        },
+        "cdkv_v3_p99": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 36.04,
+          "decode_s": 0.355,
+          "decode_tok_s": 22.53,
+          "kv_mb": 102.48,
+          "text_preview": "COUNT=3 SUM=186"
+        },
+        "cdkv_v4a_clip": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 36.052,
+          "decode_s": 0.353,
+          "decode_tok_s": 22.66,
+          "kv_mb": 102.48,
+          "text_preview": "COUNT=3 SUM=184"
+        }
+      },
+      "first_tok_kl": {
+        "fp8_e4m3": {
+          "first_tok_kl": 0.0001,
+          "top1_match": 1
+        },
+        "cdkv_v3_p99": {
+          "first_tok_kl": 0.002916,
+          "top1_match": 1
+        },
+        "cdkv_v4a_clip": {
+          "first_tok_kl": 0.003438,
+          "top1_match": 1
+        }
+      },
+      "timestamp_utc": "2026-12-15T22:14:50Z"
+    },
+    {
+      "id": "clean_aggqa_32768_3",
+      "ctx_len_target": 32768,
+      "prompt_tokens": 25082,
+      "family": "agg_qa",
+      "results": {
+        "bf16_oracle": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 8,
+          "prefill_s": 32.696,
+          "decode_s": 0.378,
+          "decode_tok_s": 21.19,
+          "kv_mb": 490.04,
+          "text_preview": "COUNT=4 SUM=215"
+        },
+        "fp8_e4m3": {
+          "grade": {
+            "passed": false,
+            "partial": 0.5,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 33.314,
+          "decode_s": 0.36,
+          "decode_tok_s": 22.21,
+          "kv_mb": 246.93,
+          "text_preview": "COUNT=4 SUM=207"
+        },
+        "cdkv_v3_p99": {
+          "grade": {
+            "passed": false,
+            "partial": 0.5,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 36.275,
+          "decode_s": 0.354,
+          "decode_tok_s": 22.63,
+          "kv_mb": 103.55,
+          "text_preview": "COUNT=4 SUM=207"
+        },
+        "cdkv_v4a_clip": {
+          "grade": {
+            "passed": false,
+            "partial": 0.5,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 36.33,
+          "decode_s": 0.353,
+          "decode_tok_s": 22.66,
+          "kv_mb": 103.55,
+          "text_preview": "COUNT=4 SUM=209"
+        }
+      },
+      "first_tok_kl": {
+        "fp8_e4m3": {
+          "first_tok_kl": 0.000568,
+          "top1_match": 1
+        },
+        "cdkv_v3_p99": {
+          "first_tok_kl": 0.001501,
+          "top1_match": 1
+        },
+        "cdkv_v4a_clip": {
+          "first_tok_kl": 0.028973,
+          "top1_match": 1
+        }
+      },
+      "timestamp_utc": "2026-12-15T22:17:11Z"
+    },
+    {
+      "id": "clean_aggqa_32768_4",
+      "ctx_len_target": 32768,
+      "prompt_tokens": 25314,
+      "family": "agg_qa",
+      "results": {
+        "bf16_oracle": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 33.144,
+          "decode_s": 0.378,
+          "decode_tok_s": 21.19,
+          "kv_mb": 494.57,
+          "text_preview": "COUNT=4 SUM=207"
+        },
+        "fp8_e4m3": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 33.858,
+          "decode_s": 0.36,
+          "decode_tok_s": 22.24,
+          "kv_mb": 249.22,
+          "text_preview": "COUNT=4 SUM=207"
+        },
+        "cdkv_v3_p99": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 36.901,
+          "decode_s": 0.351,
+          "decode_tok_s": 22.77,
+          "kv_mb": 104.1,
+          "text_preview": "COUNT=4 SUM=172"
+        },
+        "cdkv_v4a_clip": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 36.939,
+          "decode_s": 0.351,
+          "decode_tok_s": 22.81,
+          "kv_mb": 104.1,
+          "text_preview": "COUNT=4 SUM=202"
+        }
+      },
+      "first_tok_kl": {
+        "fp8_e4m3": {
+          "first_tok_kl": 0.000113,
+          "top1_match": 1
+        },
+        "cdkv_v3_p99": {
+          "first_tok_kl": 0.00057,
+          "top1_match": 1
+        },
+        "cdkv_v4a_clip": {
+          "first_tok_kl": 0.001566,
+          "top1_match": 1
+        }
+      },
+      "timestamp_utc": "2026-12-15T22:19:35Z"
+    },
+    {
+      "id": "clean_aggqa_32768_5",
+      "ctx_len_target": 32768,
+      "prompt_tokens": 24846,
+      "family": "agg_qa",
+      "results": {
+        "bf16_oracle": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 32.312,
+          "decode_s": 0.378,
+          "decode_tok_s": 21.17,
+          "kv_mb": 485.43,
+          "text_preview": "COUNT=5 SUM=226"
+        },
+        "fp8_e4m3": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 32.897,
+          "decode_s": 0.359,
+          "decode_tok_s": 22.27,
+          "kv_mb": 244.61,
+          "text_preview": "COUNT=5 SUM=226"
+        },
+        "cdkv_v3_p99": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 35.933,
+          "decode_s": 0.351,
+          "decode_tok_s": 22.77,
+          "kv_mb": 100.94,
+          "text_preview": "COUNT=5 SUM=224"
+        },
+        "cdkv_v4a_clip": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 9,
+          "prefill_s": 35.91,
+          "decode_s": 0.394,
+          "decode_tok_s": 22.82,
+          "kv_mb": 100.96,
+          "text_preview": "COUNT=4\nSUM=151"
+        }
+      },
+      "first_tok_kl": {
+        "fp8_e4m3": {
+          "first_tok_kl": 0.004123,
+          "top1_match": 1
+        },
+        "cdkv_v3_p99": {
+          "first_tok_kl": 0.270235,
+          "top1_match": 1
+        },
+        "cdkv_v4a_clip": {
+          "first_tok_kl": 0.100126,
+          "top1_match": 1
+        }
+      },
+      "timestamp_utc": "2026-12-15T22:21:55Z"
+    },
+    {
+      "id": "clean_aggqa_32768_6",
+      "ctx_len_target": 32768,
+      "prompt_tokens": 24961,
+      "family": "agg_qa",
+      "results": {
+        "bf16_oracle": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 32.493,
+          "decode_s": 0.377,
+          "decode_tok_s": 21.21,
+          "kv_mb": 487.68,
+          "text_preview": "COUNT=4 SUM=110"
+        },
+        "fp8_e4m3": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 33.072,
+          "decode_s": 0.359,
+          "decode_tok_s": 22.3,
+          "kv_mb": 245.74,
+          "text_preview": "COUNT=4 SUM=190"
+        },
+        "cdkv_v3_p99": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 36.06,
+          "decode_s": 0.358,
+          "decode_tok_s": 22.35,
+          "kv_mb": 101.19,
+          "text_preview": "COUNT=4 SUM=150"
+        },
+        "cdkv_v4a_clip": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 36.099,
+          "decode_s": 0.358,
+          "decode_tok_s": 22.33,
+          "kv_mb": 101.19,
+          "text_preview": "COUNT=4 SUM=185"
+        }
+      },
+      "first_tok_kl": {
+        "fp8_e4m3": {
+          "first_tok_kl": 0.578773,
+          "top1_match": 1
+        },
+        "cdkv_v3_p99": {
+          "first_tok_kl": 0.344663,
+          "top1_match": 1
+        },
+        "cdkv_v4a_clip": {
+          "first_tok_kl": 0.03944,
+          "top1_match": 1
+        }
+      },
+      "timestamp_utc": "2026-12-15T22:24:15Z"
+    },
+    {
+      "id": "clean_aggqa_32768_7",
+      "ctx_len_target": 32768,
+      "prompt_tokens": 25337,
+      "family": "agg_qa",
+      "results": {
+        "bf16_oracle": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 33.285,
+          "decode_s": 0.378,
+          "decode_tok_s": 21.16,
+          "kv_mb": 495.02,
+          "text_preview": "COUNT=4 SUM=219"
+        },
+        "fp8_e4m3": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 33.868,
+          "decode_s": 0.358,
+          "decode_tok_s": 22.34,
+          "kv_mb": 249.44,
+          "text_preview": "COUNT=4 SUM=219"
+        },
+        "cdkv_v3_p99": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 36.961,
+          "decode_s": 0.351,
+          "decode_tok_s": 22.77,
+          "kv_mb": 104.55,
+          "text_preview": "COUNT=4 SUM=219"
+        },
+        "cdkv_v4a_clip": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 36.934,
+          "decode_s": 0.351,
+          "decode_tok_s": 22.77,
+          "kv_mb": 104.55,
+          "text_preview": "COUNT=4 SUM=272"
+        }
+      },
+      "first_tok_kl": {
+        "fp8_e4m3": {
+          "first_tok_kl": 0.004153,
+          "top1_match": 1
+        },
+        "cdkv_v3_p99": {
+          "first_tok_kl": 0.004643,
+          "top1_match": 1
+        },
+        "cdkv_v4a_clip": {
+          "first_tok_kl": 0.005389,
+          "top1_match": 1
+        }
+      },
+      "timestamp_utc": "2026-12-15T22:26:39Z"
+    },
+    {
+      "id": "clean_aggqa_32768_8",
+      "ctx_len_target": 32768,
+      "prompt_tokens": 25181,
+      "family": "agg_qa",
+      "results": {
+        "bf16_oracle": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 32.964,
+          "decode_s": 0.373,
+          "decode_tok_s": 21.44,
+          "kv_mb": 491.97,
+          "text_preview": "COUNT=5 SUM=225"
+        },
+        "fp8_e4m3": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 33.53,
+          "decode_s": 0.346,
+          "decode_tok_s": 23.12,
+          "kv_mb": 247.91,
+          "text_preview": "COUNT=6 SUM=330"
+        },
+        "cdkv_v3_p99": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 36.655,
+          "decode_s": 0.332,
+          "decode_tok_s": 24.12,
+          "kv_mb": 103.5,
+          "text_preview": "COUNT=6 SUM=338"
+        },
+        "cdkv_v4a_clip": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 36.701,
+          "decode_s": 0.334,
+          "decode_tok_s": 23.98,
+          "kv_mb": 103.5,
+          "text_preview": "COUNT=6 SUM=418"
+        }
+      },
+      "first_tok_kl": {
+        "fp8_e4m3": {
+          "first_tok_kl": 0.013954,
+          "top1_match": 1
+        },
+        "cdkv_v3_p99": {
+          "first_tok_kl": 0.01671,
+          "top1_match": 1
+        },
+        "cdkv_v4a_clip": {
+          "first_tok_kl": 0.010897,
+          "top1_match": 1
+        }
+      },
+      "timestamp_utc": "2026-12-15T22:29:01Z"
+    },
+    {
+      "id": "clean_aggqa_32768_9",
+      "ctx_len_target": 32768,
+      "prompt_tokens": 25061,
+      "family": "agg_qa",
+      "results": {
+        "bf16_oracle": {
+          "grade": {
+            "passed": false,
+            "partial": 0.5,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 32.62,
+          "decode_s": 0.373,
+          "decode_tok_s": 21.45,
+          "kv_mb": 489.63,
+          "text_preview": "COUNT=4 SUM=227"
+        },
+        "fp8_e4m3": {
+          "grade": {
+            "passed": false,
+            "partial": 0.5,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 33.201,
+          "decode_s": 0.346,
+          "decode_tok_s": 23.1,
+          "kv_mb": 246.73,
+          "text_preview": "COUNT=4 SUM=227"
+        },
+        "cdkv_v3_p99": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 36.172,
+          "decode_s": 0.333,
+          "decode_tok_s": 24.0,
+          "kv_mb": 103.14,
+          "text_preview": "COUNT=4 SUM=217"
+        },
+        "cdkv_v4a_clip": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 36.177,
+          "decode_s": 0.335,
+          "decode_tok_s": 23.9,
+          "kv_mb": 103.14,
+          "text_preview": "COUNT=4 SUM=217"
+        }
+      },
+      "first_tok_kl": {
+        "fp8_e4m3": {
+          "first_tok_kl": 0.001202,
+          "top1_match": 1
+        },
+        "cdkv_v3_p99": {
+          "first_tok_kl": 0.008124,
+          "top1_match": 1
+        },
+        "cdkv_v4a_clip": {
+          "first_tok_kl": 0.004812,
+          "top1_match": 1
+        }
+      },
+      "timestamp_utc": "2026-12-15T22:31:22Z"
+    },
+    {
+      "id": "clean_aggqa_32768_10",
+      "ctx_len_target": 32768,
+      "prompt_tokens": 24946,
+      "family": "agg_qa",
+      "results": {
+        "bf16_oracle": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 32.389,
+          "decode_s": 0.371,
+          "decode_tok_s": 21.54,
+          "kv_mb": 487.38,
+          "text_preview": "COUNT=5 SUM=299"
+        },
+        "fp8_e4m3": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 33.008,
+          "decode_s": 0.347,
+          "decode_tok_s": 23.07,
+          "kv_mb": 245.6,
+          "text_preview": "COUNT=6 SUM=396"
+        },
+        "cdkv_v3_p99": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 36.004,
+          "decode_s": 0.334,
+          "decode_tok_s": 23.97,
+          "kv_mb": 102.89,
+          "text_preview": "COUNT=6 SUM=380"
+        },
+        "cdkv_v4a_clip": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 36.015,
+          "decode_s": 0.334,
+          "decode_tok_s": 23.95,
+          "kv_mb": 102.89,
+          "text_preview": "COUNT=6 SUM=389"
+        }
+      },
+      "first_tok_kl": {
+        "fp8_e4m3": {
+          "first_tok_kl": 0.009997,
+          "top1_match": 1
+        },
+        "cdkv_v3_p99": {
+          "first_tok_kl": 0.003552,
+          "top1_match": 1
+        },
+        "cdkv_v4a_clip": {
+          "first_tok_kl": 0.015505,
+          "top1_match": 1
+        }
+      },
+      "timestamp_utc": "2026-12-15T22:33:42Z"
+    },
+    {
+      "id": "clean_aggqa_32768_11",
+      "ctx_len_target": 32768,
+      "prompt_tokens": 25280,
+      "family": "agg_qa",
+      "results": {
+        "bf16_oracle": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 33.088,
+          "decode_s": 0.374,
+          "decode_tok_s": 21.36,
+          "kv_mb": 493.91,
+          "text_preview": "COUNT=6 SUM=196"
+        },
+        "fp8_e4m3": {
+          "grade": {
+            "passed": false,
+            "partial": 0.5,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 33.713,
+          "decode_s": 0.348,
+          "decode_tok_s": 23.0,
+          "kv_mb": 248.88,
+          "text_preview": "COUNT=7 SUM=216"
+        },
+        "cdkv_v3_p99": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 36.914,
+          "decode_s": 0.333,
+          "decode_tok_s": 24.02,
+          "kv_mb": 103.44,
+          "text_preview": "COUNT=6 SUM=236"
+        },
+        "cdkv_v4a_clip": {
+          "grade": {
+            "passed": false,
+            "partial": 0.0,
+            "status": "wrong"
+          },
+          "n_gen": 8,
+          "prefill_s": 36.824,
+          "decode_s": 0.332,
+          "decode_tok_s": 24.09,
+          "kv_mb": 103.44,
+          "text_preview": "COUNT=5 SUM=162"
+        }
+      },
+      "first_tok_kl": {
+        "fp8_e4m3": {
+          "first_tok_kl": 0.018298,
+          "top1_match": 1
+        },
+        "cdkv_v3_p99": {
+          "first_tok_kl": 0.006835,
+          "top1_match": 1
+        },
+        "cdkv_v4a_clip": {
+          "first_tok_kl": 0.041196,
+          "top1_match": 1
+        }
+      },
+      "timestamp_utc": "2026-12-15T22:36:05Z"
+    },
+    {
+      "id": "clean_code_32768_code_two_sum_sorted",
+      "ctx_len_target": 32768,
+      "prompt_tokens": 25232,
+      "family": "code",
+      "results": {
+        "bf16_oracle": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 68,
+          "prefill_s": 32.895,
+          "decode_s": 3.164,
+          "decode_tok_s": 21.49,
+          "kv_mb": 494.14,
+          "text_preview": "```python\nfrom collections import defaultdict\n\ndef count_pairs_with_sum(nums: list[int], target: int) -> int:\n    count = 0\n    seen = defaultdict(int)\n    for num in nums:\n        count += seen[target - num]\n        seen[num] += 1\n    return count\n```"
+        },
+        "fp8_e4m3": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 68,
+          "prefill_s": 33.544,
+          "decode_s": 2.976,
+          "decode_tok_s": 22.85,
+          "kv_mb": 249.0,
+          "text_preview": "```python\nfrom collections import defaultdict\n\ndef count_pairs_with_sum(nums: list[int], target: int) -> int:\n    count = 0\n    seen = defaultdict(int)\n    for num in nums:\n        count += seen[target - num]\n        seen[num] += 1\n    return count\n```"
+        },
+        "cdkv_v3_p99": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 197,
+          "prefill_s": 36.691,
+          "decode_s": 8.476,
+          "decode_tok_s": 23.24,
+          "kv_mb": 104.2,
+          "text_preview": "```python\nfrom collections import defaultdict\n\n\ndef count_pairs_with_sum(nums: list[int], target: int) -> int:\n    \"\"\"\n    Count the number of index pairs (i, j) with i < j such that\n    nums[i] + nums[j] == target.\n\n    Uses a single pass with a running hash map of the values already seen,\n    so e"
+        },
+        "cdkv_v4a_clip": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 68,
+          "prefill_s": 36.647,
+          "decode_s": 2.787,
+          "decode_tok_s": 24.4,
+          "kv_mb": 103.67,
+          "text_preview": "```python\nfrom collections import defaultdict\n\ndef count_pairs_with_sum(nums: list[int], target: int) -> int:\n    count = 0\n    seen = defaultdict(int)\n    for num in nums:\n        count += seen[target - num]\n        seen[num] += 1\n    return count\n```"
+        }
+      },
+      "first_tok_kl": {
+        "fp8_e4m3": {
+          "first_tok_kl": 1e-06,
+          "top1_match": 1
+        },
+        "cdkv_v3_p99": {
+          "first_tok_kl": 0.0,
+          "top1_match": 1
+        },
+        "cdkv_v4a_clip": {
+          "first_tok_kl": 2e-06,
+          "top1_match": 1
+        }
+      },
+      "timestamp_utc": "2026-12-15T22:38:44Z"
+    },
+    {
+      "id": "clean_code_32768_code_toposort",
+      "ctx_len_target": 32768,
+      "prompt_tokens": 24777,
+      "family": "code",
+      "results": {
+        "bf16_oracle": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 247,
+          "prefill_s": 32.042,
+          "decode_s": 11.456,
+          "decode_tok_s": 21.56,
+          "kv_mb": 488.75,
+          "text_preview": "```python\ndef has_cycle(n: int, edges: list[tuple[int, int]]) -> bool:\n    \"\"\"Return True iff the directed graph with vertices 0..n-1 contains a directed cycle.\"\"\"\n    # Build adjacency list\n    adj = [[] for _ in range(n)]\n    for u, v in edges:\n        adj[u].append(v)\n\n    # 0 = unvisited, 1 = in"
+        },
+        "fp8_e4m3": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 219,
+          "prefill_s": 32.593,
+          "decode_s": 9.68,
+          "decode_tok_s": 22.63,
+          "kv_mb": 246.01,
+          "text_preview": "```python\ndef has_cycle(n: int, edges: list[tuple[int, int]]) -> bool:\n    \"\"\"Return True iff the directed graph with vertices 0..n-1 contains a directed cycle.\"\"\"\n    # Build adjacency list\n    adj = [[] for _ in range(n)]\n    for u, v in edges:\n        adj[u].append(v)\n\n    # 0 = unvisited, 1 = in"
+        },
+        "cdkv_v3_p99": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 247,
+          "prefill_s": 35.508,
+          "decode_s": 10.135,
+          "decode_tok_s": 24.37,
+          "kv_mb": 102.27,
+          "text_preview": "```python\ndef has_cycle(n: int, edges: list[tuple[int, int]]) -> bool:\n    \"\"\"Return True iff the directed graph with vertices 0..n-1 contains a directed cycle.\"\"\"\n    # Build adjacency list\n    adj = [[] for _ in range(n)]\n    for u, v in edges:\n        adj[u].append(v)\n\n    # 0 = unvisited, 1 = in"
+        },
+        "cdkv_v4a_clip": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 242,
+          "prefill_s": 35.598,
+          "decode_s": 10.426,
+          "decode_tok_s": 23.21,
+          "kv_mb": 102.17,
+          "text_preview": "```python\ndef has_cycle(n: int, edges: list[tuple[int, int]]) -> bool:\n    \"\"\"Return True iff the directed graph with vertices 0..n-1 contains a directed cycle.\"\"\"\n    # Build adjacency list\n    adj = [[] for _ in range(n)]\n    for u, v in edges:\n        adj[u].append(v)\n\n    # 0 = unvisited, 1 = in"
+        }
+      },
+      "first_tok_kl": {
+        "fp8_e4m3": {
+          "first_tok_kl": 5e-06,
+          "top1_match": 1
+        },
+        "cdkv_v3_p99": {
+          "first_tok_kl": 1.4e-05,
+          "top1_match": 1
+        },
+        "cdkv_v4a_clip": {
+          "first_tok_kl": 5e-06,
+          "top1_match": 1
+        }
+      },
+      "timestamp_utc": "2026-12-15T22:41:42Z"
+    },
+    {
+      "id": "clean_code_32768_code_lis",
+      "ctx_len_target": 32768,
+      "prompt_tokens": 24620,
+      "family": "code",
+      "results": {
+        "bf16_oracle": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 131,
+          "prefill_s": 31.757,
+          "decode_s": 6.019,
+          "decode_tok_s": 21.76,
+          "kv_mb": 483.42,
+          "text_preview": "```python\ndef lis_length(nums: list[int]) -> int:\n    if not nums:\n        return 0\n\n    tails = []\n    for n in nums:\n        lo, hi = 0, len(tails)\n        while lo < hi:\n            mid = (lo + hi) // 2\n            if tails[mid] < n:\n                lo = mid + 1\n            else:\n                "
+        },
+        "fp8_e4m3": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 194,
+          "prefill_s": 32.39,
+          "decode_s": 8.452,
+          "decode_tok_s": 22.95,
+          "kv_mb": 244.22,
+          "text_preview": "```python\ndef lis_length(nums: list[int]) -> int:\n    if not nums:\n        return 0\n\n    # tails[i] holds the smallest possible tail value of an increasing\n    # subsequence of length i + 1\n    tails: list[int] = []\n\n    for n in nums:\n        # Binary search for the first index whose value is >= n\n"
+        },
+        "cdkv_v3_p99": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 164,
+          "prefill_s": 35.379,
+          "decode_s": 7.0,
+          "decode_tok_s": 23.43,
+          "kv_mb": 101.56,
+          "text_preview": "```python\ndef lis_length(nums: list[int]) -> int:\n    if not nums:\n        return 0\n\n    tails = []  # tails[i] = smallest tail of an increasing subsequence of length i+1\n\n    for n in nums:\n        # binary search for the first index in tails with value >= n\n        lo, hi = 0, len(tails)\n        w"
+        },
+        "cdkv_v4a_clip": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 164,
+          "prefill_s": 35.35,
+          "decode_s": 6.725,
+          "decode_tok_s": 24.39,
+          "kv_mb": 101.56,
+          "text_preview": "```python\ndef lis_length(nums: list[int]) -> int:\n    if not nums:\n        return 0\n\n    tails = []  # tails[i] = smallest tail of an increasing subsequence of length i+1\n\n    for n in nums:\n        # binary search for the first index in tails with value >= n\n        lo, hi = 0, len(tails)\n        w"
+        }
+      },
+      "first_tok_kl": {
+        "fp8_e4m3": {
+          "first_tok_kl": 3e-06,
+          "top1_match": 1
+        },
+        "cdkv_v3_p99": {
+          "first_tok_kl": 6e-06,
+          "top1_match": 1
+        },
+        "cdkv_v4a_clip": {
+          "first_tok_kl": 1e-06,
+          "top1_match": 1
+        }
+      },
+      "timestamp_utc": "2026-12-15T22:44:27Z"
+    },
+    {
+      "id": "clean_code_32768_code_lru_evict",
+      "ctx_len_target": 32768,
+      "prompt_tokens": 24837,
+      "family": "code",
+      "results": {
+        "bf16_oracle": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 134,
+          "prefill_s": 32.238,
+          "decode_s": 6.217,
+          "decode_tok_s": 21.55,
+          "kv_mb": 487.71,
+          "text_preview": "```python\nfrom collections import OrderedDict\n\ndef lru_final_keys(capacity: int, ops: list[tuple[str, int]]) -> list[int]:\n    cache = OrderedDict()\n    for op in ops:\n        action, key = op\n        if action == 'get':\n            if key in cache:\n                cache.move_to_end(key)\n        eli"
+        },
+        "fp8_e4m3": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 254,
+          "prefill_s": 32.803,
+          "decode_s": 10.867,
+          "decode_tok_s": 23.37,
+          "kv_mb": 246.94,
+          "text_preview": "```python\nfrom collections import OrderedDict\n\n\ndef lru_final_keys(capacity: int, ops: list[tuple[str, int]]) -> list[int]:\n    \"\"\"Simulate an LRU cache and return the remaining keys ordered from\n    least-recently-used to most-recently-used.\n\n    ops is a list of tuples: ('get', key) or ('put', key"
+        },
+        "cdkv_v3_p99": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 134,
+          "prefill_s": 35.956,
+          "decode_s": 5.718,
+          "decode_tok_s": 23.44,
+          "kv_mb": 101.23,
+          "text_preview": "```python\nfrom collections import OrderedDict\n\ndef lru_final_keys(capacity: int, ops: list[tuple[str, int]]) -> list[int]:\n    cache = OrderedDict()\n    for op in ops:\n        action, key = op\n        if action == 'get':\n            if key in cache:\n                cache.move_to_end(key)\n        eli"
+        },
+        "cdkv_v4a_clip": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 134,
+          "prefill_s": 35.946,
+          "decode_s": 5.724,
+          "decode_tok_s": 23.41,
+          "kv_mb": 101.23,
+          "text_preview": "```python\nfrom collections import OrderedDict\n\ndef lru_final_keys(capacity: int, ops: list[tuple[str, int]]) -> list[int]:\n    cache = OrderedDict()\n    for op in ops:\n        action, key = op\n        if action == 'get':\n            if key in cache:\n                cache.move_to_end(key)\n        eli"
+        }
+      },
+      "first_tok_kl": {
+        "fp8_e4m3": {
+          "first_tok_kl": 0.000221,
+          "top1_match": 1
+        },
+        "cdkv_v3_p99": {
+          "first_tok_kl": 0.007597,
+          "top1_match": 1
+        },
+        "cdkv_v4a_clip": {
+          "first_tok_kl": 0.002169,
+          "top1_match": 1
+        }
+      },
+      "timestamp_utc": "2026-12-15T22:47:14Z"
+    },
+    {
+      "id": "clean_multidoc_32768_0",
+      "ctx_len_target": 32768,
+      "prompt_tokens": 24954,
+      "family": "multi_doc_qa",
+      "results": {
+        "bf16_oracle": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 88,
+          "prefill_s": 32.517,
+          "decode_s": 4.091,
+          "decode_tok_s": 21.51,
+          "kv_mb": 489.1,
+          "text_preview": "Based on the scattered memos provided:\n\n*   **Primary Hub City:** Valparaiso (from [MEMO-A])\n*   **Charter Year:** 2016 (from [MEMO-B])\n*   **Grant Amount:** 76 million (from [MEMO-C])\n\n**Valparaiso | 2016 | 76000000**"
+        },
+        "fp8_e4m3": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 20,
+          "prefill_s": 33.122,
+          "decode_s": 0.879,
+          "decode_tok_s": 22.75,
+          "kv_mb": 245.79,
+          "text_preview": "Valparaiso | 2016 | 76000000"
+        },
+        "cdkv_v3_p99": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 79,
+          "prefill_s": 36.135,
+          "decode_s": 3.387,
+          "decode_tok_s": 23.32,
+          "kv_mb": 102.44,
+          "text_preview": "Based on the memos provided:\n\n*   **Primary Hub City:** Valparaiso (from Memo-A)\n*   **Charter Year:** 2016 (from Memo-B)\n*   **Grant Amount:** 76 million (from Memo-C)\n\nValparaiso | 2016 | 76000000"
+        },
+        "cdkv_v4a_clip": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 80,
+          "prefill_s": 36.114,
+          "decode_s": 3.427,
+          "decode_tok_s": 23.34,
+          "kv_mb": 102.46,
+          "text_preview": "Based on the scattered memos provided:\n\n*   **Primary Hub City:** Valparaiso (from Memo-A)\n*   **Charter Year:** 2016 (from Memo-B)\n*   **Grant Amount:** 76 million (from Memo-C)\n\nValparaiso | 2016 | 76000000"
+        }
+      },
+      "first_tok_kl": {
+        "fp8_e4m3": {
+          "first_tok_kl": 2.910878,
+          "top1_match": 0
+        },
+        "cdkv_v3_p99": {
+          "first_tok_kl": 0.032853,
+          "top1_match": 1
+        },
+        "cdkv_v4a_clip": {
+          "first_tok_kl": 0.359896,
+          "top1_match": 1
+        }
+      },
+      "timestamp_utc": "2026-12-15T22:49:44Z"
+    },
+    {
+      "id": "clean_multidoc_32768_1",
+      "ctx_len_target": 32768,
+      "prompt_tokens": 24917,
+      "family": "multi_doc_qa",
+      "results": {
+        "bf16_oracle": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 19,
+          "prefill_s": 32.434,
+          "decode_s": 0.887,
+          "decode_tok_s": 21.41,
+          "kv_mb": 487.03,
+          "text_preview": "Tallinn | 2019 | 14000000"
+        },
+        "fp8_e4m3": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 19,
+          "prefill_s": 33.012,
+          "decode_s": 0.851,
+          "decode_tok_s": 22.32,
+          "kv_mb": 245.42,
+          "text_preview": "Tallinn | 2019 | 14000000"
+        },
+        "cdkv_v3_p99": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 19,
+          "prefill_s": 36.044,
+          "decode_s": 0.832,
+          "decode_tok_s": 22.84,
+          "kv_mb": 102.54,
+          "text_preview": "Tallinn | 2019 | 14000000"
+        },
+        "cdkv_v4a_clip": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 19,
+          "prefill_s": 36.056,
+          "decode_s": 0.833,
+          "decode_tok_s": 22.81,
+          "kv_mb": 102.54,
+          "text_preview": "Tallinn | 2019 | 14000000"
+        }
+      },
+      "first_tok_kl": {
+        "fp8_e4m3": {
+          "first_tok_kl": 3.2e-05,
+          "top1_match": 1
+        },
+        "cdkv_v3_p99": {
+          "first_tok_kl": 0.004301,
+          "top1_match": 1
+        },
+        "cdkv_v4a_clip": {
+          "first_tok_kl": 0.008783,
+          "top1_match": 1
+        }
+      },
+      "timestamp_utc": "2026-12-15T22:52:07Z"
+    },
+    {
+      "id": "clean_multidoc_32768_2",
+      "ctx_len_target": 32768,
+      "prompt_tokens": 24780,
+      "family": "multi_doc_qa",
+      "results": {
+        "bf16_oracle": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 19,
+          "prefill_s": 32.274,
+          "decode_s": 0.888,
+          "decode_tok_s": 21.4,
+          "kv_mb": 484.36,
+          "text_preview": "Fukuoka | 2022 | 64000000"
+        },
+        "fp8_e4m3": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 19,
+          "prefill_s": 32.754,
+          "decode_s": 0.85,
+          "decode_tok_s": 22.34,
+          "kv_mb": 244.07,
+          "text_preview": "Fukuoka | 2022 | 64000000"
+        },
+        "cdkv_v3_p99": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 19,
+          "prefill_s": 35.798,
+          "decode_s": 0.831,
+          "decode_tok_s": 22.88,
+          "kv_mb": 101.86,
+          "text_preview": "Fukuoka | 2022 | 64000000"
+        },
+        "cdkv_v4a_clip": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 19,
+          "prefill_s": 35.877,
+          "decode_s": 0.831,
+          "decode_tok_s": 22.87,
+          "kv_mb": 101.86,
+          "text_preview": "Fukuoka | 2022 | 64000000"
+        }
+      },
+      "first_tok_kl": {
+        "fp8_e4m3": {
+          "first_tok_kl": 0.065582,
+          "top1_match": 1
+        },
+        "cdkv_v3_p99": {
+          "first_tok_kl": 0.282226,
+          "top1_match": 1
+        },
+        "cdkv_v4a_clip": {
+          "first_tok_kl": 0.571846,
+          "top1_match": 1
+        }
+      },
+      "timestamp_utc": "2026-12-15T22:54:28Z"
+    },
+    {
+      "id": "clean_multidoc_32768_3",
+      "ctx_len_target": 32768,
+      "prompt_tokens": 24951,
+      "family": "multi_doc_qa",
+      "results": {
+        "bf16_oracle": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 91,
+          "prefill_s": 32.546,
+          "decode_s": 4.24,
+          "decode_tok_s": 21.46,
+          "kv_mb": 489.1,
+          "text_preview": "Based on the scattered memos provided, here are the details for Initiative-Vega-23:\n\n*   **Primary Hub:** Bergen (from Memo-A)\n*   **Charter Year:** 2015 (from Memo-B)\n*   **Grant Amount:** 47000000 (from Memo-C)\n\nBergen | 2015 | 47000000"
+        },
+        "fp8_e4m3": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 18,
+          "prefill_s": 33.111,
+          "decode_s": 0.805,
+          "decode_tok_s": 22.37,
+          "kv_mb": 245.74,
+          "text_preview": "Bergen | 2015 | 47000000"
+        },
+        "cdkv_v3_p99": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 18,
+          "prefill_s": 36.176,
+          "decode_s": 0.795,
+          "decode_tok_s": 22.65,
+          "kv_mb": 101.19,
+          "text_preview": "Bergen | 2015 | 47000000"
+        },
+        "cdkv_v4a_clip": {
+          "grade": {
+            "passed": true,
+            "partial": 1.0,
+            "status": "ok"
+          },
+          "n_gen": 18,
+          "prefill_s": 36.198,
+          "decode_s": 0.795,
+          "decode_tok_s": 22.63,
+          "kv_mb": 101.19,
+          "text_preview": "Bergen | 2015 | 47000000"
+        }
+      },
+      "first_tok_kl": {
+        "fp8_e4m3": {
+          "first_tok_kl": 0.055262,
+          "top1_match": 0
+        },
+        "cdkv_v3_p99": {
+          "first_tok_kl": 0.544607,
+          "top1_match": 0
+        },
+        "cdkv_v4a_clip": {
+          "first_tok_kl": 0.28115,
+          "top1_match": 0
+        }
+      },
+      "timestamp_utc": "2026-12-15T22:56:54Z"
+    }
+  ]
+}

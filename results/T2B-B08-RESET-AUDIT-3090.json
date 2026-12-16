@@ -1,0 +1,843 @@
+{
+  "run_id": "T2B-B08-RESET-AUDIT-3090",
+  "timestamp_utc": "2026-12-16T05:59:48Z",
+  "elapsed_sec": 637.38,
+  "provenance": {
+    "torch": "2.13.0a0+9186a08b2c.nv26.07",
+    "transformers": "5.28.0.dev0",
+    "cuda_visible": "",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "gpu_uuid": "5021d62e-6cee-f67b-d7f0-9d1a68d5e8a2",
+    "total_vram_gib": 23.56,
+    "git_sha": "unknown",
+    "nvidia_driver": "580.178.04"
+  },
+  "model": "Qwen/Qwen3-4B",
+  "tokenizer_vocab_sha16": "3ec3c124e02b7ace",
+  "split_manifest_sha256": "371cd94286be5ff3e268033b83f5e5dd8e691c6b334af9e9ee820b46163ad419",
+  "confirmation_clean_opened": 0,
+  "legacy_fingerprint_audit": {
+    "algorithm": "sha256",
+    "legacy_digest_16": "e3b0c44298fc1c14",
+    "matches_sha256_empty": true,
+    "legacy_matched_tensor_count": 0,
+    "legacy_matched_names": [],
+    "legacy_matched_bytes": 0,
+    "actual_layer0_q_proj_param_names": [
+      "model.layers.0.self_attn.q_proj.lora_A",
+      "model.layers.0.self_attn.q_proj.lora_B",
+      "model.layers.0.self_attn.q_proj.base.weight"
+    ],
+    "root_cause": "LoRALinear stores the wrapped linear layer as `.base` (`layers.0.self_attn.q_proj.base.weight`), whereas the legacy predicate checked `.base_layer.weight` or `.q_proj.weight`, matching 0 tensors."
+  },
+  "pre_lora_base_digest": {
+    "label": "full_base_weights",
+    "algorithm": "sha256",
+    "digest_16": "bb75eff02b78d87e",
+    "digest_full": "bb75eff02b78d87ec9cb1e3a400205bef7bde3809f746257a55e4b75966995c1",
+    "tensor_count": 398,
+    "numel_total": 4022468096,
+    "byte_count": 8044936192,
+    "sample_names": [
+      "model.embed_tokens.weight",
+      "model.layers.0.input_layernorm.weight",
+      "model.layers.0.mlp.down_proj.weight",
+      "model.layers.0.mlp.gate_proj.weight",
+      "model.layers.0.mlp.up_proj.weight",
+      "model.layers.0.post_attention_layernorm.weight",
+      "model.layers.9.self_attn.q_proj.weight",
+      "model.layers.9.self_attn.v_proj.weight",
+      "model.norm.weight"
+    ]
+  },
+  "post_lora_base_digest": {
+    "label": "full_base_weights",
+    "algorithm": "sha256",
+    "digest_16": "912022cbb3f1bfc9",
+    "digest_full": "912022cbb3f1bfc98490f7e9ef1a576689865d07cb778aa0925bfc1c50c60dc5",
+    "tensor_count": 398,
+    "numel_total": 4022468096,
+    "byte_count": 8044936192,
+    "sample_names": [
+      "model.embed_tokens.weight",
+      "model.layers.0.input_layernorm.weight",
+      "model.layers.0.mlp.down_proj.weight",
+      "model.layers.0.mlp.gate_proj.weight",
+      "model.layers.0.mlp.up_proj.weight",
+      "model.layers.0.post_attention_layernorm.weight",
+      "model.layers.9.self_attn.q_proj.base.weight",
+      "model.layers.9.self_attn.v_proj.base.weight",
+      "model.norm.weight"
+    ]
+  },
+  "final_base_digest": {
+    "label": "full_base_weights",
+    "algorithm": "sha256",
+    "digest_16": "912022cbb3f1bfc9",
+    "digest_full": "912022cbb3f1bfc98490f7e9ef1a576689865d07cb778aa0925bfc1c50c60dc5",
+    "tensor_count": 398,
+    "numel_total": 4022468096,
+    "byte_count": 8044936192,
+    "sample_names": [
+      "model.embed_tokens.weight",
+      "model.layers.0.input_layernorm.weight",
+      "model.layers.0.mlp.down_proj.weight",
+      "model.layers.0.mlp.gate_proj.weight",
+      "model.layers.0.mlp.up_proj.weight",
+      "model.layers.0.post_attention_layernorm.weight",
+      "model.layers.9.self_attn.q_proj.base.weight",
+      "model.layers.9.self_attn.v_proj.base.weight",
+      "model.norm.weight"
+    ]
+  },
+  "full_base_unchanged_end_to_end": true,
+  "init_mutable_B_digest": {
+    "label": "mutable_lora_B",
+    "algorithm": "sha256",
+    "digest_16": "83939a986433c8bf",
+    "digest_full": "83939a986433c8bfdb9af514090bf67c27f221233496890402c187ade664fae6",
+    "tensor_count": 144,
+    "numel_total": 5013504,
+    "byte_count": 10027008,
+    "sample_names": [
+      "model.layers.0.self_attn.k_proj.lora_B",
+      "model.layers.0.self_attn.o_proj.lora_B",
+      "model.layers.0.self_attn.q_proj.lora_B",
+      "model.layers.0.self_attn.v_proj.lora_B",
+      "model.layers.1.self_attn.k_proj.lora_B",
+      "model.layers.1.self_attn.o_proj.lora_B",
+      "model.layers.9.self_attn.o_proj.lora_B",
+      "model.layers.9.self_attn.q_proj.lora_B",
+      "model.layers.9.self_attn.v_proj.lora_B"
+    ],
+    "max_abs_lora_B": 0.0,
+    "max_abs_lora_A": 0.019775390625
+  },
+  "positive_controls": {
+    "empty_selection_rejected": true,
+    "empty_selection_error": "Empty parameter selection for digest 'deliberate_empty' (0 tensors matched).",
+    "disposable_base_target": "model.layers.0.self_attn.q_proj.base.weight",
+    "disposable_base_tensor_bytes": 20971520,
+    "disposable_orig_16": "82a54025998a9fc4",
+    "disposable_perturbed_16": "fe5ec315b8462fa4",
+    "disposable_restored_16": "82a54025998a9fc4",
+    "disposable_perturb_changed": true,
+    "disposable_restore_matched": true,
+    "mutable_B_orig_16": "83939a986433c8bf",
+    "mutable_B_perturbed_16": "ae408bcc659be4d9",
+    "mutable_B_restored_16": "83939a986433c8bf",
+    "mutable_B_perturb_changed": true,
+    "mutable_B_restore_matched": true,
+    "all_positive_controls_passed": true
+  },
+  "behavioral_control_1_fixed_prompt": {
+    "base_digest_preserved": true,
+    "mutable_B_changed_during_adapt": true,
+    "mutable_B_max_abs_during_adapt": 0.001923,
+    "mutable_B_restored_after_reset": true,
+    "adapted_max_abs_logit_diff": 0.4375,
+    "reset_max_abs_logit_diff": 0.0,
+    "reset_exact_text_match": true,
+    "txt_clean": " Prime numbers are infinite because for any finite list of primes, there exists a prime number not in the list, as shown by Euclid's theorem. This is",
+    "txt_reset": " Prime numbers are infinite because for any finite list of primes, there exists a prime number not in the list, as shown by Euclid's theorem. This is",
+    "passed": true
+  },
+  "behavioral_control_2_order_invariance": {
+    "n_tasks": 10,
+    "order_exact_hyb_matches": "10/10",
+    "order_exact_maj_matches": "10/10",
+    "hist_ck6_hyb_matches": "10/10",
+    "hist_ck6_maj_matches": "10/10",
+    "max_loo_order_diff": 0.0,
+    "passed": true,
+    "tasks": [
+      {
+        "task_id": "239be575",
+        "role": "historical_win",
+        "hist_ck6_hyb": true,
+        "hist_ck6_maj": true,
+        "fwd_hyb": true,
+        "rev_hyb": true,
+        "fwd_maj": true,
+        "rev_maj": true,
+        "loo_fwd": 1.19817,
+        "loo_rev": 1.19817,
+        "loo_order_diff": 0.0,
+        "order_hyb_match": true,
+        "order_maj_match": true,
+        "hist_hyb_match": true,
+        "hist_maj_match": true,
+        "fwd_candidates": [
+          {
+            "grid_str": "8",
+            "votes": 7,
+            "mean_sym_nll": 0.39043,
+            "hyb_score": 1.55548,
+            "is_exact": true
+          },
+          {
+            "grid_str": "0",
+            "votes": 1,
+            "mean_sym_nll": 0.53936,
+            "hyb_score": -0.53936,
+            "is_exact": false
+          }
+        ],
+        "rev_candidates": [
+          {
+            "grid_str": "8",
+            "votes": 7,
+            "mean_sym_nll": 0.38018,
+            "hyb_score": 1.56573,
+            "is_exact": true
+          },
+          {
+            "grid_str": "0",
+            "votes": 1,
+            "mean_sym_nll": 0.54495,
+            "hyb_score": -0.54495,
+            "is_exact": false
+          }
+        ]
+      },
+      {
+        "task_id": "27a28665",
+        "role": "historical_win",
+        "hist_ck6_hyb": true,
+        "hist_ck6_maj": true,
+        "fwd_hyb": true,
+        "rev_hyb": true,
+        "fwd_maj": true,
+        "rev_maj": true,
+        "loo_fwd": 3.16203,
+        "loo_rev": 3.16203,
+        "loo_order_diff": 0.0,
+        "order_hyb_match": true,
+        "order_maj_match": true,
+        "hist_hyb_match": true,
+        "hist_maj_match": true,
+        "fwd_candidates": [
+          {
+            "grid_str": "6",
+            "votes": 4,
+            "mean_sym_nll": 1.04979,
+            "hyb_score": 0.33651,
+            "is_exact": true
+          },
+          {
+            "grid_str": "3",
+            "votes": 2,
+            "mean_sym_nll": 1.05768,
+            "hyb_score": -0.36453,
+            "is_exact": false
+          },
+          {
+            "grid_str": "2",
+            "votes": 2,
+            "mean_sym_nll": 0.77756,
+            "hyb_score": -0.08442,
+            "is_exact": false
+          }
+        ],
+        "rev_candidates": [
+          {
+            "grid_str": "6",
+            "votes": 4,
+            "mean_sym_nll": 1.07219,
+            "hyb_score": 0.31411,
+            "is_exact": true
+          },
+          {
+            "grid_str": "3",
+            "votes": 2,
+            "mean_sym_nll": 1.05568,
+            "hyb_score": -0.36254,
+            "is_exact": false
+          },
+          {
+            "grid_str": "2",
+            "votes": 2,
+            "mean_sym_nll": 0.77592,
+            "hyb_score": -0.08277,
+            "is_exact": false
+          }
+        ]
+      },
+      {
+        "task_id": "28bf18c6",
+        "role": "historical_win",
+        "hist_ck6_hyb": true,
+        "hist_ck6_maj": false,
+        "fwd_hyb": true,
+        "rev_hyb": true,
+        "fwd_maj": false,
+        "rev_maj": false,
+        "loo_fwd": 0.80221,
+        "loo_rev": 0.80221,
+        "loo_order_diff": 0.0,
+        "order_hyb_match": true,
+        "order_maj_match": true,
+        "hist_hyb_match": true,
+        "hist_maj_match": true,
+        "fwd_candidates": [
+          {
+            "grid_str": "303030\n333333\n303030",
+            "votes": 1,
+            "mean_sym_nll": 0.49332,
+            "hyb_score": -0.49332,
+            "is_exact": false
+          },
+          {
+            "grid_str": "003003\n333333\n300300",
+            "votes": 1,
+            "mean_sym_nll": 0.25337,
+            "hyb_score": -0.25337,
+            "is_exact": true
+          },
+          {
+            "grid_str": "333333\n333330\n333330",
+            "votes": 1,
+            "mean_sym_nll": 0.65412,
+            "hyb_score": -0.65412,
+            "is_exact": false
+          },
+          {
+            "grid_str": "003000\n333333\n300030",
+            "votes": 1,
+            "mean_sym_nll": 0.60978,
+            "hyb_score": -0.60978,
+            "is_exact": false
+          }
+        ],
+        "rev_candidates": [
+          {
+            "grid_str": "303030\n333333\n303030",
+            "votes": 1,
+            "mean_sym_nll": 0.48357,
+            "hyb_score": -0.48357,
+            "is_exact": false
+          },
+          {
+            "grid_str": "003003\n333333\n300300",
+            "votes": 1,
+            "mean_sym_nll": 0.25022,
+            "hyb_score": -0.25022,
+            "is_exact": true
+          },
+          {
+            "grid_str": "333333\n333330\n333330",
+            "votes": 1,
+            "mean_sym_nll": 0.65231,
+            "hyb_score": -0.65231,
+            "is_exact": false
+          },
+          {
+            "grid_str": "003000\n333333\n300030",
+            "votes": 1,
+            "mean_sym_nll": 0.6108,
+            "hyb_score": -0.6108,
+            "is_exact": false
+          }
+        ]
+      },
+      {
+        "task_id": "3c9b0459",
+        "role": "historical_win",
+        "hist_ck6_hyb": true,
+        "hist_ck6_maj": true,
+        "fwd_hyb": true,
+        "rev_hyb": true,
+        "fwd_maj": true,
+        "rev_maj": true,
+        "loo_fwd": 1.00477,
+        "loo_rev": 1.00477,
+        "loo_order_diff": 0.0,
+        "order_hyb_match": true,
+        "order_maj_match": true,
+        "hist_hyb_match": true,
+        "hist_maj_match": true,
+        "fwd_candidates": [
+          {
+            "grid_str": "764\n466\n446",
+            "votes": 3,
+            "mean_sym_nll": 0.21361,
+            "hyb_score": 0.885,
+            "is_exact": true
+          },
+          {
+            "grid_str": "464\n446\n746",
+            "votes": 1,
+            "mean_sym_nll": 0.64783,
+            "hyb_score": -0.64783,
+            "is_exact": false
+          },
+          {
+            "grid_str": "767\n464\n444",
+            "votes": 1,
+            "mean_sym_nll": 1.2448,
+            "hyb_score": -1.2448,
+            "is_exact": false
+          },
+          {
+            "grid_str": "746\n466\n464",
+            "votes": 1,
+            "mean_sym_nll": 0.37236,
+            "hyb_score": -0.37236,
+            "is_exact": false
+          }
+        ],
+        "rev_candidates": [
+          {
+            "grid_str": "764\n466\n446",
+            "votes": 4,
+            "mean_sym_nll": 0.20232,
+            "hyb_score": 1.18398,
+            "is_exact": true
+          },
+          {
+            "grid_str": "464\n446\n746",
+            "votes": 1,
+            "mean_sym_nll": 0.65272,
+            "hyb_score": -0.65272,
+            "is_exact": false
+          },
+          {
+            "grid_str": "767\n464\n444",
+            "votes": 1,
+            "mean_sym_nll": 1.25362,
+            "hyb_score": -1.25362,
+            "is_exact": false
+          },
+          {
+            "grid_str": "746\n466\n464",
+            "votes": 1,
+            "mean_sym_nll": 0.3779,
+            "hyb_score": -0.3779,
+            "is_exact": false
+          }
+        ]
+      },
+      {
+        "task_id": "445eab21",
+        "role": "historical_win",
+        "hist_ck6_hyb": true,
+        "hist_ck6_maj": false,
+        "fwd_hyb": true,
+        "rev_hyb": true,
+        "fwd_maj": false,
+        "rev_maj": false,
+        "loo_fwd": 0.49161,
+        "loo_rev": 0.49161,
+        "loo_order_diff": 0.0,
+        "order_hyb_match": true,
+        "order_maj_match": true,
+        "hist_hyb_match": true,
+        "hist_maj_match": true,
+        "fwd_candidates": [
+          {
+            "grid_str": "99\n99",
+            "votes": 3,
+            "mean_sym_nll": 0.4899,
+            "hyb_score": 0.60871,
+            "is_exact": false
+          },
+          {
+            "grid_str": "33\n33",
+            "votes": 3,
+            "mean_sym_nll": 0.33713,
+            "hyb_score": 0.76149,
+            "is_exact": true
+          },
+          {
+            "grid_str": "44\n44",
+            "votes": 2,
+            "mean_sym_nll": 0.41913,
+            "hyb_score": 0.27402,
+            "is_exact": false
+          }
+        ],
+        "rev_candidates": [
+          {
+            "grid_str": "99\n99",
+            "votes": 3,
+            "mean_sym_nll": 0.48376,
+            "hyb_score": 0.61485,
+            "is_exact": false
+          },
+          {
+            "grid_str": "33\n33",
+            "votes": 3,
+            "mean_sym_nll": 0.34394,
+            "hyb_score": 0.75468,
+            "is_exact": true
+          },
+          {
+            "grid_str": "44\n44",
+            "votes": 2,
+            "mean_sym_nll": 0.40511,
+            "hyb_score": 0.28804,
+            "is_exact": false
+          }
+        ]
+      },
+      {
+        "task_id": "6f8cd79b",
+        "role": "historical_win",
+        "hist_ck6_hyb": true,
+        "hist_ck6_maj": true,
+        "fwd_hyb": true,
+        "rev_hyb": true,
+        "fwd_maj": true,
+        "rev_maj": true,
+        "loo_fwd": 0.33962,
+        "loo_rev": 0.33962,
+        "loo_order_diff": 0.0,
+        "order_hyb_match": true,
+        "order_maj_match": true,
+        "hist_hyb_match": true,
+        "hist_maj_match": true,
+        "fwd_candidates": [
+          {
+            "grid_str": "888888\n800008\n800008\n800008\n800008\n800008\n888888",
+            "votes": 4,
+            "mean_sym_nll": 0.0532,
+            "hyb_score": 1.3331,
+            "is_exact": true
+          },
+          {
+            "grid_str": "8888888\n8000008\n8000008\n8000008\n8000008\n8000008\n8888888",
+            "votes": 4,
+            "mean_sym_nll": 0.0576,
+            "hyb_score": 1.3287,
+            "is_exact": false
+          }
+        ],
+        "rev_candidates": [
+          {
+            "grid_str": "888888\n800008\n800008\n800008\n800008\n800008\n888888",
+            "votes": 4,
+            "mean_sym_nll": 0.04492,
+            "hyb_score": 1.34137,
+            "is_exact": true
+          },
+          {
+            "grid_str": "8888888\n8000008\n8000008\n8000008\n8000008\n8000008\n8888888",
+            "votes": 4,
+            "mean_sym_nll": 0.05786,
+            "hyb_score": 1.32843,
+            "is_exact": false
+          }
+        ]
+      },
+      {
+        "task_id": "007bbfb7",
+        "role": "prespecified_tie",
+        "hist_ck6_hyb": false,
+        "hist_ck6_maj": false,
+        "fwd_hyb": false,
+        "rev_hyb": false,
+        "fwd_maj": false,
+        "rev_maj": false,
+        "loo_fwd": 0.2968,
+        "loo_rev": 0.2968,
+        "loo_order_diff": 0.0,
+        "order_hyb_match": true,
+        "order_maj_match": true,
+        "hist_hyb_match": true,
+        "hist_maj_match": true,
+        "fwd_candidates": [
+          {
+            "grid_str": "707707707\n707707707\n770770770\n707707707\n707707707\n770770770\n707707707\n707707707\n770770770",
+            "votes": 2,
+            "mean_sym_nll": 0.0621,
+            "hyb_score": 0.63104,
+            "is_exact": false
+          },
+          {
+            "grid_str": "000000707\n000000707\n000000770\n000000000\n000000000\n000000000\n000000000\n000000000\n000000000",
+            "votes": 1,
+            "mean_sym_nll": 0.10745,
+            "hyb_score": -0.10745,
+            "is_exact": false
+          },
+          {
+            "grid_str": "707707707\n707707707\n770707770\n000000000\n000000000\n000000000\n707707707\n707707707\n770707770",
+            "votes": 1,
+            "mean_sym_nll": 0.12998,
+            "hyb_score": -0.12998,
+            "is_exact": false
+          },
+          {
+            "grid_str": "000707707\n000707707\n000770770\n707707707\n707707707\n707770770\n000707707\n000707707\n000770770",
+            "votes": 1,
+            "mean_sym_nll": 0.13966,
+            "hyb_score": -0.13966,
+            "is_exact": false
+          }
+        ],
+        "rev_candidates": [
+          {
+            "grid_str": "707707707\n707707707\n770770770\n707707707\n707700707\n770770770\n707707707\n707707707\n770770770",
+            "votes": 1,
+            "mean_sym_nll": 0.16961,
+            "hyb_score": -0.16961,
+            "is_exact": false
+          },
+          {
+            "grid_str": "000000707\n000000707\n000000770\n000000000\n000000000\n000000000\n000000000\n000000000\n000000000",
+            "votes": 1,
+            "mean_sym_nll": 0.10732,
+            "hyb_score": -0.10732,
+            "is_exact": false
+          },
+          {
+            "grid_str": "707707707\n707707707\n770707770\n000000000\n000000000\n000000000\n707707707\n707707707\n770707770",
+            "votes": 1,
+            "mean_sym_nll": 0.13246,
+            "hyb_score": -0.13246,
+            "is_exact": false
+          },
+          {
+            "grid_str": "707707707\n707707707\n770770770\n707707707\n707707707\n770770770\n707707707\n707707707\n770770770",
+            "votes": 1,
+            "mean_sym_nll": 0.05412,
+            "hyb_score": -0.05412,
+            "is_exact": false
+          }
+        ]
+      },
+      {
+        "task_id": "017c7c7b",
+        "role": "prespecified_tie",
+        "hist_ck6_hyb": false,
+        "hist_ck6_maj": false,
+        "fwd_hyb": false,
+        "rev_hyb": false,
+        "fwd_maj": false,
+        "rev_maj": false,
+        "loo_fwd": 0.18395,
+        "loo_rev": 0.18395,
+        "loo_order_diff": 0.0,
+        "order_hyb_match": true,
+        "order_maj_match": true,
+        "hist_hyb_match": true,
+        "hist_maj_match": true,
+        "fwd_candidates": [
+          {
+            "grid_str": "222\n020\n020\n222\n020\n020",
+            "votes": 2,
+            "mean_sym_nll": 0.22215,
+            "hyb_score": 0.471,
+            "is_exact": false
+          },
+          {
+            "grid_str": "222\n020\n020\n222\n020\n020\n222\n222\n222",
+            "votes": 1,
+            "mean_sym_nll": 0.35737,
+            "hyb_score": -0.35737,
+            "is_exact": false
+          },
+          {
+            "grid_str": "121\n222\n020\n121\n222\n020\n121\n222\n020",
+            "votes": 1,
+            "mean_sym_nll": 0.39066,
+            "hyb_score": -0.39066,
+            "is_exact": false
+          },
+          {
+            "grid_str": "020\n222\n020\n020\n222\n020\n020\n222\n020",
+            "votes": 1,
+            "mean_sym_nll": 0.16267,
+            "hyb_score": -0.16267,
+            "is_exact": false
+          }
+        ],
+        "rev_candidates": [
+          {
+            "grid_str": "222\n020\n020\n222\n020\n020",
+            "votes": 3,
+            "mean_sym_nll": 0.22568,
+            "hyb_score": 0.87293,
+            "is_exact": false
+          },
+          {
+            "grid_str": "121\n121\n121\n121\n121\n121\n121\n121\n121",
+            "votes": 1,
+            "mean_sym_nll": 0.34448,
+            "hyb_score": -0.34448,
+            "is_exact": false
+          },
+          {
+            "grid_str": "020\n222\n020\n020\n222\n020\n020\n222\n020",
+            "votes": 1,
+            "mean_sym_nll": 0.16186,
+            "hyb_score": -0.16186,
+            "is_exact": false
+          },
+          {
+            "grid_str": "020\n222\n020\n222\n020\n222\n020\n222\n020",
+            "votes": 1,
+            "mean_sym_nll": 0.16911,
+            "hyb_score": -0.16911,
+            "is_exact": false
+          }
+        ]
+      },
+      {
+        "task_id": "0520fde7",
+        "role": "prespecified_tie",
+        "hist_ck6_hyb": false,
+        "hist_ck6_maj": false,
+        "fwd_hyb": false,
+        "rev_hyb": false,
+        "fwd_maj": false,
+        "rev_maj": false,
+        "loo_fwd": 0.93953,
+        "loo_rev": 0.93953,
+        "loo_order_diff": 0.0,
+        "order_hyb_match": true,
+        "order_maj_match": true,
+        "hist_hyb_match": true,
+        "hist_maj_match": true,
+        "fwd_candidates": [
+          {
+            "grid_str": "000\n020\n002",
+            "votes": 1,
+            "mean_sym_nll": 0.45282,
+            "hyb_score": -0.45282,
+            "is_exact": false
+          },
+          {
+            "grid_str": "200\n000\n002",
+            "votes": 1,
+            "mean_sym_nll": 0.35713,
+            "hyb_score": -0.35713,
+            "is_exact": false
+          },
+          {
+            "grid_str": "020\n200\n020",
+            "votes": 1,
+            "mean_sym_nll": 0.41844,
+            "hyb_score": -0.41844,
+            "is_exact": false
+          },
+          {
+            "grid_str": "002\n000\n002",
+            "votes": 1,
+            "mean_sym_nll": 0.53756,
+            "hyb_score": -0.53756,
+            "is_exact": false
+          }
+        ],
+        "rev_candidates": [
+          {
+            "grid_str": "000\n020\n002",
+            "votes": 1,
+            "mean_sym_nll": 0.46186,
+            "hyb_score": -0.46186,
+            "is_exact": false
+          },
+          {
+            "grid_str": "200\n000\n002",
+            "votes": 1,
+            "mean_sym_nll": 0.35569,
+            "hyb_score": -0.35569,
+            "is_exact": false
+          },
+          {
+            "grid_str": "020\n200\n020",
+            "votes": 1,
+            "mean_sym_nll": 0.42008,
+            "hyb_score": -0.42008,
+            "is_exact": false
+          },
+          {
+            "grid_str": "002\n000\n002",
+            "votes": 1,
+            "mean_sym_nll": 0.5376,
+            "hyb_score": -0.5376,
+            "is_exact": false
+          }
+        ]
+      },
+      {
+        "task_id": "05269061",
+        "role": "prespecified_tie",
+        "hist_ck6_hyb": false,
+        "hist_ck6_maj": false,
+        "fwd_hyb": false,
+        "rev_hyb": false,
+        "fwd_maj": false,
+        "rev_maj": false,
+        "loo_fwd": 0.14143,
+        "loo_rev": 0.14143,
+        "loo_order_diff": 0.0,
+        "order_hyb_match": true,
+        "order_maj_match": true,
+        "hist_hyb_match": true,
+        "hist_maj_match": true,
+        "fwd_candidates": [
+          {
+            "grid_str": "2424242\n4242424\n2424242\n4242424\n2424242\n4242424\n2424242",
+            "votes": 2,
+            "mean_sym_nll": 0.07981,
+            "hyb_score": 0.61334,
+            "is_exact": false
+          },
+          {
+            "grid_str": "2012012\n0210210\n1021021\n2012012\n0210210\n1021021\n2012012",
+            "votes": 1,
+            "mean_sym_nll": 0.39226,
+            "hyb_score": -0.39226,
+            "is_exact": false
+          },
+          {
+            "grid_str": "6283159\n9628315\n5962831\n1596283\n3159628\n8315962\n2831596",
+            "votes": 1,
+            "mean_sym_nll": 0.53201,
+            "hyb_score": -0.53201,
+            "is_exact": false
+          },
+          {
+            "grid_str": "2121212\n1212121\n2121212\n1212121\n2121212\n1212121\n2121212",
+            "votes": 1,
+            "mean_sym_nll": 0.10029,
+            "hyb_score": -0.10029,
+            "is_exact": false
+          }
+        ],
+        "rev_candidates": [
+          {
+            "grid_str": "2424242\n4242424\n2424242\n4242424\n2424242\n4242424\n2424242",
+            "votes": 2,
+            "mean_sym_nll": 0.07717,
+            "hyb_score": 0.61597,
+            "is_exact": false
+          },
+          {
+            "grid_str": "2012012\n0210210\n1021021\n2012012\n0210210\n1021021\n2012012",
+            "votes": 1,
+            "mean_sym_nll": 0.3942,
+            "hyb_score": -0.3942,
+            "is_exact": false
+          },
+          {
+            "grid_str": "6283159\n9628315\n5962831\n1596283\n3159628\n8315962\n2831596",
+            "votes": 1,
+            "mean_sym_nll": 0.52709,
+            "hyb_score": -0.52709,
+            "is_exact": false
+          },
+          {
+            "grid_str": "2121212\n1212121\n2121212\n1212121\n2121212\n1212121\n2121212",
+            "votes": 1,
+            "mean_sym_nll": 0.09799,
+            "hyb_score": -0.09799,
+            "is_exact": false
+          }
+        ]
+      }
+    ]
+  },
+  "OVERALL_RESET_VERIFIED": true
+}
