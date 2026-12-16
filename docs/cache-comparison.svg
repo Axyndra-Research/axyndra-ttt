@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="408" viewBox="0 0 1080 408" role="img" aria-labelledby="title desc">
+<title id="title">A10 cache comparison at 128K</title>
+<desc id="desc">CD-KV decoded faster than FP8 and BF16 but took longer to process the same input. Measurements on one DGX Spark GB10.</desc>
+<rect x="0" y="0" width="1080.0" height="408" rx="20" fill="#101b38"/>
+<text x="36" y="40" font-size="18" fill="#b6b3ff" font-weight="700" font-family="Arial, Helvetica, sans-serif">AXYNDRA   /   Q-INTELLIGENCE                                          DGX SPARK GB10    /    A10    /    128K</text>
+<text x="36" y="91" font-size="34" fill="#ffffff" font-weight="700" font-family="Arial, Helvetica, sans-serif">CD-KV generated tokens faster after a longer prefill</text>
+<rect x="36" y="115" width="1008.0" height="1" rx="0" fill="#394666"/>
+<text x="168" y="157" font-size="22" fill="#fbfcff" font-weight="700" font-family="Arial, Helvetica, sans-serif">Decode  /  tokens per second</text>
+<text x="625" y="157" font-size="22" fill="#fbfcff" font-weight="700" font-family="Arial, Helvetica, sans-serif">Prefill  /  seconds</text>
+<text x="168" y="184" font-size="18" fill="#c1cde4" font-weight="400" font-family="Arial, Helvetica, sans-serif">Higher is faster</text>
+<text x="625" y="184" font-size="18" fill="#c1cde4" font-weight="400" font-family="Arial, Helvetica, sans-serif">Lower is faster</text>
+<text x="36" y="225" font-size="21" fill="#9aaed4" font-weight="700" font-family="Arial, Helvetica, sans-serif">BF16</text>
+<rect x="168" y="206" width="300.0" height="21" rx="4" fill="#253352"/>
+<rect x="168" y="206" width="159.4" height="21" rx="4" fill="#9aaed4"/>
+<text x="482" y="224" font-size="21" fill="#ffffff" font-weight="700" font-family="Arial, Helvetica, sans-serif">13.28</text>
+<rect x="625" y="206" width="300.0" height="21" rx="4" fill="#253352"/>
+<rect x="625" y="206" width="242.1" height="21" rx="4" fill="#9aaed4"/>
+<text x="939" y="224" font-size="21" fill="#ffffff" font-weight="700" font-family="Arial, Helvetica, sans-serif">565.0</text>
+<text x="36" y="273" font-size="21" fill="#91abff" font-weight="700" font-family="Arial, Helvetica, sans-serif">FP8</text>
+<rect x="168" y="254" width="300.0" height="21" rx="4" fill="#253352"/>
+<rect x="168" y="254" width="206.6" height="21" rx="4" fill="#91abff"/>
+<text x="482" y="272" font-size="21" fill="#ffffff" font-weight="700" font-family="Arial, Helvetica, sans-serif">17.22</text>
+<rect x="625" y="254" width="300.0" height="21" rx="4" fill="#253352"/>
+<rect x="625" y="254" width="246.8" height="21" rx="4" fill="#91abff"/>
+<text x="939" y="272" font-size="21" fill="#ffffff" font-weight="700" font-family="Arial, Helvetica, sans-serif">575.9</text>
+<text x="36" y="321" font-size="21" fill="#61e5d4" font-weight="700" font-family="Arial, Helvetica, sans-serif">CD-KV v3</text>
+<rect x="168" y="302" width="300.0" height="21" rx="4" fill="#253352"/>
+<rect x="168" y="302" width="275.3" height="21" rx="4" fill="#61e5d4"/>
+<text x="482" y="320" font-size="21" fill="#ffffff" font-weight="700" font-family="Arial, Helvetica, sans-serif">22.94</text>
+<rect x="625" y="302" width="300.0" height="21" rx="4" fill="#253352"/>
+<rect x="625" y="302" width="274.8" height="21" rx="4" fill="#61e5d4"/>
+<text x="939" y="320" font-size="21" fill="#ffffff" font-weight="700" font-family="Arial, Helvetica, sans-serif">641.3</text>
+<rect x="36" y="349" width="1008.0" height="1" rx="0" fill="#394666"/>
+<text x="36" y="383" font-size="18" fill="#c1cde4" font-weight="400" font-family="Arial, Helvetica, sans-serif">Qwen4-35B-A3B-FP8    /    131,072 synthetic input tokens    /    512 timed decode steps    /    median of 3 runs</text>
+</svg>
