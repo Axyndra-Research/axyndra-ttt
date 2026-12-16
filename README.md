@@ -12,7 +12,7 @@ The experiments use Qwen models and compare methods on the same inputs. Each tab
 
 ## Check a result without a GPU
 
-Clone the repository and run the following from its root. This example reads the saved timing measurements with Python’s standard library. It needs no model weights.
+Clone the repository, then run the Python example from its root using the same 128K runs shown in the chart. This example reads the saved timing measurements with Python’s standard library. It needs no model weights.
 
 ```sh
 git clone https://github.com/Axyndra-Research/axyndra-ttt.git
@@ -26,13 +26,14 @@ from pathlib import Path
 
 log = Path("results/T2B-A10-EXTREME-128K-256K-35B.json")
 runs = json.loads(log.read_text(encoding="utf-8"))["scenarios"]
-cd = runs["ctx_262144_b1_2x"]["C3_fast_p99"]
-bf = runs["ctx_262144_b1_headroom_probe"]["bf16_oracle"]
+matched = runs["ctx_131072_b1_3x"]
+cd = matched["C3_fast_p99"]
+bf = matched["bf16_oracle"]
 print(round(cd["decode_tok_s_med"] / bf["decode_tok_s_med"], 2))
 print(round(cd["prefill_s_med"] - bf["prefill_s_med"], 1))
 ```
 
-The outputs are **2.36** for the decode speed ratio and **336.1** for the extra seconds spent processing the prompt. This checks the arithmetic. A hardware replication requires a new run.
+The compressed cache decoded **1.73×** as fast and took **76.3 seconds longer** to process the prompt. Each cache ran three times with 512 timed decode steps per run. This calculation checks the reported medians. A hardware replication requires a new run.
 
 ## Long-context inference
 
@@ -42,7 +43,7 @@ CD-KV v3 learns a small set of directions from calibration text. It stores high-
 
 One DGX Spark GB10, Qwen4-35B-A3B-FP8, batch size one, fixed synthetic token sequences. The precision labels refer to the cache. Model weights were held fixed.
 
-| Input tokens | Cache | Prefill (s) | Decode (tokens/s) | Valid KV (MB)¹ | Runs |
+| Input tokens | Cache | Prefill (s) | Decode (tokens/s) | Valid KV (MiB)¹ | Runs |
 | ---: | --- | ---: | ---: | ---: | ---: |
 | 131,072 | BF16 | 565.0 | 13.28 | 2,570 | 3 |
 | 131,072 | FP8 | 575.9 | 17.22 | 1,295 | 3 |
@@ -51,9 +52,9 @@ One DGX Spark GB10, Qwen4-35B-A3B-FP8, batch size one, fixed synthetic token seq
 | 262,144 | FP8 | 2,188.8 | 13.09 | 2,581 | 1 |
 | 262,144 | CD-KV v3 | 2,423.6 | 21.41 | 1,043 | 2 |
 
-¹ Rounded from `valid_kv_mb` in the [A10 timing log](results/T2B-A10-EXTREME-128K-256K-35B.json). This measures cache contents. The reported peak allocation at 256K fell from 60.62 to 56.66 GiB. The packed two-bit codes also require coefficients and quantization metadata.
+¹ Rounded from `valid_kv_mb` in the [A10 timing log](results/T2B-A10-EXTREME-128K-256K-35B.json). The [driver](experiments/t2b_a10_extreme_128k_256k_35b.py) divides the cache size in bytes by 1,048,576 to report MiB. The reported peak allocation at 256K fell from 60.62 to 56.66 GiB. The packed two-bit codes also require coefficients and quantization metadata.
 
-**What changes the decision?** Short answers can finish sooner with BF16 because it processes the prompt faster. The 256K reference probes generated 128 tokens each, while the CD-KV runs generated 256. Repeat with identical output lengths before drawing conclusions about total request time. The 128K runs used 512 output tokens throughout.
+**What changes the decision?** Short answers can finish sooner with BF16 because it processes the prompt faster. At 256K, the BF16 and FP8 probes each timed 128 decode steps in one run. CD-KV timed 256 steps in each of two runs. Repeat with equal output lengths and trial counts before comparing total request times.
 
 The earlier compressed implementation (C0) already reached 21.40 tokens/s at 256K. Preallocated storage and fused clipping (C3) reduced the extra delay at a cache flush from 12.97 to 1.77 ms. The first 32 recorded token IDs did not match exactly between C0 and C3 in A10. See also the [64K kernel measurements](results/T2B-A08-TRITON-P99-SPEEDUP-35B.json).
 
@@ -93,11 +94,11 @@ Hybrid ranking uses model likelihood alongside votes. Against uniform three-step
 
 ## Replicate a result
 
-For component tests, use Python 3.10+ and a PyTorch build for your hardware. From the repository root in a virtual environment, run the following commands.
+For component tests, use Python 3.10+ and a PyTorch build for your hardware. The Qwen4 tests also import `datasets` through a [calibration module](experiments/q12_e002_static_cone_kv_cache.py). From the repository root in a virtual environment, run the following commands.
 
 ```sh
-python -m pip install -e .
-python tests/test_q11_minsr_lora.py
+python -m pip install -e . "datasets>=2.20.0"
+python -m unittest discover -s tests -p "test_q11_minsr_lora.py"
 python tests/test_q11_lora_v2.py
 python tests/test_qwen4_cdkv_v3.py
 python tests/test_packed_cdkv_v3_kernel.py

@@ -42,13 +42,13 @@ This constrains the *first-order* change in the anchor losses at the point where
 
 ### Choose an update rule
 
-AdamW stores two running moments per trainable parameter. In contrast, `Focal-AdaMinSR` computes a scale from the current batch and solves a system whose size depends on the number of examples. For a matrix of per-example gradients $G$, diagonal scaling $D^{-1}$, damping $\lambda$ and weights $w_i = \sqrt{\ell_i}$, the update has the form
+AdamW stores two running moments per trainable parameter. `Focal-AdaMinSR` computes a scale from the current batch and solves a system whose size depends on the number of examples. For a matrix of per-example gradients $G$, diagonal scaling $D^{-1}$, damping $\lambda$ and weights $w_i = \sqrt{\ell_i}$, the update without anchors or step clipping has the form
 
 $$
 \delta\theta = -\eta D^{-1} G^\top (G D^{-1} G^\top + \lambda I)^{-1}w.
 $$
 
-With 16 examples, the system is 16 by 16. This avoids persistent Adam moments. The gradients, temporary matrices, activations and adapters still need memory. The Qwen3-4B variant called `v5b` uses AdamW and therefore retains its optimizer state.
+With 16 task examples, the system is 16 by 16. Adding four anchors expands it to 20 by 20. The [implementation](src/ttt_minsr/lora_v2.py) uses separate damping for anchor rows, so the anchor constraint is approximate. In both cases the optimizer avoids storing Adam moments. The gradients, temporary matrices, activations and adapters still need memory. The Qwen3-4B variant called `v5b` uses AdamW and therefore retains its optimizer state.
 
 On the mixture-of-experts models, we adapt shared attention projections and leave the routed experts frozen. On Qwen4, this includes the linear-attention projections. That model has 256 routed experts and roughly 5.65 million trainable adapter parameters in this setup.
 
@@ -72,8 +72,8 @@ An attention layer compares a new query with earlier **keys** to decide what to 
 CD-KV keeps a few coordinates at higher precision and rounds the remaining signal more aggressively. Here is how it works for a row vector $x$ of length $d$.
 
 1. **Calibrate once per model.** Use sample text to estimate a mean $\mu$ and $r$ principal directions $U_r$ for each applicable layer and head. The Qwen3 runs used four WikiText-2 training passages and saved about 0.3–2.3 MB per model.
-2. **Project each vector.** Compute $c = (x - \mu)U_r$. Store these coefficients in FP16. Projection costs $O(rd)$ and reuses the saved directions.
-3. **Compress the remainder.** Quantize $e = (x - \mu) - c U_r^\top$. The approximation is $\hat{x} = \mu + c U_r^\top + Q(e)$. The implementation follows [KIVI](https://arxiv.org/abs/2402.02750) in quantizing keys per channel and values per token.
+2. **Project each vector.** Compute $c = (x - \mu)U_r$ and write $\tilde{c}$ for the coefficients at their stored precision. The [Qwen3 v2 simulations](experiments/q12_e002_static_cone_kv_cache.py) used six bits per coefficient when projecting both keys and values, and four bits for key-only variants. [Qwen4 v3](src/ttt_minsr/qwen4_adapter.py) uses FP16. Projection costs $O(rd)$ per vector.
+3. **Compress the remainder.** Form $e = (x - \mu) - \tilde{c} U_r^\top$ and quantize it. The reconstruction is $\hat{x} = \mu + \tilde{c} U_r^\top + Q(e)$. The [KIVI](https://arxiv.org/abs/2402.02750)-style variants quantize key residuals per channel and value residuals per token.
 
 The offline calibration includes a matrix decomposition. Reusing its output avoids repeating that decomposition as each token arrives.
 
